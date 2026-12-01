@@ -11,7 +11,7 @@
   "build": {
     "appId": "app.tablekeeper",
     "productName": "Table Keeper",
-    "files": ["main.js", "server.js", "tunnel.js", "app.html"],
+    "files": ["main.js", "server.js", "tunnel.js", "webhooks.js", "app.html"],
     "win": { "target": "portable" },
     "portable": { "artifactName": "TableKeeper-portable.exe" }
   },

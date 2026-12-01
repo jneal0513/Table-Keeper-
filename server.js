@@ -2,8 +2,9 @@
 // Uses only Node built-ins. Players connect from a browser; the host uses the app window.
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path'), crypto = require('crypto');
 const { createTunnel } = require('./tunnel');
+const { createHooks } = require('./webhooks');
 
-const HOST_WRITE = new Set(['chars', 'lobbies', 'presets']); // only the host window may write these
+const HOST_WRITE = new Set(['chars', 'lobbies', 'presets', 'enemies', 'tracks', 'audio', 'shops', 'loot']); // only the host window may write these
 const HOST_READ = new Set(['presets']);                       // only the host window may read these
 
 function startServer({ htmlPath, dataFile, dataDir, port }) {
@@ -22,6 +23,10 @@ function startServer({ htmlPath, dataFile, dataDir, port }) {
       }, 300);
     };
     const hostKey = crypto.randomBytes(16).toString('hex');
+    // Music chunks are large, so each one is stored as its own file instead of in the main data file.
+    const audioDir = path.join(dataDir || path.dirname(dataFile), 'audio');
+    const audioOk = id => /^[A-Za-z0-9_-]{1,80}$/.test(id || '');
+    const audioFile = id => path.join(audioDir, id + '.json');
     const clients = new Map(); // cid -> { subs: Map(sid -> sub), queue: [], n, ack, waiter, wt, seen }
     const html = () => fs.readFileSync(htmlPath);
     const coll = n => store[n] || (store[n] = {});
@@ -76,6 +81,18 @@ function startServer({ htmlPath, dataFile, dataDir, port }) {
         req.on('close', () => { if (c.waiter === res) { c.waiter = null; clearTimeout(c.wt); } });
         return;
       }
+      if (req.method === 'POST' && url.pathname === '/webhooks') {
+        let body = '';
+        req.on('data', d => { body += d; if (body.length > 1e5) req.destroy(); });
+        req.on('end', async () => {
+          let b = {}; try { b = JSON.parse(body); } catch (e) {}
+          if (b.k !== hostKey) return send(res, 403, { error: 'only the host can do that' });
+          if (b.action === 'save') return send(res, 200, hooks.save(b.hooks));
+          if (b.action === 'test') return send(res, 200, await hooks.test(String(b.id || '')));
+          send(res, 200, hooks.list());
+        });
+        return;
+      }
       if (req.method === 'POST' && url.pathname === '/tunnel') {
         let body = '';
         req.on('data', d => { body += d; if (body.length > 1e4) req.destroy(); });
@@ -98,15 +115,21 @@ function startServer({ htmlPath, dataFile, dataDir, port }) {
           const writing = ['set', 'update', 'delete', 'add'].includes(op);
           if ((writing && HOST_WRITE.has(name) && !isHost) || (['get', 'sub'].includes(op) && HOST_READ.has(name) && !isHost))
             return send(res, 403, { error: 'only the host can do that' });
+          if (name === 'audio' && ['get', 'set', 'delete'].includes(op)) {
+            if (!audioOk(id)) return send(res, 400, { error: 'bad id' });
+            if (op === 'get') { try { return send(res, 200, { id, exists: true, data: JSON.parse(fs.readFileSync(audioFile(id), 'utf8')) }); } catch (e) { return send(res, 200, { id, exists: false }); } }
+            if (op === 'set') { try { fs.mkdirSync(audioDir, { recursive: true }); fs.writeFileSync(audioFile(id), JSON.stringify(b.data || {})); } catch (e) { return send(res, 500, { error: 'could not save' }); } return send(res, 200, { ok: true }); }
+            try { fs.unlinkSync(audioFile(id)); } catch (e) {} return send(res, 200, { ok: true });
+          }
           if (op === 'get') { const d = (store[name] || {})[id]; return send(res, 200, { id, exists: !!d, data: d }); }
           if (op === 'set' || op === 'update' || op === 'add' || op === 'delete') {
             const col = coll(name);
-            if (op === 'add') { const nid = crypto.randomBytes(8).toString('hex'); col[nid] = JSON.parse(JSON.stringify(b.data || {})); persist(); notify(name); return send(res, 200, { id: nid }); }
+            if (op === 'add') { const nid = crypto.randomBytes(8).toString('hex'); col[nid] = JSON.parse(JSON.stringify(b.data || {})); persist(); notify(name); if (name === 'rolls') hooks.emitRoll(col[nid]); return send(res, 200, { id: nid }); }
             if (!id) return send(res, 400, { error: 'missing id' });
             if (op === 'set') col[id] = JSON.parse(JSON.stringify(b.data || {}));
             else if (op === 'update') { if (!col[id]) return send(res, 404, { error: 'not found' }); Object.assign(col[id], JSON.parse(JSON.stringify(b.data || {}))); }
             else delete col[id];
-            persist(); notify(name); return send(res, 200, { ok: true });
+            persist(); notify(name); if (name === 'lobbies' && op !== 'delete') hooks.emitLobby(id, col[id]); return send(res, 200, { ok: true });
           }
           if (op === 'sub') {
             const s = { coll: name, id, where: b.where || [] };
@@ -121,6 +144,8 @@ function startServer({ htmlPath, dataFile, dataDir, port }) {
     };
 
     const tunnel = createTunnel({ dir: dataDir || path.dirname(dataFile), getPort: () => server.address().port });
+    const hooks = createHooks({ file: path.join(dataDir || path.dirname(dataFile), 'webhooks.json'), gameName: c => ((store.lobbies || {})[c] || {}).name || '' });
+    hooks.prime(store.lobbies); // old combat history is not re-sent after a restart
     const server = http.createServer(handle);
     let tries = 0, p = port;
     server.on('error', e => {
