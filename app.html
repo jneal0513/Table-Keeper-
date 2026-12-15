@@ -14,7 +14,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-size:var(--fs,17px);line-height:1.45;font-family:var(--ff,"Alegreya Sans",system-ui,sans-serif)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--ln);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--ln);position:sticky;top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) var(--pa,100%),transparent);backdrop-filter:blur(var(--hb,0px));z-index:5}
 h1{font-size:22px;margin:0 auto 0 0;font-weight:700}
 h2{font-size:18px;margin:0 0 8px}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -31,11 +31,11 @@ label{display:block;font-size:14px;color:var(--mu)}
 label input{color:var(--ink);font-size:17px}
 main{display:grid;grid-template-columns:260px 1fr;gap:16px;padding:16px;max-width:1200px;margin:0 auto}
 @media(max-width:760px){main{grid-template-columns:1fr}}
-.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px;margin-bottom:14px}
+.card{background:color-mix(in srgb,var(--sf) var(--pa,100%),transparent);border:1px solid var(--ln);border-radius:10px;padding:14px;margin-bottom:14px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
 .row>label{flex:2 1 130px}.row>.s{flex:1 1 70px}
 .muted{color:var(--mu);font-size:15px;margin:8px 0 0}
-.pc{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 11px;border:1px solid var(--ln);border-radius:8px;margin-bottom:8px;background:var(--sf);cursor:pointer;width:100%;text-align:left}
+.pc{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 11px;border:1px solid var(--ln);border-radius:8px;margin-bottom:8px;background:color-mix(in srgb,var(--sf) var(--pa,100%),transparent);cursor:pointer;width:100%;text-align:left}
 .pc.sel{border-color:var(--ac);background:var(--hi)}
 .bar{height:6px;border-radius:3px;background:var(--ln);overflow:hidden;margin-top:4px}
 .bar i{display:block;height:100%;background:var(--ok)}
@@ -66,13 +66,13 @@ textarea{min-height:120px;font-family:ui-monospace,monospace;font-size:14px}
 .res{font-size:22px;font-weight:700;min-height:34px;margin-top:10px}
 .lg div{padding:6px 0;border-bottom:1px solid var(--ln)}
 .lg small{color:var(--mu);margin-right:8px}
-#mgbar{position:relative;width:100%;height:70px;border:3px solid var(--ink);margin:18px 0;overflow:hidden;background:var(--ln)}
-#mgtar{position:absolute;top:0;height:100%;background:rgba(70,220,90,.6);border-left:2px solid #16852a;border-right:2px solid #16852a;display:none}
-#mgtar i,#mgmark i{position:absolute;left:50%;top:0;height:100%;width:3px;transform:translateX(-50%)}
-#mgtar i{background:#146b24}
-#mgmark{position:absolute;left:0;top:5px;width:11px;height:60px;background:#e22;transform:translateX(-50%);display:none}
-#mgmark i{background:#8b0000}
-#mgbtn{font-size:20px;padding:12px 28px;min-width:155px}
+#mgbar,#pgbar{position:relative;width:100%;height:70px;border:3px solid var(--ink);margin:18px 0;overflow:hidden;background:var(--ln)}
+#mgtar,#pgtar{position:absolute;top:0;height:100%;background:rgba(70,220,90,.6);border-left:2px solid #16852a;border-right:2px solid #16852a;display:none}
+#mgtar i,#mgmark i,#pgtar i,#pgmark i{position:absolute;left:50%;top:0;height:100%;width:3px;transform:translateX(-50%)}
+#mgtar i,#pgtar i{background:#146b24}
+#mgmark,#pgmark{position:absolute;left:0;top:5px;width:11px;height:60px;background:#e22;transform:translateX(-50%);display:none}
+#mgmark i,#pgmark i{background:#8b0000}
+#mgbtn,#pgbtn,#pgok{font-size:20px;padding:12px 28px;min-width:155px}
 .tok{width:56px;height:56px;object-fit:contain;border-radius:8px;background:var(--ln)}
 .big{width:96px;height:96px;object-fit:contain;background:var(--ln);border-radius:10px}
 .ec{display:grid;grid-template-columns:96px 1fr;gap:14px}
@@ -90,8 +90,8 @@ input[type=range]{padding:0}
 #mbn{flex:1;min-width:150px;font-weight:700}
 #mbar label{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px}
 #mbar input[type=range]{width:140px}
-#thm{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;background:rgba(0,0,0,.55);overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 12px calc(16px + env(safe-area-inset-bottom,0px))}
-#thm[hidden]{display:none}
+#thm,#pgm{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;background:rgba(0,0,0,.55);overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 12px calc(16px + env(safe-area-inset-bottom,0px))}
+#thm[hidden],#pgm[hidden]{display:none}
 .thbox{background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:12px;padding:16px;width:100%;max-width:760px}
 .thg{display:grid;grid-template-columns:1fr 230px;gap:16px;margin:12px 0}
 @media(max-width:640px){.thg{grid-template-columns:1fr}}
@@ -106,6 +106,48 @@ input[type=range]{padding:0}
 .dr{display:grid;grid-template-columns:2fr 70px 100px auto;gap:6px;margin-bottom:8px;align-items:center}
 .gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 @media(max-width:760px){.ir{grid-template-columns:1fr 1fr}.ir>:first-child{grid-column:1/-1}.dr{grid-template-columns:1fr 70px auto}.dr>:first-child{grid-column:1/-1}}
+.gl{display:flex;gap:8px;align-items:center;color:var(--mu);font-size:14px}
+#rfx{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:22;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;transition:opacity .2s}
+#rfx.on{opacity:1}
+#rfx .tray{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:92vw}
+#rfx .caps{display:flex;flex-direction:column;gap:6px;align-items:center}
+.die{width:84px;height:84px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4));animation:tumble .9s cubic-bezier(.2,.7,.3,1) both}
+.die svg{display:block}
+.die svg polygon,.die svg rect,.die svg circle{fill:var(--sf);stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.die svg text{fill:var(--ink);font-weight:700;font-family:inherit}
+.die.land{animation:pop .35s ease-out}
+.die.hi svg polygon,.die.hi svg rect,.die.hi svg circle{stroke:var(--ok);fill:var(--hi)}
+.die.lo svg polygon,.die.lo svg rect,.die.lo svg circle{stroke:var(--dg)}
+.cap{background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 14px;font-weight:700;opacity:0;transition:opacity .25s;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.cap.show{opacity:1}
+@keyframes tumble{0%{transform:translateY(-150px) rotate(0) scale(.6)}35%{transform:translateY(0) rotate(420deg) scale(1.05)}55%{transform:translateY(-40px) rotate(560deg)}75%{transform:translateY(0) rotate(690deg)}88%{transform:translateY(-10px) rotate(712deg)}100%{transform:translateY(0) rotate(720deg) scale(1)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.28)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.die{animation:none}}
+@supports not (color:color-mix(in srgb,red 50%,blue)){.card,.pc{background:var(--sf)}header{background:var(--bg)}}
+#bgl{position:fixed;inset:0;z-index:-1;overflow:hidden;display:none}
+#bgi{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(var(--bgblur,0px))}
+#bgl::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:var(--bgdim,0)}
+.bgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:8px 0}
+.bgc{position:relative}
+.bgt{width:100%;aspect-ratio:3/2;padding:0;border-radius:8px;background-size:cover;background-position:center;overflow:hidden}
+.bgt.on{box-shadow:0 0 0 3px var(--ac);border-color:var(--ac)}
+.bgd{position:absolute;top:3px;right:3px;width:24px;height:24px;padding:0;border-radius:50%;line-height:1;background:var(--sf)}
+#sbl{position:fixed;inset:0;z-index:-1;overflow:hidden;display:none}
+#sbi{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(var(--sbblur,0px))}
+#sbl::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:var(--sbdim,0)}
+#scn{position:fixed;inset:0;z-index:18;background:#000;display:flex;align-items:center;justify-content:center;animation:scnin .6s ease-out}
+#scn[hidden]{display:none}
+#scni{width:100%;height:100%;object-fit:cover}
+#scn.fit #scni{object-fit:contain}
+#scnc{position:absolute;left:0;right:0;bottom:0;padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-size:24px;font-weight:700;text-align:center}
+#scnx{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px}
+@keyframes scnin{from{opacity:0}to{opacity:1}}
+.rar{display:inline-block;border:1px solid var(--rc);border-radius:10px;padding:0 8px 0 10px;font-size:13px;font-weight:700;color:var(--ink);box-shadow:inset 4px 0 0 var(--rc)}
+.ibox{border:1px solid var(--ln);border-radius:8px;padding:8px;margin-bottom:8px}
+.ibox ul{margin:6px 0 0;padding-left:20px}
+.er{display:grid;grid-template-columns:1.1fr 1.1fr 80px 1.1fr 80px auto;gap:6px;margin-bottom:8px;align-items:center}
+.okt{color:var(--ok)}.nokt{color:var(--dg)}
+@media(max-width:760px){.er{grid-template-columns:1fr 1fr auto}}
 .mgc{text-align:center}
 main.one{grid-template-columns:1fr;max-width:640px}
 .code{font:700 40px/1.2 ui-monospace,monospace;letter-spacing:6px;margin:10px 0;color:var(--ac)}
@@ -122,7 +164,21 @@ main.one{grid-template-columns:1fr;max-width:640px}
   <button data-a="asp" id="aspb"></button>
 </header>
 <main><aside id="side"></aside><section id="view"></section></main>
-<div id="mbar"><span id="mbn"></span><button id="mbe" class="p" data-a="penable" style="display:none">Tap to enable music</button><label>Music volume<input type="range" id="pvol" min="0" max="100" step="1" aria-label="Music volume"></label><button id="mbm" data-a="pmute">Mute</button></div>
+<div id="mbar"><span id="mbn"></span><button id="mbe" class="p" data-a="penable" style="display:none">Tap to enable music</button><button id="mbr" data-a="pretry" style="display:none">Retry</button><label>Music volume<input type="range" id="pvol" min="0" max="100" step="1" aria-label="Music volume"></label><button id="mbm" data-a="pmute">Mute</button></div>
+<div id="bgl" aria-hidden="true"><div id="bgi"></div></div>
+<div id="sbl" aria-hidden="true"><div id="sbi"></div></div>
+<div id="scn" hidden><img id="scni" alt=""><div id="scnc"></div><button id="scnx" type="button" data-a="scnx">Close</button></div>
+<div id="rfx" aria-hidden="true"><div class="tray" id="rft"></div><div class="caps" id="rfc"></div></div>
+<div id="pgm" role="dialog" aria-modal="true" aria-labelledby="pgt" hidden>
+ <div class="thbox mgc">
+  <h2 id="pgt" style="margin:0">Precision check</h2><p id="pgi" class="muted" style="margin:6px 0 0"></p>
+  <div id="pgstat" style="min-height:28px;margin-top:10px">Ready.</div>
+  <div id="pgbar"><div id="pgtar"><i></i></div><div id="pgmark"><i></i></div></div>
+  <button id="pgbtn" class="p" data-a="pgact">START</button><button id="pgok" class="p" data-a="pgok" style="display:none">Continue</button>
+  <div class="res" id="pgres"></div><div id="pgdet"></div><div id="pgdbg" class="muted"></div>
+  <div style="margin-top:12px"><button type="button" data-a="pgx">Cancel</button></div>
+ </div>
+</div>
 <div id="thm" role="dialog" aria-modal="true" aria-labelledby="thmt" hidden>
  <div class="thbox">
   <div class="cb"><h2 id="thmt" style="margin:0;flex:1">Display</h2><button id="thx" type="button">Close</button></div>
@@ -143,8 +199,20 @@ main.one{grid-template-columns:1fr;max-width:640px}
   <div class="row">
    <label class="s">Text size <span id="thfsv"></span><input type="range" id="thfs" min="13" max="24"></label>
    <label>Font<select id="thff"><option value="default">Default</option><option value="system">System</option><option value="serif">Serif</option><option value="mono">Monospace</option></select></label>
+   <label class="ck"><input type="checkbox" id="than"> Animate dice rolls</label>
+   <label class="ck"><input type="checkbox" id="thsc"> Show the host’s scenes</label>
    <button id="thr" type="button" class="d">Reset all</button>
   </div>
+  <h2 style="font-size:17px;margin:16px 0 4px">Background image</h2>
+  <p class="muted" style="margin:0">Pick a picture or GIF. Blur and fade keep text easy to read. Images stay on this device.</p>
+  <div class="bgg" id="bgg"></div>
+  <div class="row">
+   <label class="s">Blur <span id="bgbv"></span><input type="range" id="bgb" min="0" max="25"></label>
+   <label class="s">Fade <span id="bgdv"></span><input type="range" id="bgd" min="0" max="85"></label>
+   <label class="s">Panel opacity <span id="bgpv"></span><input type="range" id="bgp" min="40" max="100"></label>
+  </div>
+  <div class="row" style="margin-top:8px"><label>Add image or GIF<input type="file" id="bgf" accept="image/*" style="font-size:15px"></label><button id="bgn" type="button">No background</button></div>
+  <p class="muted" id="bgm" style="margin:6px 0 0"></p>
   <p class="muted" id="thct" style="margin:10px 0 0"></p>
  </div>
 </div>
@@ -191,7 +259,8 @@ const DEF={name:'D&D 5e',base:10,step:2,pb:2,pbEvery:4,initAb:'dex',
 abilities:[['str','Strength'],['dex','Dexterity'],['con','Constitution'],['int','Intelligence'],['wis','Wisdom'],['cha','Charisma']].map(([key,label])=>({key,label})),
 skills:Object.entries({"Acrobatics":'dex',"Animal Handling":'wis',"Arcana":'int',"Athletics":'str',"Deception":'cha',"History":'int',"Insight":'wis',"Intimidation":'cha',"Investigation":'int',"Medicine":'wis',"Nature":'int',"Perception":'wis',"Performance":'cha',"Persuasion":'cha',"Religion":'int',"Sleight of Hand":'dex',"Stealth":'dex',"Survival":'wis'}).map(([name,ab])=>({name,ab})),
 conditions:[["Blinded","Cannot see; fails checks that need sight."],["Charmed","Cannot attack the charmer."],["Deafened","Cannot hear."],["Frightened","Disadvantage while the source is in sight."],["Grappled","Speed is 0."],["Incapacitated","Cannot take actions or reactions."],["Invisible","Cannot be seen without special senses."],["Paralyzed","Incapacitated and cannot move or speak."],["Petrified","Turned to stone."],["Poisoned","Disadvantage on attacks and checks."],["Prone","Crawling; melee attacks against it have advantage."],["Restrained","Speed is 0; attacks against it have advantage."],["Stunned","Incapacitated and cannot move."],["Unconscious","Out cold and unaware."],["Concentrating","Taking damage risks losing the spell."]].map(([name,desc])=>({name,desc,rollMod:0})),
-currencies:[{id:'gp',name:'Gold',abbr:'gp'}]};
+currencies:[{id:'gp',name:'Gold',abbr:'gp'}],
+rarities:[['common','Common','#9aa5a0'],['uncommon','Uncommon','#3fa35b'],['rare','Rare','#3b82d6'],['epic','Epic','#8b5cf6'],['legendary','Legendary','#e8a317'],['artifact','Artifact','#e5484d']].map(([id,name,color])=>({id,name,color}))};
 function normSys(o){
   const d=clone(DEF);if(!o)return d;
   const ab=(o.abilities&&o.abilities.length?o.abilities:d.abilities).map(a=>({key:String(a.key||'s'+Math.random().toString(36).slice(2,6)),label:a.label||a.key}));
@@ -199,7 +268,8 @@ function normSys(o){
     initAb:ab.some(a=>a.key===o.initAb)?o.initAb:ab[0].key,abilities:ab,
     skills:(o.skills||[]).map(x=>({name:x.name||'',ab:x.ab||''})),
     conditions:(o.conditions||[]).map(x=>({name:x.name||'',desc:x.desc||'',rollMod:+x.rollMod||0})),
-    currencies:(o.currencies&&o.currencies.length?o.currencies:d.currencies).map((c,i)=>({id:String(c.id||'c'+i),name:c.name||'Coin',abbr:c.abbr||c.name||''}))};
+    currencies:(o.currencies&&o.currencies.length?o.currencies:d.currencies).map((c,i)=>({id:String(c.id||'c'+i),name:c.name||'Coin',abbr:c.abbr||c.name||''})),
+    rarities:(o.rarities&&o.rarities.length?o.rarities:d.rarities).map((r,i)=>({id:String(r.id||'r'+i),name:r.name||'Rarity',color:/^#[0-9a-f]{6}$/i.test(r.color||'')?r.color:'#9aa5a0'}))};
 }
 function loadSys(){try{const r=localStorage.getItem('tk2sys');if(r)return normSys(JSON.parse(r))}catch(e){}return clone(DEF)}
 let SYS=loadSys();
@@ -215,7 +285,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
 const mod=s=>Math.floor((s-SYS.base)/SYS.step),prof=l=>SYS.pb+Math.floor((l-1)/SYS.pbEvery),sg=n=>(n>=0?'+':'−')+Math.abs(n);
 const rb=(a,b)=>a+Math.random()*(b-a);
-let S={chars:[],rolls:[],presets:[],players:[],myLobbies:[],code:null,role:null,lobby:null,me:null,uid:null,uname:'',jcode:'',lname:'',hmsg:'',loading:true,solo:false,joined:false,shops:[],loot:[],shopSel:null,shopPick:null,bmsg:'',lf:{kind:'item',name:'',qty:1,desc:'',cur:'',amount:0},hooks:null,hookSt:{},hookLoading:false,rq:{},cxText:'',tracks:[],upmsg:'',musKey:'',enemies:[],acts:[],esel:null,tgt:null,emsg:'',atk:{b:'0',d:'1d6',t:''},cmb:{on:false,round:1,turnId:null,log:[]},sel:null,tab:'party',io:false,round:1,turn:0,on:false,msg:'',mine:[],asp:false};
+let S={chars:[],rolls:[],presets:[],players:[],myLobbies:[],code:null,role:null,lobby:null,me:null,uid:null,uname:'',jcode:'',lname:'',hmsg:'',loading:true,solo:false,joined:false,items:[],itemSel:null,imsg:'',scenes:[],scmsg:'',scx:{mode:'full',fit:'cover',caption:'',blur:6,dim:30,pa:85},shops:[],loot:[],shopSel:null,shopPick:null,bmsg:'',lf:{kind:'item',name:'',qty:1,desc:'',cur:'',amount:0},hooks:null,hookSt:{},hookLoading:false,rq:{},cxText:'',tracks:[],upmsg:'',musKey:'',enemies:[],acts:[],esel:null,tgt:null,emsg:'',atk:{b:'0',d:'1d6',t:''},cmb:{on:false,round:1,turnId:null,log:[]},sel:null,tab:'party',io:false,round:1,turn:0,on:false,msg:'',mine:[],asp:false};
 let db=null,isDM=true,live=false;
 const dm=()=>S.role==='host'&&!S.asp;
 let SES=null;try{SES=JSON.parse(localStorage.getItem('tk3s')||'null')}catch(e){}
@@ -235,7 +305,8 @@ function sendRoll(r){
   const c=cur();r.t=Date.now();r.char=c?c.name:(dm()?'DM':'Unassigned');r.lobby=S.code||'';r.who=S.uname||'';
   S.mine.unshift(rdesc(r));S.mine=S.mine.slice(0,8);
   if(db){db.collection('rolls').add(r).catch(()=>{})}else{S.rolls.unshift(r);S.rolls=S.rolls.slice(0,200);persist()}
-  const el=E('res');if(el)el.innerHTML=rhtml(r);const m=E('mine');if(m)m.innerHTML=S.mine.map(x=>`<div>${x}</div>`).join('');
+  const ms=rollFx(r),show=()=>{const el=E('res');if(el)el.innerHTML=rhtml(r);const m=E('mine');if(m)m.innerHTML=S.mine.map(x=>`<div>${x}</div>`).join('')};
+  if(ms>0){const el=E('res');if(el)el.textContent='🎲';setTimeout(show,ms)}else show();
   if(S.tab==='rolls')render();
 }
 const rdesc=r=>r.kind==='dice'?`${esc(r.label)}: [${r.rolls.join(', ')}]${r.mod?' '+sg(r.mod):''} = ${r.total}`
@@ -254,19 +325,19 @@ function norm(o){
   return{id:uid(),name:o.name||'Unnamed',race:o.race||'',cls:o.class||o.cls||'',level:+o.level||1,hp,max,temp:+o.temp||0,ac:+o.ac||10,speed:+o.speed||30,init:0,
     abil:Object.fromEntries(ABK().map(k=>[k,g(k)])),
     saves:(o.saves||o.proficientSaves||[]).map(resolveAb),skills:sk,
-    features:(o.features||(Array.isArray(o.abilities)?o.abilities:[])).map(f=>typeof f==='string'?{name:f,desc:'',uses:0,max:0,type:'free',bonus:0,dmg:''}:{name:f.name||'',desc:f.desc||f.description||'',uses:+(f.uses??f.max)||0,max:+f.max||0,type:['main','sub','free'].includes(f.type)?f.type:'free',bonus:+f.bonus||0,dmg:f.dmg||f.damage||''}),
-    inv:(o.inventory||o.inv||[]).map(i=>typeof i==='string'?{name:i,qty:1}:{name:i.name||'',qty:+(i.qty??i.quantity)||1}),
+    features:(o.features||(Array.isArray(o.abilities)?o.abilities:[])).map(f=>typeof f==='string'?{name:f,desc:'',uses:0,max:0,type:'free',bonus:0,dmg:'',gate:null}:{name:f.name||'',desc:f.desc||f.description||'',uses:+(f.uses??f.max)||0,max:+f.max||0,type:['main','sub','free'].includes(f.type)?f.type:'free',bonus:+f.bonus||0,dmg:f.dmg||f.damage||'',gate:f.gate==null||f.gate===''?null:Math.max(0,Math.min(100,+f.gate||0))}),
+    inv:(o.inventory||o.inv||[]).map(i=>typeof i==='string'?{name:i,qty:1}:{name:i.name||'',qty:+(i.qty??i.quantity)||1,desc:i.desc||'',...(i.itemId?{itemId:String(i.itemId),iid:i.iid||uid(),equipped:!!i.equipped,gu:Array.isArray(i.gu)?i.gu:undefined}:{})}),
     cond:o.conditions||o.cond||[],
     custom:Array.isArray(cu)?cu.map(x=>({n:x.n||x.name||'',v:String(x.v??x.value??'')})):Object.entries(cu).map(([n,v])=>({n,v:String(v)})),
     notes:o.notes||'',wallet:Object.fromEntries(Object.entries(o.wallet||{}).map(([k,v])=>[k,Math.max(0,Math.floor(+v||0))])),actions:{main:o.actions&&o.actions.main!=null?+o.actions.main:1,sub:o.actions&&o.actions.sub!=null?+o.actions.sub:1}};
 }
-const sBonus=(c,k)=>mod(sc(c,k))+(c.saves.includes(k)?prof(c.level):0);
-const skBonus=(c,n)=>mod(sc(c,SKA(n)))+((c.skills||{})[n]||0)*prof(c.level);
+const sBonus=(c,k)=>mod(ev(c,k))+(c.saves.includes(k)?prof(c.level):0);
+const skBonus=(c,n)=>mod(ev(c,SKA(n)))+((c.skills||{})[n]||0)*prof(c.level)+(calc(c).skill[n]||0);
 function check(label,b){const cm=condMod(cur()),d=1+Math.floor(Math.random()*20);sendRoll({kind:'check',label:label+(cm?` (conditions ${sg(cm)})`:''),d,bonus:b+cm,total:d+b+cm})}
 function set(o,p,v){const k=p.split('.');while(k.length>1)o=o[k.shift()];o[k[0]]=v}
-const bar=c=>Math.max(0,Math.min(100,100*c.hp/(c.max||1)));
+const bar=c=>Math.max(0,Math.min(100,100*c.hp/(emax(c)||1)));
 
-const pcard=(c,a)=>`<button class="pc ${c.id===S.sel?'sel':''}" data-a="${a||'sel'}" data-id="${c.id}"><span><b>${esc(c.name)}</b><br><small class="muted">${esc(c.race)} ${esc(c.cls)} ${c.level}</small><span class="bar" style="display:block"><i style="width:${bar(c)}%"></i></span></span><span style="text-align:right">${c.hp}/${c.max}<br><small class="muted">AC ${c.ac}</small></span></button>`;
+const pcard=(c,a)=>`<button class="pc ${c.id===S.sel?'sel':''}" data-a="${a||'sel'}" data-id="${c.id}"><span><b>${esc(c.name)}</b><br><small class="muted">${esc(c.race)} ${esc(c.cls)} ${c.level}</small><span class="bar" style="display:block"><i style="width:${bar(c)}%"></i></span></span><span style="text-align:right">${c.hp}/${emax(c)}<br><small class="muted">AC ${eac(c)}</small></span></button>`;
 function party(){
   if(S.role!=='player'){
     let h=dm()?`<button class="p" data-a="new" style="width:100%;margin-bottom:8px">Add character</button><label class="pc" style="justify-content:center;margin-bottom:10px;color:var(--ink);font-size:17px">Load from file<input type="file" data-fi accept=".json,application/json,.txt" multiple hidden></label>`:`<h2>Choose your character</h2>`;
@@ -284,14 +355,14 @@ function sheet(c){
   const pb=prof(c.level);
   let h=`<div class="card"><div class="row"><label>Name<input data-p="name" value="${esc(c.name)}"></label><label>Race<input data-p="race" value="${esc(c.race)}"></label><label>Class<input data-p="cls" value="${esc(c.cls)}"></label>
   <label class="s">Level<input type="number" data-p="level" value="${c.level}"></label><label class="s">AC<input type="number" data-p="ac" value="${c.ac}"></label><label class="s">Speed<input type="number" data-p="speed" value="${c.speed}"></label><label class="s">Main actions<input type="number" data-p="actions.main" value="${c.actions.main}" min="0"></label><label class="s">Sub actions<input type="number" data-p="actions.sub" value="${c.actions.sub}" min="0"></label></div>
-  <p class="muted">Proficiency bonus ${sg(pb)} · Initiative ${sg(mod(sc(c,SYS.initAb)))}${SKA('Perception')?` · Passive Perception ${10+skBonus(c,'Perception')}`:''}</p></div>
+  <p class="muted">Proficiency bonus ${sg(pb)} · Armor class ${eac(c)} · Max HP ${emax(c)}${drOf(c)?` · Damage reduction ${drOf(c)}`:''} · Initiative ${sg(mod(ev(c,SYS.initAb))+calc(c).init)}${SKA('Perception')?` · Passive Perception ${10+skBonus(c,'Perception')}`:''}</p></div>
   <div class="card"><h2>Hit points</h2><div class="hp"><label>Current<input type="number" data-p="hp" value="${c.hp}"></label><label>Max<input type="number" data-p="max" value="${c.max}"></label><label>Temp<input type="number" data-p="temp" value="${c.temp}"></label><label>Amount<input type="number" id="amt" value="1" min="0"></label>
   <button class="d" data-a="dmg">Damage</button><button data-a="heal">Heal</button><button data-a="lr">Long rest</button></div></div>
-  <div class="card"><h2>Ability scores</h2><div class="abs">`+ABK().map(k=>`<div class="ab"><b>${esc(ABL(k))}</b><input type="number" data-p="abil.${k}" value="${sc(c,k)}" aria-label="${esc(ABL(k))} score"><button class="m" data-a="rab" data-k="${k}" title="Roll check">${sg(mod(sc(c,k)))}</button><div class="sv"><input type="checkbox" data-sv="${k}" ${c.saves.includes(k)?'checked':''} aria-label="${esc(ABL(k))} save proficiency"><button data-a="rsv" data-k="${k}">Save ${sg(sBonus(c,k))}</button></div></div>`).join('')+`</div></div>
+  <div class="card"><h2>Ability scores</h2><div class="abs">`+ABK().map(k=>`<div class="ab"><b>${esc(ABL(k))}</b><input type="number" data-p="abil.${k}" value="${sc(c,k)}" aria-label="${esc(ABL(k))} score"><button class="m" data-a="rab" data-k="${k}" title="Roll check">${sg(mod(ev(c,k)))}</button>${calc(c).stat[k]?`<small class="muted">${sg(calc(c).stat[k])} from items = ${ev(c,k)}</small>`:''}<div class="sv"><input type="checkbox" data-sv="${k}" ${c.saves.includes(k)?'checked':''} aria-label="${esc(ABL(k))} save proficiency"><button data-a="rsv" data-k="${k}">Save ${sg(sBonus(c,k))}</button></div></div>`).join('')+`</div></div>
   <div class="card"><h2>Skills</h2><p class="muted" style="margin:0 0 8px">Click a bonus to roll it. Rolls go to the DM log.</p><div class="sk">`+SYS.skills.map(x=>x.name).map(n=>{const v=(c.skills||{})[n]||0;return`<div><button class="dot ${v?'on':''}" data-a="cyc" data-n="${esc(n)}">${['','●','◆'][v]||''}</button><span class="n">${esc(n)} <small>${esc(ABL(SKA(n)))}</small></span><button data-a="rsk" data-n="${esc(n)}">${sg(skBonus(c,n))}</button></div>`}).join('')+`</div></div>
   <div class="card"><h2>Conditions</h2><div class="chips">`+SYS.conditions.map(cd=>`<button class="${c.cond.includes(cd.name)?'on':''}" data-a="cond" data-n="${esc(cd.name)}" title="${esc(cd.desc)}">${esc(cd.name)}</button>`).join('')+`</div>${actCond(c)}</div>
   <div class="card"><h2>Abilities and features</h2><p class="muted" style="margin:0 0 8px">Give an ability an action cost and a damage formula to make it usable in combat. Leave the cost on Free / passive for things like darkvision.</p>`+featRows(c)+`<button data-a="addf">Add feature</button></div>
-  <div class="two"><div class="card"><h2>Inventory</h2>`+c.inv.map((x,i)=>`<div class="li inv"><input data-p="inv.${i}.name" value="${esc(x.name)}"><input type="number" data-p="inv.${i}.qty" value="${x.qty}"><button class="d" data-a="deli" data-i="${i}">Remove</button></div>`).join('')+`<button data-a="addi">Add item</button></div>
+  <div class="two">${invCard(c)}
   <div class="card"><h2>Custom stats</h2>`+c.custom.map((x,i)=>`<div class="li cu"><input data-p="custom.${i}.n" value="${esc(x.n)}"><input data-p="custom.${i}.v" value="${esc(x.v)}"><button class="d" data-a="delc" data-i="${i}">Remove</button></div>`).join('')+`<button data-a="addc">Add stat</button></div></div>
   ${walletCard(c)}<div class="card"><h2>Notes</h2><textarea data-p="notes" style="font-family:inherit;font-size:17px">${esc(c.notes)}</textarea></div>`;
   h+=`<div class="row"><button data-a="savec">Save to file</button>${dm()?'<button data-a="dup">Duplicate</button><button class="d" data-a="del">Delete character</button>':''}</div>`;
@@ -317,7 +388,7 @@ function io(){
   <div class="card"><h2>Paste or copy as text</h2><textarea id="ta" placeholder='{"name":"Mira","class":"Rogue","level":3,"abilities":{"str":8,"dex":17,"con":13,"int":12,"wis":10,"cha":14},"hp":21,"ac":14,"saves":["dex","int"],"skills":["Stealth"]}'></textarea>
   <div class="row" style="margin-top:8px"><button class="p" data-a="imp">Import from text</button><button data-a="exp">Show all characters</button><button data-a="copy">Copy text</button><button class="d" data-a="clear">Delete all characters</button></div></div>`;
 }
-const TABS=()=>dm()?[...(S.code?[['lobby','Lobby']]:[]),['party','Party'],['combat','Combat'+pendBadge()],['enemies','Enemies'],['shops','Shops'],['loot','Loot'+lootBadge()],['rolls','Roll log'],['sys','System'],['hooks','Webhooks'],['music','Music'],['roll','Dice']]:[['party','Sheet'],['enc','Encounter'],['shop','Shop'],['loot','Loot'+lootBadge()],['roll','Dice']];
+const TABS=()=>dm()?[...(S.code?[['lobby','Lobby']]:[]),['party','Party'],['combat','Combat'+pendBadge()],['enemies','Enemies'],['shops','Shops'],['items','Items'],['loot','Loot'+lootBadge()],['rolls','Roll log'],['sys','System'],['hooks','Webhooks'],['music','Music'],['scenes','Scenes'],['roll','Dice']]:[['party','Sheet'],['enc','Encounter'],['shop','Shop'],['items','Items'],['loot','Loot'+lootBadge()],['roll','Dice']];
 function render(force){
   const home=!S.code&&!S.solo;
   $('main').className=home?'one':'';
@@ -336,16 +407,19 @@ function render(force){
   $('#side').innerHTML=party();
   if(S.tab==='roll'&&E('mgbar')&&!force){persist();return}
   const c=cur(),v=$('#view');
-  mg.id++;mg.active=false;mg.wait=false;cancelAnimationFrame(mg.raf);
+  if(!PG.open){mg.id++;mg.active=false;mg.wait=false;cancelAnimationFrame(mg.raf)}
   if(S.tab==='roll')v.innerHTML=rollTab();
   else if(S.tab==='combat'&&dm())v.innerHTML=combat();
   else if(S.tab==='enemies'&&dm())v.innerHTML=enemiesUI();
   else if(S.tab==='shops'&&dm())v.innerHTML=shopsUI();
+  else if(S.tab==='items'&&dm())v.innerHTML=itemsUI();
+  else if(S.tab==='items'&&!dm())v.innerHTML=itemsP();
   else if(S.tab==='loot'&&dm())v.innerHTML=lootUI(true);
   else if(S.tab==='shop'&&!dm())v.innerHTML=shopP();
   else if(S.tab==='loot'&&!dm())v.innerHTML=lootUI(false);
   else if(S.tab==='music'&&dm())v.innerHTML=musicUI();
   else if(S.tab==='hooks'&&dm())v.innerHTML=hooksUI();
+  else if(S.tab==='scenes'&&dm())v.innerHTML=scenesUI();
   else if(S.tab==='enc'&&!dm())v.innerHTML=encUI();
   else if(S.tab==='rolls'&&dm())v.innerHTML=rolls();
   else if(S.tab==='sys'&&dm())v.innerHTML=sysEd();
@@ -370,6 +444,7 @@ function sysEd(){
   <p class="muted">Modifier = (score − base) ÷ points per +1, rounded down. Proficiency = value at level 1 + 1 for every set number of levels after that.</p></div>
   <div class="card"><h2>Stats</h2>${SYS.abilities.map((a,i)=>`<div class="l2"><input data-sp="abilities.${i}.label" value="${esc(a.label)}" aria-label="Stat name"><button class="d" data-a="dab" data-i="${i}">Remove</button></div>`).join('')}<button data-a="sab">Add stat</button></div>
   <div class="card"><h2>Skills</h2>${SYS.skills.map((x,i)=>`<div class="l3"><input data-sp="skills.${i}.name" value="${esc(x.name)}" aria-label="Skill name"><select data-sp="skills.${i}.ab" aria-label="Skill stat">${opt(x.ab)}</select><button class="d" data-a="dsk" data-i="${i}">Remove</button></div>`).join('')}<button data-a="ssk">Add skill</button></div>
+  <div class="card"><h2>Item rarities</h2><p class="muted" style="margin:0 0 8px">Name and color the tiers your items can have, from plain gear up to artifacts.</p>${SYS.rarities.map((r,i)=>`<div class="l3"><input data-sp="rarities.${i}.name" value="${esc(r.name)}" aria-label="Rarity name"><input type="color" data-sp="rarities.${i}.color" value="${esc(r.color)}" aria-label="Rarity color" style="padding:2px;height:36px"><button class="d" data-a="drar" data-i="${i}">Remove</button></div>`).join('')}<button data-a="srar">Add rarity</button></div>
   <div class="card"><h2>Currencies</h2><p class="muted" style="margin:0 0 8px">Rename the money used for shop prices, enemy drops and loot. Each needs a name and a short label.</p>${SYS.currencies.map((c,i)=>`<div class="l3"><input data-sp="currencies.${i}.name" value="${esc(c.name)}" aria-label="Currency name"><input data-sp="currencies.${i}.abbr" value="${esc(c.abbr)}" maxlength="6" placeholder="Short" aria-label="Short label"><button class="d" data-a="dcur" data-i="${i}">Remove</button></div>`).join('')}<button data-a="scur">Add currency</button></div>
   <div class="card"><h2>Conditions</h2><p class="muted" style="margin:0 0 8px">The roll modifier is added to every check, save, and skill roll while the condition is active. Leave it at 0 for conditions that are description only.</p>${SYS.conditions.map((x,i)=>`<div class="l4"><input data-sp="conditions.${i}.name" value="${esc(x.name)}" aria-label="Condition name"><input data-sp="conditions.${i}.desc" value="${esc(x.desc)}" placeholder="Effect" aria-label="Effect"><input type="number" data-sp="conditions.${i}.rollMod" value="${x.rollMod}" aria-label="Roll modifier"><button class="d" data-a="dcn" data-i="${i}">Remove</button></div>`).join('')}<button data-a="scn">Add condition</button></div>`;
 }
@@ -380,6 +455,8 @@ function sysAct(a,b){
   else if(a==='dab'){if(SYS.abilities.length<2)return true;SYS.abilities.splice(i,1);if(!ABK().includes(SYS.initAb))SYS.initAb=SYS.abilities[0].key}
   else if(a==='ssk')SYS.skills.push({name:'New skill',ab:SYS.abilities[0].key});
   else if(a==='dsk')SYS.skills.splice(i,1);
+  else if(a==='srar')SYS.rarities.push({id:'r'+uid().slice(0,4),name:'New rarity',color:'#888888'});
+  else if(a==='drar'){if(SYS.rarities.length<2)return true;SYS.rarities.splice(i,1)}
   else if(a==='scur')SYS.currencies.push({id:'c'+uid().slice(0,4),name:'New coin',abbr:'nc'});
   else if(a==='dcur'){if(SYS.currencies.length<2)return true;SYS.currencies.splice(i,1)}
   else if(a==='scn')SYS.conditions.push({name:'New condition',desc:'',rollMod:0});
@@ -428,36 +505,39 @@ function startHome(){
 }
 function leave(msg){
   if(!S.code)return;
-  unsub();AUD.pause();mus.track=null;mus.seen=false;mus.load=0;S.musKey='';H.trackId='';H.playing=false;S.tracks=[];renderBar();S.code=null;S.role=null;S.lobby=null;S.chars=[];S.rolls=[];S.enemies=[];S.acts=[];S.shops=[];S.loot=[];S.players=[];S.me=null;S.sel=null;S.asp=false;S.joined=false;S.tab='party';S.hmsg=msg?`<span class="bad">${esc(msg)}</span>`:'';
+  unsub();sceneHide();if(PG.open)pgDone(true);AUD.pause();mus.track=null;mus.seen=false;mus.load=0;S.musKey='';H.trackId='';H.playing=false;S.tracks=[];renderBar();S.code=null;S.role=null;S.lobby=null;S.chars=[];S.rolls=[];S.enemies=[];S.acts=[];S.shops=[];S.loot=[];S.scenes=[];S.items=[];S.players=[];S.me=null;S.sel=null;S.asp=false;S.joined=false;S.tab='party';S.hmsg=msg?`<span class="bad">${esc(msg)}</span>`:'';
   try{localStorage.removeItem('tk3s')}catch(e){}
   startHome();render(true);
 }
 function syncMe(){if(S.role==='player')S.sel=S.me&&S.me.charId&&S.chars.some(c=>c.id===S.me.charId)?S.me.charId:null}
 function enter(code,role){
   unsub();if(homeUn){try{homeUn()}catch(e){}homeUn=null}
-  Object.assign(S,{code,role,lobby:null,chars:[],rolls:[],tracks:[],musKey:'',enemies:[],acts:[],shops:[],loot:[],players:[],me:null,sel:null,asp:false,joined:false,tab:role==='host'?'lobby':'party'});
+  Object.assign(S,{code,role,lobby:null,chars:[],rolls:[],tracks:[],musKey:'',items:[],scenes:[],enemies:[],acts:[],shops:[],loot:[],players:[],me:null,sel:null,asp:false,joined:false,tab:role==='host'?'lobby':'party'});
   try{localStorage.setItem('tk3s',JSON.stringify({code,role,name:S.uname,jcode:S.jcode}))}catch(e){}
   const q=c=>db.collection(c).where('lobby','==',code),rows=s=>s.docs.map(d=>({...d.data(),id:d.id}));
   subs.push(db.doc('lobbies/'+code).onSnapshot(s=>{
     if(!s.exists){leave(role==='host'?'Game deleted.':'The host closed this game.');return}
-    S.lobby=s.data();SYS=normSys(S.lobby.sys);try{localStorage.setItem('tk2sys',JSON.stringify(SYS))}catch(e){}if(role==='player')applyMusicKey();render(S.tab!=='roll');
+    S.lobby=s.data();SYS=normSys(S.lobby.sys);try{localStorage.setItem('tk2sys',JSON.stringify(SYS))}catch(e){}if(role==='player'){applyMusicKey();applySceneKey();applyQueueKey()}else if(role==='host')hostLoadFade();render(S.tab!=='roll');
   },()=>{}));
   subs.push(q('chars').onSnapshot(s=>{S.chars=rows(s);if(role==='host'&&S.sel&&!cur())S.sel=null;syncMe();render(S.tab!=='roll')},()=>{}));
   subs.push(q('players').onSnapshot(s=>{
     S.players=rows(s);
-    if(role==='player'){const me=S.players.find(p=>p.uid===S.uid);if(me)S.joined=true;else if(S.joined){leave('The host removed you from this game.');return}S.me=me||null;syncMe()}
+    if(role==='player'){const me=S.players.find(p=>p.uid===S.uid);if(me)S.joined=true;else if(S.joined){leave('The host removed you from this game.');return}S.me=me||null;syncMe();reportReady()}
     render(S.tab!=='roll');
   },()=>{}));
   if(role==='host')subs.push(q('rolls').onSnapshot(s=>{S.rolls=rows(s);if(S.tab==='rolls')render(true)},()=>{}));
   if(role==='host'){
-    H.trackId='';H.playing=false;AUD.pause();
+    H.trackId='';H.playing=false;H._init=false;AUD.pause();
+    db.doc('lobbies/'+code).update({scene:{on:false,n:Date.now()}}).catch(()=>{});
+    subs.push(q('scenes').onSnapshot(s=>{S.scenes=rows(s).sort((a,b)=>(a.t||0)-(b.t||0));if(S.tab==='scenes')render(true)},()=>{}));
     db.doc('lobbies/'+code).update({music:{trackId:'',name:'',playing:false,pos:0,ref:Date.now(),loop:false,vol:H.vol}}).catch(()=>{});
     subs.push(q('tracks').onSnapshot(s=>{S.tracks=rows(s).sort((a,b)=>(a.t||0)-(b.t||0));if(S.tab==='music')render(true)},()=>{}));
   }
   subs.push(q('enemies').onSnapshot(s=>{S.enemies=rows(s);render(S.tab!=='roll')},()=>{}));
+  subs.push(q('items').onSnapshot(s=>{S.items=rows(s).sort((a,b)=>String(a.name).localeCompare(String(b.name)));render(S.tab!=='roll')},()=>{}));
   subs.push(q('shops').onSnapshot(s=>{S.shops=rows(s);render(S.tab!=='roll')},()=>{}));
   subs.push(q('loot').onSnapshot(s=>{S.loot=rows(s).sort((a,b)=>(a.t||0)-(b.t||0));if(role==='host')procLoot();render(S.tab!=='roll')},()=>{}));
-  subs.push(q('actions').onSnapshot(s=>{S.acts=rows(s);if(role==='host'){procActs();procCustom();procShop();procLoot()}render(S.tab!=='roll')},()=>{}));
+  subs.push(q('actions').onSnapshot(s=>{S.acts=rows(s);if(role==='host'){procActs();procCustom();procShop();procLoot();procItems()}render(S.tab!=='roll')},()=>{}));
   render(true);
 }
 async function hostLobby(){
@@ -499,7 +579,7 @@ function lobbyAct(a,b){
   else if(a==='dellobby'&&dm()&&db){
     if(!confirm('Delete this game, its characters, and its roll log for everyone?'))return true;
     const code=S.code;
-    Promise.all([...S.chars.map(c=>db.collection('chars').doc(c.id).delete()),...S.players.map(p=>db.collection('players').doc(p.id).delete()),...S.rolls.map(r=>db.collection('rolls').doc(r.id).delete()),...S.enemies.map(x=>db.collection('enemies').doc(x.id).delete()),...S.acts.map(x=>db.collection('actions').doc(x.id).delete()),...S.shops.map(x=>db.collection('shops').doc(x.id).delete()),...S.loot.map(x=>db.collection('loot').doc(x.id).delete()),...S.tracks.flatMap(t=>[db.collection('tracks').doc(t.id).delete(),...Array.from({length:t.chunks||0},(_,i)=>db.collection('audio').doc(t.id+'_'+i).delete())])]).catch(()=>{}).then(()=>db.doc('lobbies/'+code).delete()).catch(()=>{});
+    Promise.all([...S.chars.map(c=>db.collection('chars').doc(c.id).delete()),...S.players.map(p=>db.collection('players').doc(p.id).delete()),...S.rolls.map(r=>db.collection('rolls').doc(r.id).delete()),...S.enemies.map(x=>db.collection('enemies').doc(x.id).delete()),...S.acts.map(x=>db.collection('actions').doc(x.id).delete()),...S.shops.map(x=>db.collection('shops').doc(x.id).delete()),...S.items.map(x=>db.collection('items').doc(x.id).delete()),...S.loot.map(x=>db.collection('loot').doc(x.id).delete()),...S.scenes.flatMap(t=>[db.collection('scenes').doc(t.id).delete(),...Array.from({length:t.chunks||0},(_,i)=>db.collection('audio').doc(t.id+'_'+i).delete())]),...S.tracks.flatMap(t=>[db.collection('tracks').doc(t.id).delete(),...Array.from({length:t.chunks||0},(_,i)=>db.collection('audio').doc(t.id+'_'+i).delete())])]).catch(()=>{}).then(()=>db.doc('lobbies/'+code).delete()).catch(()=>{});
   }
   else return false;
   return true;
@@ -535,7 +615,7 @@ function bumpUsed(id,t,d){if(t!=='main'&&t!=='sub')return;const c=clone(combatSt
 const cnt=x=>`Main ${left(x,'main')}/${+acts(x).main||0} · Sub ${left(x,'sub')}/${+acts(x).sub||0}`;
 const costSel=(attr,path,ty)=>`<select ${attr}="${path}" aria-label="Action cost"><option value="main" ${ty==='main'?'selected':''}>Main action</option><option value="sub" ${ty==='sub'?'selected':''}>Sub action</option><option value="free" ${ty==='free'?'selected':''}>Free / passive</option></select>`;
 function featRows(c){
-  return c.features.map((f,i)=>`<div class="fr"><input data-p="features.${i}.name" value="${esc(f.name)}" placeholder="Name" aria-label="Ability name">${costSel('data-p','features.'+i+'.type',f.type||'free')}<input type="number" data-p="features.${i}.bonus" value="${+f.bonus||0}" aria-label="To hit bonus"><input data-p="features.${i}.dmg" value="${esc(f.dmg||'')}" placeholder="Damage" aria-label="Damage"><button class="d" data-a="delf" data-i="${i}">Remove</button><input class="frd" data-p="features.${i}.desc" value="${esc(f.desc)}" placeholder="What it does" aria-label="Description"><span class="cb frd">${f.max?`<button data-a="use" data-i="${i}">Use</button>${f.uses}/<input type="number" data-p="features.${i}.max" value="${f.max}" style="width:56px"> uses`:`<button data-a="trk" data-i="${i}">Track uses</button>`}</span></div>`).join('');
+  return c.features.map((f,i)=>`<div class="fr"><input data-p="features.${i}.name" value="${esc(f.name)}" placeholder="Name" aria-label="Ability name">${costSel('data-p','features.'+i+'.type',f.type||'free')}<input type="number" data-p="features.${i}.bonus" value="${+f.bonus||0}" aria-label="To hit bonus"><input data-p="features.${i}.dmg" value="${esc(f.dmg||'')}" placeholder="Damage" aria-label="Damage"><button class="d" data-a="delf" data-i="${i}">Remove</button><input class="frd" data-p="features.${i}.desc" value="${esc(f.desc)}" placeholder="What it does" aria-label="Description"><label class="frd gl">Precision gate %<input type="number" min="0" max="100" data-p="features.${i}.gate" value="${f.gate==null?'':f.gate}" placeholder="game setting" style="width:110px" title="Blank uses the game setting. 0 turns the gate off for this ability."></label><span class="cb frd">${f.max?`<button data-a="use" data-i="${i}">Use</button>${f.uses}/<input type="number" data-p="features.${i}.max" value="${f.max}" style="width:56px"> uses`:`<button data-a="trk" data-i="${i}">Track uses</button>`}</span></div>`).join('');
 }
 function moveRows(e){
   return e.moves.map((m,i)=>`<div class="mv"><input data-pe="moves.${i}.name" value="${esc(m.name)}" placeholder="Name" aria-label="Move name">${costSel('data-pe','moves.'+i+'.type',m.type||'main')}<input type="number" data-pe="moves.${i}.bonus" value="${+m.bonus||0}" aria-label="To hit bonus"><input data-pe="moves.${i}.dmg" value="${esc(m.dmg)}" placeholder="Damage" aria-label="Damage"><button class="d" data-a="emdel" data-i="${i}">Remove</button><input class="mvd" data-pe="moves.${i}.desc" value="${esc(m.desc)}" placeholder="What it looks like or does" aria-label="Description"></div>`).join('');
@@ -549,8 +629,8 @@ function useMove(e,i){
   if(ty!=='free')bumpUsed(e.id,ty,1);
   if(!mv.dmg){logEv(`${e.name} uses ${mv.name}.`);return}
   if(!tc)return;
-  const d=1+Math.floor(Math.random()*20),b=+mv.bonus||0,t=d+b;let txt=`${e.name} uses ${mv.name} on ${tc.name}: d20 (${d}) ${sg(b)} = ${t} vs AC ${tc.ac} – `;
-  if(hits(d,t,tc.ac)){const r=rollF(mv.dmg,d===20);if(r){hurt(tc,r.total);saveChar(tc);txt+=`${d===20?'critical hit':'hit'}, ${r.total} damage`}else txt+='hit'}else txt+='miss';
+  const d=1+Math.floor(Math.random()*20),b=+mv.bonus||0,t=d+b;let txt=`${e.name} uses ${mv.name} on ${tc.name}: d20 (${d}) ${sg(b)} = ${t} vs AC ${eac(tc)} – `;
+  if(hits(d,t,eac(tc))){const r=rollF(mv.dmg,d===20);if(r){const dr=Math.min(drOf(tc),r.total);hurt(tc,r.total-dr);saveChar(tc);txt+=`${d===20?'critical hit':'hit'}, ${r.total} damage${dr?` (${dr} blocked by armor)`:''}`}else txt+='hit'}else txt+='miss';
   logEv(txt);
 }
 function sendAct(extra){
@@ -558,49 +638,77 @@ function sendAct(extra){
   db.collection('actions').add({lobby:S.code,t:S.lastSend,kind:'attack',charId:me.id,charName:me.name,who:S.uname,done:false,...extra}).catch(()=>{S.emsg='Could not send that.'});
 }
 function myTurnOk(){const cm=combatState(),me=cur();if(!db||!me||!cm||!cm.on||cm.turnId!==me.id){S.emsg='It is not your turn.';return false}return true}
+
+
+const gateCfg=()=>(S.lobby&&S.lobby.gate)||{min:0,spend:true};
+const gateFor=f=>f&&f.gate!=null?(+f.gate||0):(+gateCfg().min||0);
+function gateCtl(){const g=gateCfg();return `<div class="cb" style="margin-top:10px"><b>Precision gate</b><label class="ck">Attacks need at least <input type="number" min="0" max="100" data-gate="min" value="${+g.min||0}" style="width:70px">% on a precision check (0 = off)</label><label class="ck"><input type="checkbox" data-gate="spend" ${g.spend!==false?'checked':''}> A failed check still uses the action</label></div>`}
+function setGate(t){
+  const g={...gateCfg()};
+  if(t.dataset.gate==='min')g.min=Math.max(0,Math.min(100,Math.floor(+t.value||0)));else g.spend=!!t.checked;
+  if(S.lobby)S.lobby.gate=g;
+  if(db&&S.code)db.doc('lobbies/'+S.code).update({gate:g}).catch(()=>{});
+  render(true);
+}
+function launchAttack(c){
+  const min=gateFor(c.f);
+  if(min>0)openPrecision(c.label,min,res=>finishAttack(c,res));else finishAttack(c,null);
+}
+function finishAttack(c,res){
+  const me=cur(),en=S.enemies.find(x=>x.id===c.enemyId);
+  if(!me||!en)return;
+  const min=gateFor(c.f);S.lastSend=Date.now();
+  if(res&&res.pct<min){
+    S.emsg=`Precision check: ${res.pct}% (needed ${min}%). Your ${c.label} fails. Waiting for the host…`;
+    sendAct({enemyId:en.id,ab:c.i,abn:c.f?c.f.name:undefined,gateFail:true,pct:res.pct});
+  }else{
+    const d=1+Math.floor(Math.random()*20),b=+c.bonus||0,crit=d===20,dm=rollF(c.dmg,crit);
+    if(!dm){S.emsg='That damage formula needs fixing.';if(S.tab==='enc')render(true);return}
+    const t=d+b;S.emsg=`${c.label}: d20 (${d}) ${sg(b)} = ${t} and ${dm.total} damage${res?` (precision ${res.pct}%)`:''}. Waiting for the result…`;
+    sendAct({enemyId:en.id,d,bonus:b,total:t,dmg:dm.total,ab:c.i,abn:c.f?c.f.name:undefined,pct:res?res.pct:undefined});
+    sendRoll({kind:'check',label:`${c.label} on ${en.name}`,d,bonus:b,total:t});
+    sendRoll({kind:'dice',label:`${c.dmg} damage${crit?' (critical)':''}`,rolls:dm.rolls,mod:dm.mod,total:dm.total});
+  }
+  if(S.tab==='enc')render(true);
+}
 function pAttack(){
   S.emsg='';if(!myTurnOk())return;
   const me=cur(),en=S.enemies.find(x=>x.id===S.atk.t);
   if(left(me,'main')<=0){S.emsg='You have no main actions left.';return}
   if(!en||!en.visible||en.hp<=0){S.emsg='Pick a target first.';return}
-  const d=1+Math.floor(Math.random()*20),b=+S.atk.b||0,crit=d===20,dm=rollF(S.atk.d||'1d6',crit);
-  if(!dm){S.emsg='Damage should look like 1d8+3.';return}
-  const t=d+b;S.lastSend=Date.now();S.emsg=`You rolled d20 (${d}) ${sg(b)} = ${t} and ${dm.total} damage. Waiting for the result…`;
-  sendAct({enemyId:en.id,d,bonus:b,total:t,dmg:dm.total,ab:-1});
-  sendRoll({kind:'check',label:'Attack on '+en.name,d,bonus:b,total:t});
-  sendRoll({kind:'dice',label:`${S.atk.d||'1d6'} damage${crit?' (critical)':''}`,rolls:dm.rolls,mod:dm.mod,total:dm.total});
+  const dmg=S.atk.d||'1d6';
+  if(!rollF(dmg,false)){S.emsg='Damage should look like 1d8+3.';return}
+  launchAttack({f:null,i:-1,enemyId:en.id,label:'basic attack',bonus:+S.atk.b||0,dmg});
 }
 function pAbility(i){
   S.emsg='';if(!myTurnOk())return;
-  const me=cur(),f=me.features[i];if(!f)return;
+  const me=cur(),f=feats(me)[i];if(!f)return;
   const ty=f.type||'free';
   if(ty!=='free'&&left(me,ty)<=0){S.emsg=`You have no ${ty} actions left.`;return}
   if(f.max>0&&f.uses<=0){S.emsg=`${f.name} has no uses left.`;return}
   S.lastSend=Date.now();
-  if(!f.dmg){S.emsg=`Using ${f.name}…`;sendAct({ab:i,util:true});return}
+  if(!f.dmg){S.emsg=`Using ${f.name}…`;sendAct({ab:i,abn:f.name,util:true});return}
   const en=S.enemies.find(x=>x.id===S.atk.t);
   if(!en||!en.visible||en.hp<=0){S.emsg='Pick a target first.';return}
-  const d=1+Math.floor(Math.random()*20),b=+f.bonus||0,crit=d===20,dm=rollF(f.dmg,crit);
-  if(!dm){S.emsg='That ability has a damage formula the host needs to fix.';return}
-  const t=d+b;S.emsg=`${f.name}: d20 (${d}) ${sg(b)} = ${t} and ${dm.total} damage. Waiting for the result…`;
-  sendAct({enemyId:en.id,d,bonus:b,total:t,dmg:dm.total,ab:i});
-  sendRoll({kind:'check',label:`${f.name} on ${en.name}`,d,bonus:b,total:t});
-  sendRoll({kind:'dice',label:`${f.dmg} damage${crit?' (critical)':''}`,rolls:dm.rolls,mod:dm.mod,total:dm.total});
+  if(!rollF(f.dmg,false)){S.emsg='That ability has a damage formula the host needs to fix.';return}
+  launchAttack({f,i,enemyId:en.id,label:f.name,bonus:+f.bonus||0,dmg:f.dmg});
 }
 function pEnd(){const me=cur(),cm=combatState();if(!db||!me||!cm||!cm.on||cm.turnId!==me.id){S.emsg='It is not your turn.';return}S.emsg='';db.collection('actions').add({lobby:S.code,t:Date.now(),kind:'end',charId:me.id,charName:me.name,done:false}).catch(()=>{})}
 const handled=new Set();
 function procActs(){
   if(S.role!=='host'||!db)return;
   for(const a of S.acts){
-    if(['custom','vote','buy'].includes(a.kind)||a.done||handled.has(a.id))continue;handled.add(a.id);
+    if(['custom','vote','buy','equip','useitem'].includes(a.kind)||a.done||handled.has(a.id))continue;handled.add(a.id);
     const cm=combatState(),en=S.enemies.find(x=>x.id===a.enemyId),ch=S.chars.find(x=>x.id===a.charId),nm=a.charName||'';
-    const mine=!!(cm&&cm.on&&ch&&cm.turnId===a.charId),f=a.kind==='attack'&&ch&&a.ab>=0?ch.features[a.ab]:null,ty=f?(f.type||'free'):'main';
+    const mine=!!(cm&&cm.on&&ch&&cm.turnId===a.charId),f=a.kind==='attack'&&ch&&a.ab>=0?(feats(ch)[a.ab]||null):null,ty=f?(f.type||'free'):'main';
     let msg,ok=false;
     if(!mine)msg='It is not '+(nm||'your')+'’s turn.';
     else if(a.kind==='end'){msg='Turn ended.';logEv(`${nm} ends their turn.`);nextTurn()}
-    else if(a.ab>=0&&!f)msg='That ability is not available.';
+    else if(a.ab>=0&&(!f||(a.abn&&f.name!==a.abn)))msg='That ability is not available.';
     else if(ty!=='free'&&left(ch,ty)<=0)msg=`No ${ty} actions left this turn.`;
     else if(f&&f.max>0&&f.uses<=0)msg=`${f.name} has no uses left.`;
+    else if(!a.util&&a.gateFail){ok=gateCfg().spend!==false;msg=`${nm}’s ${f?f.name:'attack'} failed the precision check (${a.pct}% of ${gateFor(f)}% needed).`;logEv(msg)}
+    else if(!a.util&&gateFor(f)>0&&!(+a.pct>=gateFor(f)))msg=`That attack needs a precision check of at least ${gateFor(f)}%.`;
     else if(a.util){ok=true;msg=`${nm} uses ${f.name}.`;logEv(msg)}
     else if(!en||!en.visible||en.hp<=0)msg='That target is not available.';
     else{
@@ -611,7 +719,7 @@ function procActs(){
     }
     if(ok){
       if(ty!=='free')bumpUsed(ch.id,ty,1);
-      if(f&&f.max>0){f.uses--;saveChar(ch)}
+      if(f&&f.max>0)spendUse(ch,f);
       const c2=combatState();
       if(c2&&c2.auto&&left(ch,'main')<=0&&left(ch,'sub')<=0){logEv(`${nm} is out of actions.`);nextTurn()}
     }
@@ -651,10 +759,10 @@ function encAct(a,b){
   else if(a==='qde'&&en){en.hp=Math.max(0,en.hp-amt());saveEnemy(en);afterEnemyHp(en)}
   else if(a==='qhe'&&en){en.hp=Math.min(en.max,en.hp+amt());saveEnemy(en);afterEnemyHp(en)}
   else if(a==='qd'&&ch){hurt(ch,amt());saveChar(ch)}
-  else if(a==='qh'&&ch){ch.hp=Math.min(ch.max,ch.hp+amt());saveChar(ch)}
+  else if(a==='qh'&&ch){ch.hp=Math.min(emax(ch),ch.hp+amt());saveChar(ch)}
   else if(a==='emove'&&en)useMove(en,i);
   else if(a==='rinit'){
-    S.chars.forEach(x=>{x.init=1+Math.floor(Math.random()*20)+mod(sc(x,SYS.initAb));saveChar(x)});
+    S.chars.forEach(x=>{x.init=1+Math.floor(Math.random()*20)+mod(ev(x,SYS.initAb))+calc(x).init;saveChar(x)});
     S.enemies.forEach(x=>{x.init=1+Math.floor(Math.random()*20)+mod(sc(x,SYS.initAb));saveEnemy(x)});
     const o=order(),prev=combatState()||{};setCombat({on:true,round:1,turnId:o[0]?o[0].o.id:null,log:['Combat begins.'],seq:(prev.seq||0)+1,used:o[0]?{[o[0].o.id]:{main:0,sub:0}}:{},auto:!!prev.auto});
   }
@@ -709,12 +817,12 @@ function encUI(){
   const last=S.acts.filter(a=>me&&a.charId===me.id&&a.done).sort((x,y)=>y.t-x.t)[0],note=last&&last.t>=(S.lastSend||0)?last.msg:S.emsg;
   let h=`<div class="card"><b>${cm.on?'Round '+cm.round:'No fight in progress'}</b>${cm.on?`<div class="chips" style="margin-top:8px">${o.map(x=>`<span class="oc ${x.o.id===cm.turnId?'on':''}">${esc(x.o.name)}</span>`).join('')}</div>`:'<p class="muted" style="margin:6px 0 0">The host will start the fight.</p>'}</div>`;
   if(cm.on&&mine){
-    const lm=left(me,'main'),ls=left(me,'sub'),list=me.features.map((f,i)=>({f,i})).filter(x=>actionable(x.f));
-    const grp=(ty,title)=>{const g=list.filter(x=>(x.f.type||'free')===ty);return g.length?`<div style="margin-top:10px"><b>${title}</b><div class="chips" style="margin-top:6px">${g.map(x=>{const f=x.f,off=(ty!=='free'&&left(me,ty)<=0)||(f.max>0&&f.uses<=0)||(f.dmg&&!alive.length);return `<button data-a="pab" data-i="${x.i}" ${off?'disabled':''} title="${esc(f.desc)}">${esc(f.name)}${f.dmg?` (${sg(+f.bonus||0)}, ${esc(f.dmg)})`:''}${f.max?` ${f.uses}/${f.max}`:''}</button>`}).join('')}</div></div>`:''};
+    const lm=left(me,'main'),ls=left(me,'sub'),list=feats(me).map((f,i)=>({f,i})).filter(x=>actionable(x.f));
+    const grp=(ty,title)=>{const g=list.filter(x=>(x.f.type||'free')===ty);return g.length?`<div style="margin-top:10px"><b>${title}</b><div class="chips" style="margin-top:6px">${g.map(x=>{const f=x.f,off=(ty!=='free'&&left(me,ty)<=0)||(f.max>0&&f.uses<=0)||(f.dmg&&!alive.length);return `<button data-a="pab" data-i="${x.i}" ${off?'disabled':''} title="${esc(f.desc)}">${esc(f.name)}${f.dmg?` (${sg(+f.bonus||0)}, ${esc(f.dmg)})`:''}${f.dmg&&gateFor(f)>0?` · ${gateFor(f)}% precision`:''}${f.max?` ${f.uses}/${f.max}`:''}</button>`}).join('')}</div></div>`:''};
     h+=`<div class="card cur"><h2>Your turn</h2><div class="chips"><span class="oc on">Main actions ${lm}/${+acts(me).main||0}</span><span class="oc on">Sub actions ${ls}/${+acts(me).sub||0}</span></div>
     <div class="row" style="margin-top:10px"><label>Target<select id="at">${alive.map(e=>`<option value="${esc(e.id)}" ${e.id===S.atk.t?'selected':''}>${esc(e.name)}</option>`).join('')}</select></label><button data-a="pend">End my turn</button></div>
     ${grp('main','Main actions')}${grp('sub','Sub actions')}${grp('free','No action cost')}
-    <div class="row" style="margin-top:12px"><label class="s">To hit<input type="number" id="ab" value="${esc(S.atk.b)}"></label><label class="s">Damage<input id="ad" value="${esc(S.atk.d)}" placeholder="1d8+3"></label><button class="p" data-a="patk" ${alive.length&&lm>0?'':'disabled'}>Basic attack (main action)</button></div>
+    <div class="row" style="margin-top:12px"><label class="s">To hit<input type="number" id="ab" value="${esc(S.atk.b)}"></label><label class="s">Damage<input id="ad" value="${esc(S.atk.d)}" placeholder="1d8+3"></label><button class="p" data-a="patk" ${alive.length&&lm>0?'':'disabled'}>Basic attack (main action${gateFor(null)>0?`, ${gateFor(null)}% precision`:''})</button></div>
     ${lm<=0&&ls<=0?'<p class="muted" style="margin:10px 0 0">You are out of actions. End your turn when you are ready.</p>':''}<p class="muted" aria-live="polite" style="margin:8px 0 0">${esc(note||'')}</p></div>`;
   }else if(cm.on)h+=`<div class="card"><p class="muted" style="margin:0">${me?'Waiting for your turn.':'Pick a character on the Sheet tab to take part.'}</p></div>`;
   h+=customCard(me);
@@ -725,12 +833,12 @@ function encUI(){
 }
 function combat(){
   const o=order(),cm=combatState()||{on:false,round:1,turnId:null,log:[]};
-  let h=reqCards()+`<div class="card"><div class="cb"><b>${cm.on?'Round '+cm.round:'No fight in progress'}</b><button class="p" data-a="rinit">Roll initiative for all</button><button data-a="next">Next turn</button><button class="d" data-a="endc">End combat</button><button data-a="cauto" class="${cm.auto?'on':''}" title="End a player’s turn automatically when they have no actions left">Auto-end turns: ${cm.auto?'on':'off'}</button></div><p class="muted" style="margin:8px 0 0">Edit any initiative number by hand. Each combatant gets a fresh set of actions when their turn starts. Use the Main −/+ and Sub −/+ buttons to spend or give back an action.</p></div>`;
+  let h=reqCards()+`<div class="card"><div class="cb"><b>${cm.on?'Round '+cm.round:'No fight in progress'}</b><button class="p" data-a="rinit">Roll initiative for all</button><button data-a="next">Next turn</button><button class="d" data-a="endc">End combat</button><button data-a="cauto" class="${cm.auto?'on':''}" title="End a player’s turn automatically when they have no actions left">Auto-end turns: ${cm.auto?'on':'off'}</button></div>${gateCtl()}<p class="muted" style="margin:8px 0 0">Edit any initiative number by hand. Each combatant gets a fresh set of actions when their turn starts. Use the Main −/+ and Sub −/+ buttons to spend or give back an action.</p></div>`;
   if(!o.length)return h+'<p class="muted">Add characters or enemies first.</p>';
   h+=o.map(x=>{
     const e=x.o,isE=x.k==='e',on=cm.on&&cm.turnId===e.id;
     const mvBtns=isE&&on&&e.hp>0?`<div class="cb" style="margin-top:10px"><label style="min-width:170px">Target<select id="tg">${S.chars.map(c=>`<option value="${esc(c.id)}" ${c.id===S.tgt?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>${e.moves.map((m,i)=>{const ty=m.type||'main',off=ty!=='free'&&left(e,ty)<=0;return `<button class="p" data-a="emove" data-id="${esc(e.id)}" data-i="${i}" ${off?'disabled':''} title="${esc(m.desc)}${off?' (no '+ty+' actions left)':''}">${esc(m.name)}${ty==='free'?'':` · ${ty}`}</button>`}).join('')}</div>`:'';
-    return `<div class="card ${on?'cur':''} ${isE&&e.hp<=0?'ghost':''}"><div class="cb"><label style="width:80px">Init<input type="number" ${isE?'data-pe="init"':'data-p="init"'} data-id="${esc(e.id)}" value="${e.init||0}"></label>${isE&&e.img?`<img class="tok" src="${esc(e.img)}" alt="">`:''}<div style="flex:1;min-width:140px"><b>${esc(e.name)}</b>${isE?' <span class="tag">Enemy</span>':''} <span class="muted">HP ${e.hp}/${e.max}${e.temp?` +${e.temp}`:''} · AC ${e.ac}</span><div class="bar ${isE?'en':''}"><i style="width:${bar(e)}%"></i></div><small class="muted">${esc((e.cond||[]).join(', '))}</small></div><input type="number" value="1" min="0" id="q${esc(e.id)}" aria-label="Amount"><button class="d" data-a="${isE?'qde':'qd'}" data-id="${esc(e.id)}">Damage</button><button data-a="${isE?'qhe':'qh'}" data-id="${esc(e.id)}">Heal</button>${isE?`<button data-a="evis" data-id="${esc(e.id)}">${e.visible?'Hide':'Reveal'}</button>`:''}</div>${on?actBar(e):''}${mvBtns}</div>`;
+    return `<div class="card ${on?'cur':''} ${isE&&e.hp<=0?'ghost':''}"><div class="cb"><label style="width:80px">Init<input type="number" ${isE?'data-pe="init"':'data-p="init"'} data-id="${esc(e.id)}" value="${e.init||0}"></label>${isE&&e.img?`<img class="tok" src="${esc(e.img)}" alt="">`:''}<div style="flex:1;min-width:140px"><b>${esc(e.name)}</b>${isE?' <span class="tag">Enemy</span>':''} <span class="muted">HP ${e.hp}/${emax(e)}${e.temp?` +${e.temp}`:''} · AC ${eac(e)}</span><div class="bar ${isE?'en':''}"><i style="width:${bar(e)}%"></i></div><small class="muted">${esc((e.cond||[]).join(', '))}</small></div><input type="number" value="1" min="0" id="q${esc(e.id)}" aria-label="Amount"><button class="d" data-a="${isE?'qde':'qd'}" data-id="${esc(e.id)}">Damage</button><button data-a="${isE?'qhe':'qh'}" data-id="${esc(e.id)}">Heal</button>${isE?`<button data-a="evis" data-id="${esc(e.id)}">${e.visible?'Hide':'Reveal'}</button>`:''}</div>${on?actBar(e):''}${mvBtns}</div>`;
   }).join('');
   const lg=(cm.log||[]).slice().reverse();
   if(lg.length)h+=`<div class="card"><h2>Combat log</h2><div class="lg">${lg.map(x=>`<div>${esc(x)}</div>`).join('')}</div></div>`;
@@ -738,13 +846,30 @@ function combat(){
 }
 /* ===== Shared music: the host uploads tracks, everyone plays them in sync ===== */
 const AUD=new Audio();AUD.preload='auto';
-const blobs=new Map(),loading=new Map(),MAXB=15*1048576,CHUNK=120000;
+const blobs=new Map(),loading=new Map(),parts_=new Map(),READY=new Set(),MAXB=15*1048576,CHUNK=120000;
 let MV=0.8;try{const v=parseFloat(localStorage.getItem('tk-mv'));if(v>=0&&v<=1)MV=v}catch(e){}
-const mus={track:null,name:'',playing:false,loop:false,bvol:1,pos0:0,t0:0,seen:false,load:0,blocked:false,muted:false,err:'',recv:0};
-const H={trackId:'',playing:false,loop:false,vol:1,hvol:0.8};
+const mus={track:null,name:'',playing:false,loop:false,bvol:1,fi:0,fo:0,fadeN:null,fadeT0:0,fadeDur:0,pos0:0,t0:0,seen:false,load:0,blocked:false,muted:false,err:'',recv:0,tries:0};
+const H={trackId:'',playing:false,loop:false,vol:1,hvol:0.8,fi:2,fo:3,gap:0,auto:true,repeat:false,fadeN:0,fadeT0:0,fadeDur:0,_init:false};
+const FADE={t0:0};
 const fmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 const b64ToBytes=b=>{const r=atob(b),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u};
-function setVol(){AUD.volume=S.role==='player'?(mus.muted?0:Math.min(1,MV*mus.bvol)):H.hvol}
+const sleepMs=ms=>new Promise(r=>setTimeout(r,ms));
+async function retry(fn,n){let e;for(let k=0;k<n;k++){try{return await fn()}catch(x){e=x;if(k<n-1)await sleepMs(Math.min(8000,400*Math.pow(2,k)))}}throw e}
+/* volume = base volume x fade. The fade comes from: fade-in after every (re)start, fade-out near the end of a song, and a manual "fade out" ramp. */
+function fadeMult(fi,fo,loop,man){
+  const now=performance.now();let m=1;
+  if(fi>0)m=Math.min(m,Math.max(0,(now-FADE.t0)/1000)/fi);
+  const d=AUD.duration;
+  if(fo>0&&!loop&&isFinite(d)&&d>0)m=Math.min(m,Math.max(0,d-AUD.currentTime)/fo);
+  if(man&&man.dur>0)m=Math.min(m,Math.max(0,1-((now-man.t0)/1000)/man.dur));
+  m=Math.max(0,Math.min(1,m));return m*m*(3-2*m);
+}
+function setVol(){
+  const host=S.role!=='player';
+  const base=host?H.hvol:(mus.muted?0:Math.min(1,MV*mus.bvol));
+  const m=host?fadeMult(H.fi,H.fo,H.loop,{t0:H.fadeT0,dur:H.fadeDur}):fadeMult(mus.fi,mus.fo,mus.loop,{t0:mus.fadeT0,dur:mus.fadeDur});
+  AUD.volume=Math.max(0,Math.min(1,base*m));
+}
 function renderBar(){
   const b=E('mbar');if(!b)return;
   const show=S.role==='player'&&!!S.code&&!!mus.track;
@@ -752,34 +877,78 @@ function renderBar(){
   if(!show)return;
   E('mbn').textContent='♪ '+(mus.name||'Music')+(mus.load?` – loading ${mus.load}%`:'')+(mus.err?` – ${mus.err}`:(mus.playing||mus.load?'':' – paused'));
   E('mbe').style.display=mus.blocked?'':'none';
+  const r=E('mbr');if(r)r.style.display=mus.err&&mus.tries>8?'':'none';
   E('mbm').textContent=mus.muted?'Unmute':'Mute';
   const sl=E('pvol');if(document.activeElement!==sl)sl.value=Math.round(MV*100);
 }
-function ensureLoaded(id){
+/* download a shared file in pieces. Each piece is retried, finished pieces are kept if the download is interrupted, and the final size is checked. */
+function ensureLoaded(id,coll,onProg){
+  coll=coll||'tracks';
   if(blobs.has(id))return Promise.resolve(blobs.get(id));
   if(loading.has(id))return loading.get(id);
   const pr=(async()=>{
-    const ms=await db.doc('tracks/'+id).get();if(!ms.exists)throw new Error('missing');
-    const m=ms.data(),parts=new Array(m.chunks);let done=0,next=0;
-    if(mus.track===id)mus.name=m.name;
-    const worker=async()=>{while(next<m.chunks){const i=next++,g=await db.doc('audio/'+id+'_'+i).get();if(!g.exists)throw new Error('chunk');parts[i]=b64ToBytes(g.data().data);done++;mus.load=Math.round(done*100/m.chunks);renderBar()}};
-    await Promise.all([worker(),worker(),worker(),worker()]);
-    const url=URL.createObjectURL(new Blob(parts,{type:m.mime||'audio/mpeg'}));blobs.set(id,url);mus.load=0;renderBar();return url;
+    const ms=await retry(async()=>{const x=await db.doc(coll+'/'+id).get();if(!x.exists)throw new Error('missing');return x},5);
+    const m=ms.data();let parts=parts_.get(id);
+    if(!parts||parts.length!==m.chunks){parts=new Array(m.chunks);parts_.set(id,parts)}
+    let done=parts.filter(Boolean).length,next=0;
+    if(coll==='tracks'&&mus.track===id&&!mus.name)mus.name=m.name;
+    const prog=()=>{const pc=Math.round(done*100/m.chunks);if(onProg)onProg(pc);else if(coll==='tracks'){mus.load=pc;renderBar()}};
+    prog();
+    const worker=async()=>{
+      for(;;){
+        let i=-1;
+        while(next<m.chunks){const k=next++;if(!parts[k]){i=k;break}}
+        if(i<0)return;
+        const g=await retry(async()=>{const x=await db.doc('audio/'+id+'_'+i).get();if(!x.exists||!x.data()||!x.data().data)throw new Error('chunk');return x},6);
+        parts[i]=b64ToBytes(g.data().data);done++;prog();
+      }
+    };
+    await Promise.all([worker(),worker(),worker()]);
+    const bytes=parts.reduce((t,x)=>t+x.length,0);
+    if(m.size&&bytes!==m.size){parts_.delete(id);throw new Error('size')}
+    const url=URL.createObjectURL(new Blob(parts,{type:m.mime||'audio/mpeg'}));
+    blobs.set(id,url);parts_.delete(id);
+    if(coll==='tracks'){if(!onProg){mus.load=0;renderBar()}READY.add(id);reportReady()}
+    return url;
   })();
   loading.set(id,pr);
-  pr.catch(()=>{loading.delete(id);mus.load=0;mus.err='could not load this track';renderBar()});
+  pr.then(()=>loading.delete(id),()=>{loading.delete(id);if(coll==='tracks'&&!onProg){mus.load=0;renderBar()}});
   return pr;
+}
+let repT=0;
+function reportReady(){
+  if(S.role!=='player'||!db||!S.me)return;
+  const mine=[...READY].slice(-12);
+  if(JSON.stringify(mine)===JSON.stringify(S.me.mready||[]))return;
+  clearTimeout(repT);repT=setTimeout(()=>{db.doc('players/'+S.me.id).update({mready:mine}).catch(()=>{})},400);
+}
+const PRE={key:'',running:false};
+function applyQueueKey(){const q=(S.lobby&&S.lobby.mqueue)||[],k=JSON.stringify(q.map(x=>x.id));if(k===PRE.key)return;PRE.key=k;preloadQueue()}
+async function preloadQueue(){
+  if(PRE.running||!db)return;PRE.running=true;
+  try{for(const it of ((S.lobby&&S.lobby.mqueue)||[]).slice(0,2)){if(!blobs.has(it.id)){try{await ensureLoaded(it.id,'tracks',()=>{})}catch(e){}}}}
+  finally{PRE.running=false}
+}
+function loadTrack(id,attempt){
+  ensureLoaded(id).then(()=>{mus.err='';mus.tries=0;renderBar();if(mus.track===id)syncPlay()}).catch(()=>{
+    if(mus.track!==id||blobs.has(id))return;
+    mus.tries=(attempt||0)+1;
+    if(mus.tries>8){mus.err='could not load this track';renderBar();return}
+    mus.err=`retrying (${mus.tries})`;renderBar();
+    setTimeout(()=>{if(mus.track===id&&!blobs.has(id))loadTrack(id,mus.tries)},Math.min(15000,1500*mus.tries));
+  });
 }
 function applyMusicKey(){const m=S.lobby&&S.lobby.music,k=JSON.stringify(m||null);if(k===S.musKey)return;S.musKey=k;applyMusic(m)}
 function applyMusic(m){
   mus.err='';
-  if(!m||!m.trackId){AUD.pause();mus.track=null;mus.playing=false;mus.seen=false;mus.load=0;renderBar();return}
+  if(!m||!m.trackId){AUD.pause();mus.track=null;mus.playing=false;mus.seen=false;mus.load=0;mus.fadeDur=0;renderBar();return}
   const live=mus.seen&&mus.track===m.trackId,age=(Date.now()-(m.ref||0))/1000;
   mus.pos0=m.playing?(live?m.pos+0.25:m.pos+(age>=0&&age<45?age:0)):m.pos;
   mus.t0=performance.now();mus.recv=mus.t0;mus.playing=!!m.playing;mus.loop=!!m.loop;mus.bvol=m.vol==null?1:+m.vol;
+  mus.fi=+m.fi||0;mus.fo=+m.fo||0;
+  if(m.fade&&m.fade.dur>0){if(m.fade.n!==mus.fadeN){mus.fadeN=m.fade.n;mus.fadeT0=performance.now();mus.fadeDur=+m.fade.dur}}else mus.fadeDur=0;
   mus.track=m.trackId;mus.name=m.name||mus.name;mus.seen=true;setVol();renderBar();
-  const id=m.trackId;
-  ensureLoaded(id).then(()=>{if(mus.track===id)syncPlay()}).catch(()=>{});
+  if(blobs.has(m.trackId))syncPlay();else{mus.tries=0;loadTrack(m.trackId,0)}
 }
 function syncPlay(){
   if(AUD._tid!==mus.track){AUD.src=blobs.get(mus.track);AUD._tid=mus.track}
@@ -789,35 +958,66 @@ function syncPlay(){
     if(ok){if(mus.loop)want=want%d;else if(want>=d){AUD.pause();return}}
     let diff=Math.abs(AUD.currentTime-want);if(mus.loop&&ok)diff=Math.min(diff,d-diff);
     if(!mus.playing){AUD.pause();if(diff>0.3)AUD.currentTime=want;return}
-    if(AUD.paused||diff>1)AUD.currentTime=want;
-    AUD.play().then(()=>{mus.blocked=false;renderBar()}).catch(()=>{mus.blocked=true;renderBar()});
+    if(AUD.paused){FADE.t0=performance.now();AUD.currentTime=want}else if(diff>1)AUD.currentTime=want;
+    setVol();
+    AUD.play().then(()=>{mus.blocked=false;renderBar()}).catch(e=>{
+      if(e&&e.name==='AbortError'){setTimeout(()=>{if(mus.playing&&AUD.paused)syncPlay()},400);return}
+      mus.blocked=true;renderBar();
+    });
   };
   if(AUD.readyState>=1)go();else AUD.addEventListener('loadedmetadata',go,{once:true});
 }
 function pubMusic(){
   if(!db||!S.code)return;
   const t=S.tracks.find(x=>x.id===H.trackId);
-  db.doc('lobbies/'+S.code).update({music:{trackId:H.trackId,name:t?t.name:'',playing:H.playing,pos:AUD.currentTime||0,ref:Date.now(),loop:H.loop,vol:H.vol}}).catch(()=>{});
+  db.doc('lobbies/'+S.code).update({music:{trackId:H.trackId,name:t?t.name:'',playing:H.playing,pos:AUD.currentTime||0,ref:Date.now(),loop:H.loop,vol:H.vol,fi:H.fi,fo:H.fo,fade:H.fadeDur>0?{n:H.fadeN,dur:H.fadeDur}:null}}).catch(()=>{});
 }
 const setUp=t=>{S.upmsg=t;const e=E('mup');if(e)e.textContent=t};
+/* ----- the host's queue ----- */
+const qList=()=>(S.lobby&&S.lobby.mqueue)||[];
+function setQueue(q){q=q.slice(0,50);if(S.lobby)S.lobby.mqueue=q;if(db&&S.code)db.doc('lobbies/'+S.code).update({mqueue:q}).catch(()=>{});preloadQueue()}
+function playNext(){
+  const q=[...qList()];
+  while(q.length){
+    const n=q.shift();
+    if(!S.tracks.some(t=>t.id===n.id))continue;
+    setQueue(H.repeat?[...q,n]:q);hostPlay(n.id);return true;
+  }
+  setQueue([]);return false;
+}
+function hostFade(sec,then){
+  if(!H.playing||!(sec>0)){if(then)then();return}
+  H.fadeN=Date.now();H.fadeT0=performance.now();H.fadeDur=sec;pubMusic();
+  clearTimeout(H._ft);H._ft=setTimeout(()=>{H.fadeDur=0;if(then)then()},sec*1000+80);
+}
+function hostNext(){hostFade(H.fo,()=>{if(!playNext())hostStop()})}
 async function hostPlay(id){
   const t=S.tracks.find(x=>x.id===id);if(!t)return;
-  setUp('');
+  setUp('');clearTimeout(H._ft);
   try{
     const url=blobs.get(id)||await ensureLoaded(id);
     if(AUD._tid!==id){AUD.src=url;AUD._tid=id}
-    AUD.loop=H.loop;AUD.volume=H.hvol;H.trackId=id;AUD.currentTime=0;await AUD.play();H.playing=true;pubMusic();
+    H.fadeDur=0;AUD.loop=H.loop;H.trackId=id;AUD.currentTime=0;FADE.t0=performance.now();setVol();
+    await AUD.play();H.playing=true;pubMusic();
   }catch(e){H.playing=false;setUp('This browser could not play that track.')}
   if(S.tab==='music')render(true);
 }
-function hostToggle(){if(!H.trackId)return;if(H.playing){AUD.pause();H.playing=false}else{AUD.play().catch(()=>{});H.playing=true}pubMusic()}
-function hostStop(){AUD.pause();try{AUD.currentTime=0}catch(e){}H.trackId='';H.playing=false;AUD._tid=null;pubMusic()}
+function hostToggle(){
+  if(!H.trackId)return;
+  clearTimeout(H._ft);
+  if(H.playing){AUD.pause();H.playing=false}
+  else{H.fadeDur=0;FADE.t0=performance.now();setVol();AUD.play().catch(()=>{});H.playing=true}
+  pubMusic();
+}
+function hostStop(){clearTimeout(H._ft);H.fadeDur=0;AUD.pause();try{AUD.currentTime=0}catch(e){}H.trackId='';H.playing=false;AUD._tid=null;pubMusic()}
 async function delTrack(t){
   if(H.trackId===t.id)hostStop();
-  blobs.delete(t.id);
+  blobs.delete(t.id);parts_.delete(t.id);
+  if(qList().some(x=>x.id===t.id))setQueue(qList().filter(x=>x.id!==t.id));
   if(db){for(let i=0;i<(t.chunks||0);i++)db.doc('audio/'+t.id+'_'+i).delete().catch(()=>{});db.doc('tracks/'+t.id).delete().catch(()=>{})}
   else{S.tracks=S.tracks.filter(x=>x!==t);render(true)}
 }
+const readSlice=(f,i)=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=rej;r.readAsDataURL(f.slice(i*CHUNK,(i+1)*CHUNK))});
 async function addTracks(files){
   for(const f of files){
     if(f.size>MAXB){setUp(`${f.name} is over 15 MB and was skipped.`);continue}
@@ -827,48 +1027,103 @@ async function addTracks(files){
     if(dur<0){setUp(`${f.name} cannot be played by this browser.`);blobs.delete(id);continue}
     if(!db){S.tracks.push({id,name,size:f.size,dur,t:Date.now()});setUp('');render(true);continue}
     try{
+      const lens=[];
       for(let i=0;i<n;i++){
-        const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=rej;r.readAsDataURL(f.slice(i*CHUNK,(i+1)*CHUNK))});
-        await db.doc('audio/'+id+'_'+i).set({lobby:S.code,data:b64});
-        setUp(`Uploading ${f.name}… ${Math.round((i+1)*100/n)}%`);
+        const b64=await readSlice(f,i);lens[i]=b64.length;
+        await retry(()=>db.doc('audio/'+id+'_'+i).set({lobby:S.code,data:b64}),5);
+        setUp(`Uploading ${name}… ${Math.round((i+1)*90/n)}%`);
       }
-      await db.doc('tracks/'+id).set({id,lobby:S.code,name,size:f.size,chunks:n,mime:f.type||'audio/mpeg',dur,t:Date.now()});
+      /* read every piece back before anyone can see the track, and rewrite any that did not arrive intact */
+      let next=0,checked=0;
+      const check=async()=>{
+        for(;;){
+          const i=next++;if(i>=n)return;
+          const g=await retry(async()=>db.doc('audio/'+id+'_'+i).get(),4);
+          if(!g.exists||!g.data()||(g.data().data||'').length!==lens[i]){
+            const b64=await readSlice(f,i);
+            await retry(()=>db.doc('audio/'+id+'_'+i).set({lobby:S.code,data:b64}),5);
+          }
+          checked++;setUp(`Checking ${name}… ${90+Math.round(checked*10/n)}%`);
+        }
+      };
+      await Promise.all([check(),check(),check()]);
+      await retry(()=>db.doc('tracks/'+id).set({id,lobby:S.code,name,size:f.size,chunks:n,mime:f.type||'audio/mpeg',dur,t:Date.now()}),5);
       setUp('');
-    }catch(e){setUp(`Could not upload ${f.name}. Try again.`)}
+    }catch(e){
+      setUp(`Could not upload ${f.name}. Check your connection and try again.`);
+      for(let i=0;i<n;i++)db.doc('audio/'+id+'_'+i).delete().catch(()=>{});
+      blobs.delete(id);
+    }
   }
 }
+/* ----- who has the song downloaded ----- */
+function readyFor(id){
+  const ps=S.players,have=ps.filter(p=>(p.mready||[]).includes(id));
+  return{n:have.length,total:ps.length,waiting:ps.filter(p=>!(p.mready||[]).includes(id)).map(p=>p.name)};
+}
+function setFade(t){
+  const k=t.dataset.mf;
+  if(k==='auto'||k==='repeat')H[k]=!!t.checked;else H[k]=Math.max(0,Math.min(k==='gap'?10:15,+t.value||0));
+  if(db&&S.code)db.doc('lobbies/'+S.code).update({mfade:{fi:H.fi,fo:H.fo,gap:H.gap,auto:H.auto,repeat:H.repeat}}).catch(()=>{});
+  if(H.playing)pubMusic();
+  render(true);
+}
+function hostLoadFade(){const f=S.lobby&&S.lobby.mfade;if(f&&!H._init)Object.assign(H,{fi:+f.fi||0,fo:+f.fo||0,gap:+f.gap||0,auto:f.auto!==false,repeat:!!f.repeat});H._init=true}
 function musicAct(a,b){
   if(a==='pmute'){mus.muted=!mus.muted;setVol();renderBar();return true}
-  if(a==='penable'){AUD.play().then(()=>{mus.blocked=false;renderBar()}).catch(()=>{});return true}
+  if(a==='penable'){AUD.play().then(()=>{mus.blocked=false;renderBar();if(mus.track)syncPlay()}).catch(()=>{});return true}
+  if(a==='pretry'){mus.tries=0;mus.err='';renderBar();if(mus.track)loadTrack(mus.track,0);return true}
   if(!dm())return false;
-  const t=S.tracks.find(x=>x.id===b.dataset.id);
+  const t=S.tracks.find(x=>x.id===b.dataset.id),i=+b.dataset.i,q=[...qList()];
   if(a==='mplay'&&t)hostPlay(t.id);
   else if(a==='mtog')hostToggle();
   else if(a==='mstop')hostStop();
   else if(a==='mloop'){H.loop=!H.loop;AUD.loop=H.loop;pubMusic()}
   else if(a==='mdel'&&t){if(!confirm('Delete '+t.name+'?'))return true;delTrack(t)}
+  else if(a==='mq'&&t)setQueue([...q,{id:t.id,name:t.name}]);
+  else if(a==='mqdel'){q.splice(i,1);setQueue(q)}
+  else if(a==='mqup'&&i>0){[q[i-1],q[i]]=[q[i],q[i-1]];setQueue(q)}
+  else if(a==='mqdn'&&i<q.length-1){[q[i+1],q[i]]=[q[i],q[i+1]];setQueue(q)}
+  else if(a==='mqclear')setQueue([]);
+  else if(a==='mqshuf'){for(let k=q.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[q[k],q[j]]=[q[j],q[k]]}setQueue(q)}
+  else if(a==='mqplay'){if(!playNext())setUp('The queue is empty.')}
+  else if(a==='mnext')hostNext();
+  else if(a==='mfadep')hostFade(H.fo||3,()=>{if(H.playing)hostToggle()});
   else return false;
   return true;
 }
 function musicUI(){
-  const ct=S.tracks.find(t=>t.id===H.trackId);
-  const lib=S.tracks.map(t=>`<div class="cb" style="margin-bottom:8px"><b style="flex:1;min-width:150px">${esc(t.name)} <small class="muted">${fmt(t.dur)} · ${(t.size/1048576).toFixed(1)} MB</small></b><button class="p" data-a="mplay" data-id="${esc(t.id)}">Play</button><button class="d" data-a="mdel" data-id="${esc(t.id)}">Delete</button></div>`).join('');
-  return `<div class="card"><h2>Now playing</h2><p style="margin:0 0 10px">${ct?esc(ct.name):'Nothing playing'}</p>
-  <div class="cb"><button class="p" data-a="mtog">${H.playing?'Pause':'Play'}</button><button data-a="mstop">Stop</button><button data-a="mloop" class="${H.loop?'on':''}">Loop</button><span id="mtime" class="muted">0:00 / 0:00</span></div>
+  const ct=S.tracks.find(t=>t.id===H.trackId),q=qList();
+  const rd=id=>{const r=readyFor(id);return r.total?`<span class="muted">${r.n}/${r.total} players ready${r.waiting.length&&r.n<r.total?' (waiting: '+esc(r.waiting.join(', '))+')':''}</span>`:''};
+  const lib=S.tracks.map(t=>`<div class="cb" style="margin-bottom:8px"><b style="flex:1;min-width:150px">${esc(t.name)} <small class="muted">${fmt(t.dur)} · ${(t.size/1048576).toFixed(1)} MB</small></b><button class="p" data-a="mplay" data-id="${esc(t.id)}">Play</button><button data-a="mq" data-id="${esc(t.id)}">Add to queue</button><button class="d" data-a="mdel" data-id="${esc(t.id)}">Delete</button></div>`).join('');
+  const nf=(k,l,mx)=>`<label class="s">${l}<input type="number" min="0" max="${mx}" step="0.5" data-mf="${k}" value="${H[k]}"></label>`;
+  const qh=q.map((x,i)=>`<div class="cb" style="margin-bottom:6px"><span style="width:24px" class="muted">${i+1}.</span><b style="flex:1;min-width:140px">${esc(x.name)}</b>${i<2?rd(x.id):''}<button data-a="mqup" data-i="${i}" ${i?'':'disabled'} aria-label="Move up">↑</button><button data-a="mqdn" data-i="${i}" ${i<q.length-1?'':'disabled'} aria-label="Move down">↓</button><button class="d" data-a="mqdel" data-i="${i}" aria-label="Remove">✕</button></div>`).join('');
+  return `<div class="card"><h2>Now playing</h2><p style="margin:0 0 10px">${ct?esc(ct.name):'Nothing playing'}${ct?' '+rd(ct.id):''}</p>
+  <div class="cb"><button class="p" data-a="mtog">${H.playing?'Pause':'Play'}</button><button data-a="mfadep" title="Fade the music out, then pause">Fade out and pause</button><button data-a="mnext">Next song</button><button data-a="mstop">Stop</button><button data-a="mloop" class="${H.loop?'on':''}">Loop</button><span id="mtime" class="muted">0:00 / 0:00</span></div>
   <input type="range" id="mseek" min="0" max="1000" value="0" style="margin:12px 0" aria-label="Position">
   <div class="row"><label>Your volume<input type="range" id="mvol" min="0" max="100" value="${Math.round(H.hvol*100)}"></label><label>Players’ volume<input type="range" id="mpvol" min="0" max="100" value="${Math.round(H.vol*100)}"></label></div>
   <p class="muted">Players also have their own volume slider and mute button, so they can turn you down.</p></div>
-  <div class="card"><h2>Add music</h2><input type="file" id="mfile" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" multiple><p class="muted" id="mup">${esc(S.upmsg)}</p><p class="muted" style="margin:0">MP3, WAV, OGG, M4A, FLAC and other formats your browser can play. Up to 15 MB each. Tracks are sent to the game once and stay in the library until you delete them.</p></div>
+  <div class="card"><h2>Queue</h2><div class="cb" style="margin-bottom:10px"><button class="p" data-a="mqplay">${H.playing?'Skip to the queue':'Play the queue'}</button><button data-a="mqshuf" ${q.length>1?'':'disabled'}>Shuffle</button><button class="d" data-a="mqclear" ${q.length?'':'disabled'}>Clear</button></div>${qh||'<p class="muted" style="margin:0">The queue is empty. Use Add to queue on a song in the library.</p>'}
+  <div class="row" style="margin-top:12px">${nf('fi','Fade in (s)',15)}${nf('fo','Fade out (s)',15)}${nf('gap','Gap between songs (s)',10)}</div>
+  <div class="cb" style="margin-top:8px"><label class="ck"><input type="checkbox" data-mf="auto" ${H.auto?'checked':''}> Play the next song automatically</label><label class="ck"><input type="checkbox" data-mf="repeat" ${H.repeat?'checked':''}> Repeat the queue</label></div>
+  <p class="muted" style="margin:8px 0 0">Songs fade in when they start and fade out before they end. Players download the next two songs in advance so they start on time.</p></div>
+  <div class="card"><h2>Add music</h2><input type="file" id="mfile" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" multiple><p class="muted" id="mup">${esc(S.upmsg)}</p><p class="muted" style="margin:0">MP3, WAV, OGG, M4A, FLAC and other formats your browser can play. Up to 15 MB each. Each song is sent to the game once, checked, and stays in the library until you delete it.</p></div>
   <div class="card"><h2>Library</h2>${lib||'<p class="muted" style="margin:0">No tracks yet.</p>'}</div>`;
 }
-AUD.addEventListener('ended',()=>{if(S.role==='host'&&H.trackId&&!AUD.loop){H.playing=false;pubMusic();if(S.tab==='music')render(true)}});
+AUD.addEventListener('ended',()=>{
+  if(S.role!=='host'||!H.trackId||AUD.loop)return;
+  H.playing=false;H.fadeDur=0;pubMusic();
+  if(H.auto&&qList().length)setTimeout(()=>{if(!H.playing)playNext()},Math.max(0,H.gap)*1000);
+  if(S.tab==='music')render(true);
+});
 setInterval(()=>{
   const t=E('mtime');if(!t)return;
   const d=AUD.duration;t.textContent=fmt(AUD.currentTime)+' / '+fmt(isFinite(d)?d:0);
   const sk=E('mseek');if(sk&&document.activeElement!==sk&&isFinite(d)&&d>0)sk.value=Math.round(AUD.currentTime/d*1000);
 },500);
+setInterval(()=>{if(!AUD.paused)setVol()},100);
 setInterval(()=>{if(S.role==='host'&&H.playing&&!AUD.paused)pubMusic()},10000);
-setInterval(()=>{if(S.role==='player'&&mus.playing&&performance.now()-mus.recv>35000){mus.playing=false;AUD.pause();renderBar()}},5000);
+setInterval(()=>{if(S.role==='player'&&mus.playing&&performance.now()-mus.recv>60000){mus.playing=false;AUD.pause();renderBar()}},5000);
 /* ===== Custom action requests: players describe it, the host sets the rules ===== */
 const pendBadge=()=>{const n=S.acts.filter(a=>a.kind==='custom'&&a.status==='pending').length;return n?` (${n})`:''};
 const chkName=c=>c.t==='skill'?c.k:c.t==='flat'?'d20':ABL(c.k)+(c.t==='save'?' save':' check');
@@ -917,7 +1172,7 @@ function pCheck(id,i){
   if(!db||!me||!a||a.status!=='approved'||rolling.has(id+':'+i)||(a.results||[]).some(r=>r.i===i))return;
   const c=(a.checks||[])[i];if(!c)return;
   rolling.add(id+':'+i);
-  const bonus=(c.t==='ability'?mod(sc(me,c.k)):c.t==='save'?sBonus(me,c.k):c.t==='skill'?skBonus(me,c.k):0)+condMod(me),d=1+Math.floor(Math.random()*20),total=d+bonus,label=chkName(c);
+  const bonus=(c.t==='ability'?mod(ev(me,c.k)):c.t==='save'?sBonus(me,c.k):c.t==='skill'?skBonus(me,c.k):0)+condMod(me),d=1+Math.floor(Math.random()*20),total=d+bonus,label=chkName(c);
   const results=[...(a.results||[]),{i,label,d,bonus,total,dc:+c.dc||0,pass:total>=(+c.dc||0)}],upd={results};
   if(results.length>=a.checks.length){upd.status='done';upd.outcome=results.every(r=>r.pass)?'success':'failure'}
   db.collection('actions').doc(id).update(upd).catch(()=>{});
@@ -939,9 +1194,18 @@ function customCard(me){
 }
 /* ===== Character files: save sheets to a file, load them into any game ===== */
 const exportChar=x=>({name:x.name,race:x.race,class:x.cls,level:x.level,hp:{current:x.hp,max:x.max},temp:x.temp,ac:x.ac,speed:x.speed,abilities:x.abil,saves:x.saves,skills:x.skills,features:x.features,inventory:x.inv,conditions:x.cond,custom:x.custom,notes:x.notes,wallet:x.wallet||{},actions:x.actions||{main:1,sub:1}});
-const fileObj=list=>({format:'table-keeper-characters',version:1,saved:new Date().toISOString(),system:clone(SYS),characters:list.map(exportChar)});
+const fileObj=list=>({format:'table-keeper-characters',version:1,saved:new Date().toISOString(),system:clone(SYS),items:itemsFor(list),characters:list.map(exportChar)});
+function itemsFor(list){const ids=new Set();list.forEach(c=>(c.inv||[]).forEach(x=>{if(x.itemId)ids.add(x.itemId)}));return [...ids].map(id=>itemDef(id)).filter(Boolean).map(d=>({...clone(d),lobby:undefined,rarityName:RAR(d.rarity).name}))}
+function normItem(d){
+  const rr=SYS.rarities.find(r=>r.id===d.rarity)||SYS.rarities.find(r=>r.name===d.rarityName)||SYS.rarities[0];
+  return{id:uid(),lobby:S.code||'',name:String(d.name||'Item').slice(0,80),desc:String(d.desc||'').slice(0,300),rarity:rr.id,kind:['gear','consumable','misc'].includes(d.kind)?d.kind:'gear',slot:String(d.slot||'').slice(0,30),
+    reqs:(d.reqs||[]).map(r=>({k:r.k,min:+r.min||0})),effects:(d.effects||[]).map(e=>({t:e.t,k:e.k||'',n:+e.n||0,wk:e.wk||'',wmin:+e.wmin||0})),
+    abils:(d.abils||[]).map(a=>({name:a.name||'',type:['main','sub','free'].includes(a.type)?a.type:'free',bonus:+a.bonus||0,dmg:a.dmg||'',desc:a.desc||'',max:+a.max||0})),
+    use:{heal:(d.use&&d.use.heal)||'',temp:(d.use&&d.use.temp)||'',cost:(d.use&&d.use.cost)||'main'}};
+}
+function importItems(defs){const map={};for(const d of defs){if(!d||!d.name)continue;const ex=S.items.find(x=>String(x.name).toLowerCase()===String(d.name).toLowerCase());if(ex)map[d.id]=ex.id;else{const ni=normItem(d);S.items.push(ni);saveItem(ni);map[d.id]=ni.id}}return map}
 const safeName=n=>String(n||'').replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').trim().slice(0,60)||'Character';
-const sysSig=x=>JSON.stringify([+x.base,+x.step,+x.pb,+x.pbEvery,(x.abilities||[]).map(a=>a.key+'|'+a.label),(x.skills||[]).map(k=>k.name+'|'+k.ab),(x.conditions||[]).map(c=>c.name+'|'+c.rollMod),(x.currencies||[]).map(c=>c.id+'|'+c.name)]);
+const sysSig=x=>JSON.stringify([+x.base,+x.step,+x.pb,+x.pbEvery,(x.abilities||[]).map(a=>a.key+'|'+a.label),(x.skills||[]).map(k=>k.name+'|'+k.ab),(x.conditions||[]).map(c=>c.name+'|'+c.rollMod),(x.currencies||[]).map(c=>c.id+'|'+c.name),(x.rarities||[]).map(r=>r.id+'|'+r.name)]);
 function toast(t){
   let e=E('tkt');if(!e){e=document.createElement('div');e.id='tkt';e.setAttribute('role','status');e.setAttribute('aria-live','polite');document.body.appendChild(e)}
   e.textContent=t;e.style.display='';clearTimeout(toast.t);toast.t=setTimeout(()=>{e.style.display='none'},3500);
@@ -965,7 +1229,7 @@ function fileAct(a,b){
 }
 function parseCharFile(text){
   const d=JSON.parse(text),list=Array.isArray(d)?d:Array.isArray(d.characters)?d.characters:[d];
-  return{list:list.filter(x=>x&&typeof x==='object'),system:d&&!Array.isArray(d)&&d.system&&Array.isArray(d.system.abilities)?d.system:null};
+  return{list:list.filter(x=>x&&typeof x==='object'),items:d&&!Array.isArray(d)&&Array.isArray(d.items)?d.items:[],system:d&&!Array.isArray(d)&&d.system&&Array.isArray(d.system.abilities)?d.system:null};
 }
 const readText=f=>f.text?f.text():new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsText(f)});
 async function loadFiles(files){
@@ -974,6 +1238,8 @@ async function loadFiles(files){
   for(const f of files){
     let d;try{d=parseCharFile(await readText(f))}catch(e){toast(`${f.name} is not a valid character file.`);return}
     if(d.system&&sysSig(normSys(d.system))!==sysSig(SYS)&&confirm(`“${f.name}” was saved with the stat system “${d.system.name||'custom'}”, which differs from this game’s.\n\nOK: switch this game to that system.\nCancel: keep this game’s system and match stats by name.`)){SYS=normSys(d.system);saveSys();note=' This game now uses the file’s stat system.'}
+    const imap=importItems(d.items||[]);
+    d.list.forEach(ch=>(ch.inventory||ch.inv||[]).forEach(i=>{if(i&&i.itemId){if(imap[i.itemId])i.itemId=imap[i.itemId];else delete i.itemId}}));
     total+=addAll(d.list);
   }
   const m=total?`Loaded ${total} character${total>1?'s':''}.${note}`:'No characters found in that file.';
@@ -1018,13 +1284,17 @@ function hookAct(a,b){
 const cur_=id=>SYS.currencies.find(c=>c.id===id)||{id,name:id,abbr:id};
 const lootBadge=()=>S.loot.length?` (${S.loot.length})`:'';
 const bal=(c,id)=>Math.max(0,Math.floor(+((c&&c.wallet)||{})[id]||0));
-function addItem(c,l){const ex=c.inv.find(i=>i.name===l.name);if(ex)ex.qty=(+ex.qty||0)+(+l.qty||1);else c.inv.push({name:l.name,qty:+l.qty||1,desc:l.desc||''})}
+function addItem(c,l){
+  const ex=l.itemId?c.inv.find(i=>i.itemId===l.itemId):c.inv.find(i=>!i.itemId&&i.name===l.name);
+  if(ex)ex.qty=(+ex.qty||0)+(+l.qty||1);
+  else c.inv.push({name:l.name,qty:+l.qty||1,desc:l.desc||'',...(l.itemId?{itemId:l.itemId,iid:uid(),equipped:false}:{})});
+}
 function walletCard(c){
   return `<div class="card"><h2>Money</h2><div class="row">${SYS.currencies.map(x=>`<label class="s">${esc(x.name)}<input type="number" min="0" data-p="wallet.${esc(x.id)}" value="${bal(c,x.id)}"></label>`).join('')}</div></div>`;
 }
 function saveShop(sh){if(db){sh.lobby=S.code;db.collection('shops').doc(sh.id).set(clone(sh)).catch(()=>{})}persist()}
 const newShop=()=>({id:uid(),lobby:S.code||'',name:'New shop',desc:'',img:'',open:false,items:[]});
-const newItem=()=>({id:uid(),name:'New item',desc:'',price:10,cur:SYS.currencies[0].id,stock:null,max:null});
+const newItem=()=>({id:uid(),name:'New item',itemId:'',desc:'',price:10,cur:SYS.currencies[0].id,stock:null,max:null});
 function psSet(t){
   const s=S.shops.find(x=>x.id===S.shopSel);if(!s)return;
   const path=t.dataset.ps;let v=t.value;
@@ -1032,6 +1302,7 @@ function psSet(t){
   else if(/\.price$/.test(path))v=Math.max(0,Math.floor(+v||0));
   set(s,path,v);
   const m=/^items\.(\d+)\.stock$/.exec(path);if(m){const it=s.items[+m[1]];if(it&&it.max==null&&v!=null)it.max=v}
+  const mi=/^items\.(\d+)\.itemId$/.exec(path);if(mi&&v){const d=itemDef(v),i2=s.items[+mi[1]];if(d&&i2){i2.name=d.name;i2.desc=d.desc||''}}
   saveShop(s);render(true);
 }
 function shopsUI(){
@@ -1044,7 +1315,7 @@ function shopsUI(){
   <div class="cb" style="margin-top:12px">${s.img?`<img class="big" src="${esc(s.img)}" alt="">`:'<div class="big"></div>'}<div><label>Shopkeeper image (PNG, JPG, or WebP)<input type="file" id="shfile" accept="image/*" style="font-size:15px"></label>${s.img?'<button class="d" data-a="shimgx" style="margin-top:6px">Remove image</button>':''}</div></div></div>
   <div class="card"><h2>Items</h2><p class="muted" style="margin:0 0 8px">Leave In stock empty for unlimited. Restock to is the amount Restock everything resets to.</p>
   <div class="ir muted" style="margin-bottom:4px"><span>Name</span><span>Price</span><span>Currency</span><span>In stock</span><span>Restock to</span><span></span></div>
-  ${s.items.map((it,i)=>`<div class="ir"><input data-ps="items.${i}.name" value="${esc(it.name)}" aria-label="Item name"><input type="number" min="0" data-ps="items.${i}.price" value="${+it.price||0}" aria-label="Price"><select data-ps="items.${i}.cur" aria-label="Currency">${copt(it.cur)}</select><input type="number" min="0" data-ps="items.${i}.stock" value="${it.stock==null?'':it.stock}" placeholder="∞" aria-label="In stock"><input type="number" min="0" data-ps="items.${i}.max" value="${it.max==null?'':it.max}" placeholder="∞" aria-label="Restock to"><button class="d" data-a="shidel" data-i="${i}">Remove</button><input class="mvd" data-ps="items.${i}.desc" value="${esc(it.desc||'')}" placeholder="Description" aria-label="Description"></div>`).join('')}
+  ${s.items.map((it,i)=>`<div class="ir"><input data-ps="items.${i}.name" value="${esc(it.name)}" aria-label="Item name"><input type="number" min="0" data-ps="items.${i}.price" value="${+it.price||0}" aria-label="Price"><select data-ps="items.${i}.cur" aria-label="Currency">${copt(it.cur)}</select><input type="number" min="0" data-ps="items.${i}.stock" value="${it.stock==null?'':it.stock}" placeholder="∞" aria-label="In stock"><input type="number" min="0" data-ps="items.${i}.max" value="${it.max==null?'':it.max}" placeholder="∞" aria-label="Restock to"><button class="d" data-a="shidel" data-i="${i}">Remove</button><select class="mvd" data-ps="items.${i}.itemId" aria-label="Linked catalog item">${itemOpts(it.itemId)}</select><input class="mvd" data-ps="items.${i}.desc" value="${esc(it.desc||'')}" placeholder="Description" aria-label="Description"></div>`).join('')}
   <div class="cb"><button data-a="shiadd">Add item</button><button data-a="shrestock">Restock everything</button></div></div>
   <div class="row"><button class="d" data-a="shdel">Delete shop</button></div>`;
   return h;
@@ -1082,7 +1353,7 @@ function procShop(){
       const cost=Math.max(0,Math.floor(+it.price||0))*q,have=bal(ch,it.cur);
       if(have<cost)msg=`Not enough ${cur_(it.cur).name}: you need ${cost} and have ${have}.`;
       else{
-        ch.wallet=ch.wallet||{};ch.wallet[it.cur]=have-cost;addItem(ch,{name:it.name,qty:q,desc:it.desc});
+        ch.wallet=ch.wallet||{};ch.wallet[it.cur]=have-cost;addItem(ch,{name:it.name,qty:q,desc:it.desc,itemId:it.itemId||undefined});
         if(it.stock!=null)it.stock-=q;
         saveChar(ch);saveShop(sh);msg=`Bought ${q>1?q+'× ':''}${it.name} for ${cost} ${cur_(it.cur).abbr}.`;
         toast(`${ch.name} bought ${q>1?q+'× ':''}${it.name}.`);
@@ -1096,14 +1367,14 @@ function dropsCard(e){
   const L=e.loot;SYS.currencies.forEach(c=>{if(!L.cur[c.id])L.cur[c.id]={min:0,max:0}});
   return `<div class="card"><h2>Drops</h2><p class="muted" style="margin:0 0 8px">When this enemy is defeated, these go to the loot pool and the party votes on who gets what. A currency range picks a random amount.</p>
   ${SYS.currencies.map(c=>`<div class="cb" style="margin-bottom:6px"><b style="min-width:110px">${esc(c.name)}</b><label style="display:flex;gap:6px;align-items:center;color:inherit">Min<input type="number" min="0" data-pe="loot.cur.${esc(c.id)}.min" value="${+L.cur[c.id].min||0}" style="width:80px"></label><label style="display:flex;gap:6px;align-items:center;color:inherit">Max<input type="number" min="0" data-pe="loot.cur.${esc(c.id)}.max" value="${+L.cur[c.id].max||0}" style="width:80px"></label></div>`).join('')}
-  ${L.items.map((it,i)=>`<div class="dr"><input data-pe="loot.items.${i}.name" value="${esc(it.name)}" placeholder="Item" aria-label="Item name"><input type="number" min="1" data-pe="loot.items.${i}.qty" value="${+it.qty||1}" aria-label="Quantity"><label style="display:flex;gap:4px;align-items:center;color:inherit"><input type="number" min="0" max="100" data-pe="loot.items.${i}.chance" value="${it.chance==null?100:+it.chance}" style="width:70px" aria-label="Drop chance in percent">%</label><button class="d" data-a="eldel" data-i="${i}">Remove</button><input class="mvd" data-pe="loot.items.${i}.desc" value="${esc(it.desc||'')}" placeholder="Description" aria-label="Item description"></div>`).join('')}
+  ${L.items.map((it,i)=>`<div class="dr"><input data-pe="loot.items.${i}.name" value="${esc(it.name)}" placeholder="Item" aria-label="Item name"><input type="number" min="1" data-pe="loot.items.${i}.qty" value="${+it.qty||1}" aria-label="Quantity"><label style="display:flex;gap:4px;align-items:center;color:inherit"><input type="number" min="0" max="100" data-pe="loot.items.${i}.chance" value="${it.chance==null?100:+it.chance}" style="width:70px" aria-label="Drop chance in percent">%</label><button class="d" data-a="eldel" data-i="${i}">Remove</button><select class="mvd" data-pe="loot.items.${i}.itemId" aria-label="Catalog item">${itemOpts(it.itemId)}</select><input class="mvd" data-pe="loot.items.${i}.desc" value="${esc(it.desc||'')}" placeholder="Description" aria-label="Item description"></div>`).join('')}
   <div class="cb"><button data-a="eladd">Add item drop</button><button data-a="edrop" title="Put this enemy’s drops into the loot pool right now">Drop now</button></div></div>`;
 }
 function dropLoot(en){
   if(!db||!S.code)return;
   const L=en.loot||{cur:{},items:[]},made=[];
   for(const c of SYS.currencies){const r=(L.cur||{})[c.id]||{},lo=Math.max(0,Math.floor(+r.min||0)),hi=Math.max(lo,Math.floor(+r.max||0)),amt=lo+Math.floor(Math.random()*(hi-lo+1));if(amt>0)made.push({kind:'currency',cur:c.id,amount:amt})}
-  for(const it of L.items||[]){if(!it.name)continue;if(Math.random()*100<(it.chance==null?100:+it.chance))made.push({kind:'item',name:it.name,desc:it.desc||'',qty:Math.max(1,Math.floor(+it.qty||1))})}
+  for(const it of L.items||[]){if(!it.name)continue;if(Math.random()*100<(it.chance==null?100:+it.chance))made.push({kind:'item',name:it.name,desc:it.desc||'',itemId:it.itemId||undefined,qty:Math.max(1,Math.floor(+it.qty||1))})}
   made.forEach(m=>db.collection('loot').add({lobby:S.code,t:Date.now(),from:en.name,...m}).catch(()=>{}));
   if(made.length)logEv(`${en.name} dropped: ${made.map(m=>m.kind==='item'?(m.qty>1?m.qty+'× ':'')+m.name:`${m.amount} ${cur_(m.cur).name}`).join(', ')}.`);
   return made.length;
@@ -1152,7 +1423,7 @@ function pVote(lootId,choice){
 function lootAdd(){
   if(!SYS.currencies.some(c=>c.id===S.lf.cur))S.lf.cur=SYS.currencies[0].id;
   const f=S.lf,item=f.kind!=='currency';
-  return `<div class="card"><h2>Add loot</h2><p class="muted" style="margin:0 0 8px">For chests, rewards, and anything not dropped by an enemy.</p><div class="row"><label class="s">Kind<select data-lf="kind"><option value="item" ${item?'selected':''}>Item</option><option value="currency" ${item?'':'selected'}>Money</option></select></label>${item?`<label>Item name<input data-lf="name" value="${esc(f.name)}"></label><label class="s">Qty<input type="number" min="1" data-lf="qty" value="${esc(f.qty)}"></label><label>Description<input data-lf="desc" value="${esc(f.desc)}"></label>`:`<label>Currency<select data-lf="cur">${SYS.currencies.map(c=>`<option value="${esc(c.id)}" ${c.id===f.cur?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label><label class="s">Amount<input type="number" min="1" data-lf="amount" value="${esc(f.amount)}"></label>`}<button class="p" data-a="ladd">Add to loot pool</button></div></div>`;
+  return `<div class="card"><h2>Add loot</h2><p class="muted" style="margin:0 0 8px">For chests, rewards, and anything not dropped by an enemy.</p><div class="row"><label class="s">Kind<select data-lf="kind"><option value="item" ${item?'selected':''}>Item</option><option value="currency" ${item?'':'selected'}>Money</option></select></label>${item?`<label>From catalog<select data-lf="itemId">${itemOpts(f.itemId)}</select></label><label>Item name<input data-lf="name" value="${esc(f.name)}"></label><label class="s">Qty<input type="number" min="1" data-lf="qty" value="${esc(f.qty)}"></label><label>Description<input data-lf="desc" value="${esc(f.desc)}"></label>`:`<label>Currency<select data-lf="cur">${SYS.currencies.map(c=>`<option value="${esc(c.id)}" ${c.id===f.cur?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label><label class="s">Amount<input type="number" min="1" data-lf="amount" value="${esc(f.amount)}"></label>`}<button class="p" data-a="ladd">Add to loot pool</button></div></div>`;
 }
 function lootUI(host){
   const me=cur(),el=eligible(),cands=(el.length?el.map(p=>S.chars.find(c=>c.id===p.charId)):S.chars).filter(Boolean),auto=!(S.lobby&&S.lobby.lootAuto===false);
@@ -1191,10 +1462,304 @@ function shopAct(a,b){
   else if(a==='lres'&&l)resolveLoot(l);
   else if(a==='ldel'&&l){if(!confirm('Discard this loot?'))return true;db.collection('loot').doc(l.id).delete().catch(()=>{});S.acts.filter(x=>x.kind==='vote'&&x.lootId===l.id).forEach(x=>db.collection('actions').doc(x.id).delete().catch(()=>{}))}
   else if(a==='ladd'&&db){
-    const f=S.lf,base={lobby:S.code,t:Date.now(),from:'Found'};
+    const f=S.lf,base={lobby:S.code,t:Date.now(),from:'Found'};const idf=itemDef(f.itemId);if(idf&&!String(f.name||'').trim()){f.name=idf.name;f.desc=f.desc||idf.desc||''}
     if(f.kind==='currency'){const n=Math.floor(+f.amount||0);if(n<1){toast('Enter an amount.');return true}db.collection('loot').add({...base,kind:'currency',cur:f.cur,amount:n}).catch(()=>{})}
-    else{if(!String(f.name||'').trim()){toast('Enter an item name.');return true}db.collection('loot').add({...base,kind:'item',name:String(f.name).trim().slice(0,80),desc:String(f.desc||'').slice(0,200),qty:Math.max(1,Math.floor(+f.qty||1))}).catch(()=>{});S.lf.name='';S.lf.desc='';S.lf.qty=1}
+    else{if(!String(f.name||'').trim()){toast('Enter an item name.');return true}db.collection('loot').add({...base,kind:'item',itemId:f.itemId||undefined,name:String(f.name).trim().slice(0,80),desc:String(f.desc||'').slice(0,200),qty:Math.max(1,Math.floor(+f.qty||1))}).catch(()=>{});S.lf.name='';S.lf.desc='';S.lf.qty=1}
   }
+  else return false;
+  return true;
+}
+/* ===== Scenes: the host pushes a picture or GIF to every screen ===== */
+const SC={key:'',n:null,dis:null,bgOn:false,pa:85};
+const scMsg=t=>{S.scmsg=t||'';const e=E('scup');if(e)e.textContent=S.scmsg};
+async function shrinkImage(file,max){
+  max=max||1920;
+  if(file.type==='image/gif'||file.size<350000)return file;
+  const u=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u});
+    const k=Math.min(1,max/Math.max(img.width,img.height));
+    if(k>=1&&file.size<2e6)return file;
+    const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(img.width*k));cv.height=Math.max(1,Math.round(img.height*k));
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    const b=await new Promise(r=>cv.toBlob(r,file.type==='image/png'?'image/png':'image/jpeg',0.88));
+    return b&&b.size<file.size?b:file;
+  }catch(e){return file}finally{try{URL.revokeObjectURL(u)}catch(e){}}
+}
+async function addScenes(files){
+  for(const f0 of files){
+    if(!/^image\//.test(f0.type||'')){scMsg(`${f0.name} is not a picture.`);continue}
+    if(!db){scMsg('Scenes need a game.');return}
+    const f=await shrinkImage(f0);
+    if(f.size>8*1048576){scMsg(`${f0.name} is over 8 MB even after shrinking.`);continue}
+    const thumb=await bgThumb(f);
+    if(!thumb){scMsg(`${f0.name} could not be read.`);continue}
+    const id=uid(),n=Math.max(1,Math.ceil(f.size/CHUNK)),name=f0.name.replace(/\.[^.]+$/,'').slice(0,60)||'Scene';
+    blobs.set(id,URL.createObjectURL(f));
+    try{
+      for(let i=0;i<n;i++){
+        const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=rej;r.readAsDataURL(f.slice(i*CHUNK,(i+1)*CHUNK))});
+        await db.doc('audio/'+id+'_'+i).set({lobby:S.code,data:b64});
+        scMsg(`Uploading ${name}… ${Math.round((i+1)*100/n)}%`);
+      }
+      await db.doc('scenes/'+id).set({id,lobby:S.code,name,size:f.size,chunks:n,mime:f.type||'image/png',thumb,t:Date.now()});
+      scMsg('');
+    }catch(e){scMsg(`Could not upload ${name}. Try again.`)}
+  }
+}
+function setScene(m){if(S.lobby)S.lobby.scene=m;if(db&&S.code)db.doc('lobbies/'+S.code).update({scene:m}).catch(()=>{})}
+function pushScene(id){
+  const t=S.scenes.find(x=>x.id===id);if(!t)return;
+  const g=S.scx;setScene({on:true,id,name:t.name,mode:g.mode,fit:g.fit,caption:g.caption,blur:g.blur,dim:g.dim,pa:g.pa,n:Date.now(),ref:Date.now()});
+}
+function sceneSettingChanged(){const c=S.lobby&&S.lobby.scene;if(c&&c.on){const g=S.scx;setScene({...c,mode:g.mode,fit:g.fit,caption:g.caption,blur:g.blur,dim:g.dim,pa:g.pa})}}
+function scSet(t){const k=t.dataset.sc;S.scx[k]=(t.type==='range')?+t.value:t.value;sceneSettingChanged();render(true)}
+async function delScene(t){
+  const c=S.lobby&&S.lobby.scene;if(c&&c.on&&c.id===t.id)setScene({on:false,n:Date.now()});
+  blobs.delete(t.id);
+  if(db){for(let i=0;i<(t.chunks||0);i++)db.doc('audio/'+t.id+'_'+i).delete().catch(()=>{});db.doc('scenes/'+t.id).delete().catch(()=>{})}
+}
+function sceneAct(a,b){
+  if(!dm())return false;
+  const t=S.scenes.find(x=>x.id===b.dataset.id);
+  if(a==='scshow'&&t)pushScene(t.id);
+  else if(a==='schide'){const c=S.lobby&&S.lobby.scene;setScene({on:false,n:Date.now()})}
+  else if(a==='scdel'&&t){if(!confirm('Delete '+t.name+'?'))return true;delScene(t)}
+  else return false;
+  return true;
+}
+function scenesUI(){
+  const cur=(S.lobby&&S.lobby.scene)||null,live=!!(cur&&cur.on),g=S.scx;
+  const op=(v,l,sel)=>`<option value="${v}" ${sel===v?'selected':''}>${l}</option>`;
+  const rg=(k,l,u,min,max)=>`<label class="s">${l} ${g[k]}${u}<input type="range" min="${min}" max="${max}" data-sc="${k}" value="${g[k]}"></label>`;
+  let h=`<div class="card"><h2>Share a scene</h2><p class="muted" style="margin:0 0 8px">Push a picture or GIF to every player’s screen whenever you like, and take it down again just as easily.</p><input type="file" id="scfile" accept="image/*" multiple><p class="muted" id="scup" style="margin:8px 0 0">${esc(S.scmsg)}</p><p class="muted" style="margin:0">Pictures and GIFs up to 8 MB. Large pictures are shrunk automatically.</p></div>`;
+  h+=`<div class="card ${live?'cur':''}"><h2>On players’ screens</h2><p style="margin:0 0 8px">${live?`<b>Showing:</b> ${esc(cur.name||'a scene')}`:'Nothing is being shown right now.'}</p>
+  <div class="row"><label>Show as<select data-sc="mode">${op('full','Full screen',g.mode)}${op('bg','Background behind the game',g.mode)}</select></label>${g.mode==='full'?`<label>Picture fit<select data-sc="fit">${op('cover','Fill the screen',g.fit)}${op('contain','Show the whole picture',g.fit)}</select></label><label>Caption<input data-sc="caption" value="${esc(g.caption)}" maxlength="120" placeholder="The Hollow Crown, midnight"></label>`:`${rg('blur','Blur','px',0,25)}${rg('dim','Fade','%',0,85)}${rg('pa','Panel opacity','%',40,100)}`}</div>
+  ${live?'<div class="cb" style="margin-top:10px"><button class="d" data-a="schide">Hide scene</button></div>':''}</div>`;
+  h+=S.scenes.length?`<div class="gd">${S.scenes.map(t=>`<div class="card" style="margin:0"><img src="${esc(t.thumb||'')}" alt="" style="width:100%;border-radius:8px;display:block"><b style="display:block;margin-top:8px">${esc(t.name)}</b><span class="muted">${(t.size/1048576).toFixed(1)} MB${cur&&cur.on&&cur.id===t.id?' · showing now':''}</span><div class="cb" style="margin-top:8px"><button class="p" data-a="scshow" data-id="${esc(t.id)}">Show to everyone</button><button class="d" data-a="scdel" data-id="${esc(t.id)}">Delete</button></div></div>`).join('')}</div>`:'<div class="card"><p class="muted" style="margin:0">No scenes yet. Add a picture above.</p></div>';
+  return h;
+}
+function sceneHide(){
+  const o=E('scn'),b=E('sbl');if(o)o.hidden=true;if(b)b.style.display='none';
+  if(SC.bgOn){SC.bgOn=false;try{bgApply()}catch(e){}}
+}
+function sceneShow(m,url){
+  const o=E('scn'),b=E('sbl');
+  if(m.mode==='bg'){
+    o.hidden=true;E('sbi').style.backgroundImage=`url("${url}")`;
+    const r=document.documentElement.style,pa=m.pa==null?85:m.pa;
+    r.setProperty('--sbblur',(m.blur||0)+'px');r.setProperty('--sbdim',String((m.dim||0)/100));r.setProperty('--pa',pa+'%');r.setProperty('--hb','6px');
+    SC.bgOn=true;SC.pa=pa;b.style.display='block';
+  }else{
+    b.style.display='none';if(SC.bgOn){SC.bgOn=false;try{bgApply()}catch(e){}}
+    if(SC.dis===SC.n){o.hidden=true;return}
+    E('scni').src=url;o.classList.toggle('fit',m.fit==='contain');
+    const c=E('scnc');c.textContent=m.caption||'';c.style.display=m.caption?'':'none';o.hidden=false;
+  }
+}
+function applySceneKey(){
+  if(S.role!=='player')return;
+  const m=S.lobby&&S.lobby.scene,k=JSON.stringify(m||null);
+  if(k===SC.key)return;SC.key=k;applyScene(m);
+}
+async function applyScene(m){
+  if(!m||!m.on||!m.id||TH.noScene){sceneHide();return}
+  if(SC.n!==m.n){SC.n=m.n;SC.dis=null}
+  try{
+    if(!blobs.has(m.id))toast('The host is sharing a scene…');
+    const url=blobs.get(m.id)||await ensureLoaded(m.id,'scenes',()=>{});
+    const now=S.lobby&&S.lobby.scene;
+    if(!now||!now.on||now.id!==m.id)return;
+    sceneShow(now,url);
+  }catch(e){toast('Could not load the shared scene.')}
+}
+/* ===== Items: rarities, requirements, effects, granted abilities and consumables ===== */
+const EFX={stat:'Stat bonus',skill:'Skill bonus',ac:'Armor class',maxhp:'Max HP',speed:'Speed',init:'Initiative',dr:'Damage reduction'};
+const RAR=id=>SYS.rarities.find(r=>r.id===id)||SYS.rarities[0]||{id:'common',name:'Common',color:'#9aa5a0'};
+const rarBadge=id=>{const r=RAR(id);return `<span class="rar" style="--rc:${esc(r.color)}">${esc(r.name)}</span>`};
+const itemDef=id=>id?S.items.find(x=>x.id===id):undefined;
+const itemOpts=sel=>`<option value="">No catalog item (plain)</option>`+S.items.map(d=>`<option value="${esc(d.id)}" ${d.id===sel?'selected':''}>${esc(d.name)}</option>`).join('');
+const reqName=r=>`${r.k==='level'?'Level':ABL(r.k)} ${+r.min||0}+`;
+const metReq=(c,r)=>(r.k==='level'?(+c.level||1):sc(c,r.k))>=(+r.min||0);
+const itemOk=(c,d)=>(d.reqs||[]).every(r=>metReq(c,r));
+function effText(e){
+  const n=+e.n||0,g=sg(n);
+  const t=e.t==='stat'?`${g} ${ABL(e.k)}`:e.t==='skill'?`${g} ${e.k}`:e.t==='dr'?`Damage reduction ${n}`:e.t==='ac'?`${g} armor class`:e.t==='maxhp'?`${g} max HP`:e.t==='speed'?`${g} speed`:`${g} initiative`;
+  return e.wk?`${t} (needs ${reqName({k:e.wk,min:e.wmin})})`:t;
+}
+/* Requirements and conditions are checked against base stats (not item bonuses), so items never depend on each other in a loop. */
+function calc(c){
+  const r={stat:{},skill:{},ac:0,maxhp:0,speed:0,init:0,dr:0,abils:[]};
+  if(!c||!Array.isArray(c.inv))return r;
+  for(const x of c.inv){
+    if(!x.itemId||!x.equipped)continue;
+    const d=itemDef(x.itemId);if(!d||!itemOk(c,d))continue;
+    (d.effects||[]).forEach(e=>{
+      if(e.wk&&!metReq(c,{k:e.wk,min:e.wmin}))return;
+      const n=+e.n||0;
+      if(e.t==='stat')r.stat[e.k]=(r.stat[e.k]||0)+n;
+      else if(e.t==='skill')r.skill[e.k]=(r.skill[e.k]||0)+n;
+      else r[e.t]=(r[e.t]||0)+n;
+    });
+    (d.abils||[]).forEach((a,i)=>r.abils.push({...a,type:a.type||'free',uses:x.gu&&x.gu[i]!=null?x.gu[i]:(+a.max||0),_inst:x.iid,_i:i,_item:d.name}));
+  }
+  return r;
+}
+const ev=(c,k)=>sc(c,k)+(calc(c).stat[k]||0);
+const eac=c=>(+c.ac||0)+calc(c).ac;
+const emax=c=>Array.isArray(c.inv)?Math.max(1,(+c.max||0)+calc(c).maxhp):(+c.max||0);
+const drOf=c=>Math.max(0,calc(c).dr);
+const feats=c=>[...c.features,...calc(c).abils];
+function spendUse(ch,f){
+  if(!(f&&f.max>0))return;
+  if(f._inst){const x=ch.inv.find(i=>i.iid===f._inst);if(x){x.gu=x.gu||[];x.gu[f._i]=Math.max(0,(x.gu[f._i]!=null?x.gu[f._i]:f.max)-1)}}
+  else f.uses--;
+  saveChar(ch);
+}
+function saveItem(it){if(db){it.lobby=S.code;db.collection('items').doc(it.id).set(clone(it)).catch(()=>{})}persist()}
+const newCat=()=>({id:uid(),lobby:S.code||'',name:'New item',desc:'',rarity:SYS.rarities[0].id,kind:'gear',slot:'',reqs:[],effects:[],abils:[],use:{heal:'',temp:'',cost:'main'}});
+function setEquip(ch,x,on){
+  const d=itemDef(x.itemId);
+  if(!d||d.kind==='consumable')return{ok:false,msg:'That cannot be equipped.'};
+  if(on){
+    const miss=(d.reqs||[]).filter(r=>!metReq(ch,r));
+    if(miss.length)return{ok:false,msg:`${d.name} needs ${miss.map(reqName).join(', ')}.`};
+    if(d.slot)ch.inv.forEach(o=>{if(o!==x&&o.equipped&&o.itemId){const d2=itemDef(o.itemId);if(d2&&d2.slot&&d2.slot.toLowerCase()===d.slot.toLowerCase())o.equipped=false}});
+    x.equipped=true;
+  }else x.equipped=false;
+  ch.hp=Math.min(ch.hp,emax(ch));saveChar(ch);
+  return{ok:true,msg:on?`${d.name} equipped.`:`${d.name} removed.`};
+}
+function useItemOn(ch,x){
+  const d=itemDef(x.itemId);
+  if(!d||d.kind!=='consumable')return{ok:false,msg:'That cannot be used.'};
+  if((+x.qty||0)<=0)return{ok:false,msg:'None left.'};
+  const u=d.use||{},cost=u.cost||'free',cm=combatState(),inFight=!!(cm&&cm.on&&cost!=='free');
+  if(inFight){
+    if(cm.turnId!==ch.id)return{ok:false,msg:'It is not your turn.'};
+    if(left(ch,cost)<=0)return{ok:false,msg:`No ${cost} actions left.`};
+  }
+  const hr=u.heal?rollF(u.heal,false):null,tr=u.temp?rollF(u.temp,false):null,before=ch.hp;
+  if(hr)ch.hp=Math.min(emax(ch),ch.hp+hr.total);
+  if(tr)ch.temp=Math.max(ch.temp||0,tr.total);
+  const healed=ch.hp-before;
+  x.qty=(+x.qty||0)-1;if(x.qty<=0)ch.inv=ch.inv.filter(o=>o!==x);
+  if(inFight)bumpUsed(ch.id,cost,1);
+  saveChar(ch);
+  const bits=[];if(hr)bits.push(`heals ${healed} HP`);if(tr)bits.push(`gains ${tr.total} temporary HP`);
+  const msg=`${ch.name} uses ${d.name}${bits.length?' and '+bits.join(' and '):''}.`;
+  logEv(msg);return{ok:true,msg};
+}
+function procItems(){
+  if(S.role!=='host'||!db)return;
+  for(const a of S.acts){
+    if((a.kind!=='equip'&&a.kind!=='useitem')||a.done||handled.has(a.id))continue;handled.add(a.id);
+    const ch=S.chars.find(c=>c.id===a.charId),x=ch&&ch.inv.find(i=>i.iid===a.iid);let r;
+    if(!ch||!x||!x.itemId)r={ok:false,msg:'That item is not available.'};
+    else r=a.kind==='equip'?setEquip(ch,x,!!a.on):useItemOn(ch,x);
+    db.collection('actions').doc(a.id).update({done:true,msg:r.msg}).catch(()=>{});
+    setTimeout(()=>db.collection('actions').doc(a.id).delete().catch(()=>{}),20000);
+  }
+}
+function pItem(kind,iid,on){
+  const me=cur();if(!db||!me)return;
+  S.lastItem=Date.now();S.imsg='Sending…';
+  db.collection('actions').add({lobby:S.code,t:S.lastItem,kind,charId:me.id,charName:me.name,iid,on:!!on,done:false}).catch(()=>{S.imsg='Could not send that.'});
+}
+function itemSummary(c,d,x){
+  const ok=itemOk(c,d),L=[];
+  if((d.reqs||[]).length)L.push(`<li>Needs ${d.reqs.map(r=>`<span class="${metReq(c,r)?'okt':'nokt'}">${esc(reqName(r))} ${metReq(c,r)?'✓':'✗'}</span>`).join(', ')}</li>`);
+  (d.effects||[]).forEach(e=>{const on=ok&&x.equipped&&(!e.wk||metReq(c,{k:e.wk,min:e.wmin}));L.push(`<li class="${x.equipped&&ok?(on?'okt':'muted'):'muted'}">${esc(effText(e))}${x.equipped&&ok&&!on?' (not active)':''}</li>`)});
+  (d.abils||[]).forEach(a=>L.push(`<li>Grants ${esc(a.name)} (${a.type==='free'?'no action cost':a.type+' action'}${a.dmg?', '+esc(a.dmg):''}${+a.max?', '+(+a.max)+' uses':''})</li>`));
+  if(d.kind==='consumable'){const u=d.use||{};L.push(`<li>${u.heal?'Heals '+esc(u.heal):''}${u.heal&&u.temp?' and ':''}${u.temp?'gives '+esc(u.temp)+' temporary HP':''}${u.heal||u.temp?' · ':''}${u.cost==='free'?'no action cost':esc(u.cost||'main')+' action'}</li>`)}
+  if(x.equipped&&!ok)L.push('<li class="nokt">Equipped, but its requirements are not met, so it does nothing.</li>');
+  return (d.desc?`<div class="muted">${esc(d.desc)}</div>`:'')+(L.length?`<ul>${L.join('')}</ul>`:'');
+}
+function invCard(c){
+  const host=dm();
+  const rows=c.inv.map((x,i)=>{
+    const d=x.itemId&&itemDef(x.itemId);
+    if(!d)return `<div class="li inv"><input data-p="inv.${i}.name" value="${esc(x.name)}"><input type="number" data-p="inv.${i}.qty" value="${x.qty}"><button class="d" data-a="deli" data-i="${i}">Remove</button></div>`;
+    const eq=!!x.equipped;
+    return `<div class="ibox"><div class="cb"><b style="flex:1;min-width:120px">${esc(d.name)}</b>${rarBadge(d.rarity)}${host?`<input type="number" min="0" data-p="inv.${i}.qty" value="${x.qty}" style="width:64px" aria-label="Quantity">`:`<span class="muted">× ${x.qty}</span>`}${d.kind==='consumable'?(host?`<button data-a="usei" data-i="${i}">Use</button>`:''):(host?`<button class="${eq?'on':''}" data-a="eqt" data-i="${i}">${eq?'Equipped':'Equip'}</button>`:(eq?'<span class="tag" style="background:var(--ok)">Equipped</span>':''))}${host?`<button class="d" data-a="deli" data-i="${i}">Remove</button>`:''}</div>${itemSummary(c,d,x)}</div>`;
+  }).join('');
+  return `<div class="card"><h2>Inventory</h2>${rows}<div class="cb">${host?`<button data-a="addi">Add plain item</button><select id="gvs" aria-label="Catalog item">${itemOpts('').replace('No catalog item (plain)','Choose a catalog item')}</select><button data-a="gvi">Give item</button>`:''}</div></div>`;
+}
+function totalsLine(c){
+  const t=calc(c),L=[];
+  ABK().forEach(k=>{if(t.stat[k])L.push(`${sg(t.stat[k])} ${ABL(k)}`)});
+  Object.keys(t.skill).forEach(k=>L.push(`${sg(t.skill[k])} ${k}`));
+  if(t.ac)L.push(`${sg(t.ac)} armor class`);if(t.maxhp)L.push(`${sg(t.maxhp)} max HP`);if(t.speed)L.push(`${sg(t.speed)} speed`);if(t.init)L.push(`${sg(t.init)} initiative`);if(t.dr)L.push(`damage reduction ${t.dr}`);
+  t.abils.forEach(a=>L.push(`ability: ${a.name}`));
+  return L.length?L.join(', '):'nothing yet';
+}
+function itemsP(){
+  const me=cur();
+  if(!me)return `<div class="card"><p class="muted" style="margin:0">Pick a character on the Sheet tab to see its items.</p></div>`;
+  const last=S.acts.filter(a=>(a.kind==='equip'||a.kind==='useitem')&&a.charId===me.id&&a.done).sort((x,y)=>y.t-x.t)[0],note=last&&last.t>=(S.lastItem||0)?last.msg:S.imsg;
+  let h=`<div class="card"><b>From your equipment:</b> ${esc(totalsLine(me))}</div>`;
+  if(note)h+=`<div class="card cur"><span aria-live="polite">${esc(note)}</span></div>`;
+  const rows=me.inv.map(x=>{
+    const d=x.itemId&&itemDef(x.itemId);
+    if(!d)return `<div class="ibox"><div class="cb"><b style="flex:1">${esc(x.name)}</b><span class="muted">× ${x.qty}</span></div>${x.desc?`<div class="muted">${esc(x.desc)}</div>`:''}</div>`;
+    const ok=itemOk(me,d),eq=!!x.equipped;
+    return `<div class="ibox"><div class="cb"><b style="flex:1;min-width:120px">${esc(d.name)}</b>${rarBadge(d.rarity)}<span class="muted">× ${x.qty}</span>${d.kind==='consumable'?`<button class="p" data-a="puse" data-id="${esc(x.iid)}">Use</button>`:(d.kind==='gear'?`<button class="${eq?'on':'p'}" data-a="peq" data-id="${esc(x.iid)}" data-on="${eq?0:1}" ${!eq&&!ok?'disabled':''} title="${!eq&&!ok?'Requirements not met':''}">${eq?'Unequip':'Equip'}</button>`:'')}</div>${d.slot?`<div class="muted">Slot: ${esc(d.slot)}</div>`:''}${itemSummary(me,d,x)}</div>`;
+  }).join('');
+  return h+`<div class="card"><h2>Your items</h2>${rows||'<p class="muted" style="margin:0">You are not carrying anything yet.</p>'}</div>`;
+}
+function reqOpts(sel){return `<option value="level" ${sel==='level'?'selected':''}>Level</option>`+SYS.abilities.map(a=>`<option value="${esc(a.key)}" ${a.key===sel?'selected':''}>${esc(a.label)}</option>`).join('')}
+function itemsUI(){
+  const list=S.items.map(d=>`<button class="pc ${d.id===S.itemSel?'sel':''}" data-a="isel" data-id="${esc(d.id)}"><span><b>${esc(d.name)}</b> ${rarBadge(d.rarity)}</span><span class="muted">${esc(d.kind)}</span></button>`).join('');
+  let h=`<div class="card"><div class="cb"><button class="p" data-a="inew">Add item</button><span class="muted">Items you make here can be given to characters, sold in shops, and dropped by enemies.</span></div><div style="margin-top:10px">${list||'<p class="muted" style="margin:0">No items yet.</p>'}</div></div>`;
+  const it=S.items.find(x=>x.id===S.itemSel)||S.items[0];if(!it)return h;S.itemSel=it.id;
+  const opt=(v,l,sel)=>`<option value="${v}" ${sel===v?'selected':''}>${l}</option>`;
+  const effRow=(e,i)=>{
+    const tgt=e.t==='stat'?`<select data-pi="effects.${i}.k" aria-label="Stat">${SYS.abilities.map(a=>opt(a.key,esc(a.label),e.k)).join('')}</select>`:e.t==='skill'?`<select data-pi="effects.${i}.k" aria-label="Skill">${SYS.skills.map(k=>opt(esc(k.name),esc(k.name),e.k)).join('')}</select>`:'<span></span>';
+    return `<div class="er"><select data-pi="effects.${i}.t" aria-label="Effect">${Object.entries(EFX).map(([k,l])=>opt(k,l,e.t)).join('')}</select>${tgt}<input type="number" data-pi="effects.${i}.n" value="${+e.n||0}" aria-label="Amount"><select data-pi="effects.${i}.wk" aria-label="Only when"><option value="">Always</option>${reqOpts(e.wk).replace(/^/,'')}</select><input type="number" data-pi="effects.${i}.wmin" value="${+e.wmin||0}" aria-label="Minimum" title="Minimum for the condition"><button class="d" data-a="iedel" data-i="${i}">Remove</button></div>`;
+  };
+  const abRow=(a,i)=>`<div class="fr"><input data-pi="abils.${i}.name" value="${esc(a.name)}" placeholder="Name" aria-label="Ability name">${costSel('data-pi','abils.'+i+'.type',a.type||'free')}<input type="number" data-pi="abils.${i}.bonus" value="${+a.bonus||0}" aria-label="To hit bonus"><input data-pi="abils.${i}.dmg" value="${esc(a.dmg||'')}" placeholder="Damage" aria-label="Damage"><button class="d" data-a="iadel" data-i="${i}">Remove</button><input class="frd" data-pi="abils.${i}.desc" value="${esc(a.desc||'')}" placeholder="What it does" aria-label="Description"><label class="frd gl">Uses per rest (0 = unlimited)<input type="number" min="0" data-pi="abils.${i}.max" value="${+a.max||0}" style="width:80px"></label></div>`;
+  h+=`<div class="card"><h2>${esc(it.name)} ${rarBadge(it.rarity)}</h2><div class="row"><label>Name<input data-pi="name" value="${esc(it.name)}"></label><label class="s">Rarity<select data-pi="rarity">${SYS.rarities.map(r=>opt(esc(r.id),esc(r.name),it.rarity)).join('')}</select></label><label class="s">Kind<select data-pi="kind">${opt('gear','Gear',it.kind)}${opt('consumable','Consumable',it.kind)}${opt('misc','Other',it.kind)}</select></label>${it.kind==='gear'?`<label class="s">Slot<input data-pi="slot" value="${esc(it.slot||'')}" placeholder="e.g. weapon" title="Only one item per slot can be equipped"></label>`:''}</div>
+  <label style="margin-top:10px">Description<input data-pi="desc" value="${esc(it.desc||'')}" placeholder="Forged in the heart of a dying star."></label></div>`;
+  if(it.kind==='gear'){
+    h+=`<div class="card"><h2>Requirements</h2><p class="muted" style="margin:0 0 8px">A character must meet all of these to equip it. Checked against their own stats, not item bonuses.</p>${(it.reqs||[]).map((r,i)=>`<div class="cb" style="margin:6px 0"><select data-pi="reqs.${i}.k" aria-label="Stat">${reqOpts(r.k)}</select><label class="ck">at least <input type="number" data-pi="reqs.${i}.min" value="${+r.min||0}" style="width:80px"></label><button class="d" data-a="irdel" data-i="${i}">Remove</button></div>`).join('')}<button data-a="irad">Add requirement</button></div>
+    <div class="card"><h2>Effects</h2><p class="muted" style="margin:0 0 8px">Applied automatically while it is equipped and its requirements are met. "Only when" adds an extra condition, such as damage reduction that needs Constitution 16.</p>${(it.effects||[]).map(effRow).join('')}<button data-a="ieadd">Add effect</button></div>
+    <div class="card"><h2>Abilities it grants</h2><p class="muted" style="margin:0 0 8px">These appear on the character's list of abilities while the item is equipped.</p>${(it.abils||[]).map(abRow).join('')}<button data-a="iaadd">Add ability</button></div>`;
+  }
+  if(it.kind==='consumable'){
+    const u=it.use||(it.use={heal:'',temp:'',cost:'main'});
+    h+=`<div class="card"><h2>When used</h2><p class="muted" style="margin:0 0 8px">One is used up each time. Healing is applied to the character sheet, capped at their maximum HP. Damage-style formulas look like 2d4+2.</p><div class="row"><label>Heals<input data-pi="use.heal" value="${esc(u.heal||'')}" placeholder="2d4+2"></label><label>Temporary HP<input data-pi="use.temp" value="${esc(u.temp||'')}" placeholder="optional"></label><label>Costs${costSel('data-pi','use.cost',u.cost||'main')}</label></div></div>`;
+  }
+  h+=`<div class="card"><h2>Give it out</h2><div class="cb"><select id="gvc" aria-label="Character">${S.chars.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select><label class="ck">Quantity <input type="number" id="gvq" min="1" value="1" style="width:70px"></label><button class="p" data-a="igive">Give to character</button></div></div>
+  <div class="row"><button data-a="idup">Duplicate</button><button class="d" data-a="idel">Delete item</button></div>`;
+  return h;
+}
+function piSet(t){
+  const it=S.items.find(x=>x.id===S.itemSel);if(!it)return;
+  const path=t.dataset.pi;set(it,path,t.type==='number'?(+t.value||0):t.value);
+  const m=/^effects\.(\d+)\.t$/.exec(path);
+  if(m){const e=it.effects[+m[1]];e.k=e.t==='stat'?ABK()[0]:e.t==='skill'?((SYS.skills[0]||{}).name||''):''}
+  saveItem(it);render(true);
+}
+function itemAct(a,b){
+  const id=b.dataset.id,i=+b.dataset.i;
+  if(a==='peq'){pItem('equip',id,b.dataset.on==='1');return true}
+  if(a==='puse'){pItem('useitem',id,false);return true}
+  if(!dm())return false;
+  const it=S.items.find(x=>x.id===S.itemSel),c=cur();
+  if(a==='inew'){const x=newCat();S.items.push(x);S.itemSel=x.id;saveItem(x)}
+  else if(a==='isel')S.itemSel=id;
+  else if(a==='idup'&&it){const x=clone(it);x.id=uid();x.name=it.name+' (copy)';S.items.push(x);S.itemSel=x.id;saveItem(x)}
+  else if(a==='idel'&&it){if(!confirm('Delete '+it.name+'? Characters keep a plain copy.'))return true;S.items=S.items.filter(x=>x!==it);if(db)db.collection('items').doc(it.id).delete().catch(()=>{});S.itemSel=S.items[0]?S.items[0].id:null;persist()}
+  else if(a==='irad'&&it){it.reqs.push({k:'level',min:1});saveItem(it)}
+  else if(a==='irdel'&&it){it.reqs.splice(i,1);saveItem(it)}
+  else if(a==='ieadd'&&it){it.effects.push({t:'stat',k:ABK()[0],n:1,wk:'',wmin:0});saveItem(it)}
+  else if(a==='iedel'&&it){it.effects.splice(i,1);saveItem(it)}
+  else if(a==='iaadd'&&it){it.abils.push({name:'New ability',type:'main',bonus:0,dmg:'',desc:'',max:0});saveItem(it)}
+  else if(a==='iadel'&&it){it.abils.splice(i,1);saveItem(it)}
+  else if(a==='igive'&&it){const ch=S.chars.find(x=>x.id===(E('gvc')||{}).value);if(!ch){toast('Pick a character.');return true}const q=Math.max(1,Math.floor(+(E('gvq')||{}).value||1));addItem(ch,{itemId:it.id,name:it.name,desc:it.desc,qty:q});saveChar(ch);toast(`Gave ${q>1?q+'× ':''}${it.name} to ${ch.name}.`)}
+  else if(a==='gvi'&&c){const d=itemDef((E('gvs')||{}).value);if(!d){toast('Choose a catalog item first.');return true}addItem(c,{itemId:d.id,name:d.name,desc:d.desc,qty:1});saveChar(c)}
+  else if(a==='eqt'&&c){const x=c.inv[i];if(x){const r=setEquip(c,x,!x.equipped);if(!r.ok)toast(r.msg)}}
+  else if(a==='usei'&&c){const x=c.inv[i];if(x){const r=useItemOn(c,x);toast(r.msg)}}
   else return false;
   return true;
 }
@@ -1203,54 +1768,82 @@ function addAll(arr){let n=0;for(const o of arr){if(o&&typeof o==='object'){cons
 
 /* ===== Accuracy minigame (ported from the uploaded Precision Check V5.01) ===== */
 const MG={min:800,max:1500,tmin:.36,tmax:.90,tw:.10,maxErr:.17,auto:.000625};
-let mg={active:false,wait:false,raf:0,t0:0,travel:0,center:0,id:0};
-function mgAction(){if(!E('mgbar'))return;if(mg.active)mgStop();else if(!mg.wait)mgStart()}
+let mg={active:false,wait:false,raf:0,t0:0,travel:0,center:0,id:0,p:'mg'};
+const PG={open:false,min:0,label:'',cb:null,res:null};
+const Q=x=>E(mg.p+x);
+function mgAction(){if(!Q('bar'))return;if(mg.active)mgStop();else if(!mg.wait)mgStart()}
 function mgStart(){
-  E('mgres').textContent='';E('mgdet').textContent='';E('mgdbg').textContent='';
-  E('mgmark').style.display='none';E('mgmark').style.left='0%';E('mgtar').style.display='none';
-  const btn=E('mgbtn');btn.disabled=true;btn.textContent='GET READY...';mg.wait=true;E('mgstat').textContent='Get ready...';
+  Q('res').textContent='';Q('det').textContent='';Q('dbg').textContent='';
+  Q('mark').style.display='none';Q('mark').style.left='0%';Q('tar').style.display='none';
+  const btn=Q('btn');btn.disabled=true;btn.textContent='GET READY...';mg.wait=true;Q('stat').textContent='Get ready...';
   mg.travel=rb(MG.min,MG.max);mg.center=rb(MG.tmin,MG.tmax);
-  E('mgtar').style.left=(mg.center-MG.tw/2)*100+'%';E('mgtar').style.width=MG.tw*100+'%';
+  Q('tar').style.left=(mg.center-MG.tw/2)*100+'%';Q('tar').style.width=MG.tw*100+'%';
   const id=++mg.id;
   setTimeout(()=>{
-    if(id!==mg.id||!E('mgbar'))return;
-    mg.wait=false;mg.active=true;E('mgmark').style.display='block';E('mgtar').style.display='block';
-    btn.disabled=false;btn.textContent='STOP';E('mgstat').textContent='STOP IT IN THE TARGET.';
+    if(id!==mg.id||!Q('bar'))return;
+    mg.wait=false;mg.active=true;Q('mark').style.display='block';Q('tar').style.display='block';
+    btn.disabled=false;btn.textContent='STOP';Q('stat').textContent='STOP IT IN THE TARGET.';
     mg.t0=performance.now();mg.raf=requestAnimationFrame(mgTick);
   },rb(600,1600));
 }
+function mgFinish(r){
+  sendRoll({kind:'precision',...r});
+  if(mg.p==='pg'&&PG.open){PG.res=r;pgShow(r)}
+}
 function mgTick(ts){
-  if(!mg.active||!E('mgbar'))return;
+  if(!mg.active||!Q('bar'))return;
   const p=(ts-mg.t0)/mg.travel;
   if(p>=1){
-    E('mgmark').style.left='100%';mg.active=false;
-    E('mgbtn').textContent='START';E('mgstat').textContent='Too late.';E('mgres').textContent='Precision: 0%';E('mgdet').textContent='No bonus.';
-    sendRoll({kind:'precision',pct:0,grade:'Too late',bonus:0,perfect:false});return;
+    Q('mark').style.left='100%';mg.active=false;
+    Q('btn').textContent='START';Q('stat').textContent='Too late.';Q('res').textContent='Precision: 0%';Q('det').textContent='No bonus.';
+    mgFinish({pct:0,grade:'Too late',bonus:0,perfect:false});return;
   }
-  E('mgmark').style.left=p*100+'%';mg.raf=requestAnimationFrame(mgTick);
+  Q('mark').style.left=p*100+'%';mg.raf=requestAnimationFrame(mgTick);
 }
 function mgStop(){
   mg.active=false;cancelAnimationFrame(mg.raf);
   const p=Math.max(0,Math.min(1,(performance.now()-mg.t0)/mg.travel));
-  E('mgmark').style.left=p*100+'%';E('mgbtn').disabled=false;E('mgbtn').textContent='START';
+  Q('mark').style.left=p*100+'%';Q('btn').disabled=false;Q('btn').textContent='START';
   const err=Math.abs(p-mg.center);
-  E('mgdbg').textContent=`Test info: ${(mg.travel/1000).toFixed(2)}s crossing speed | target at ${Math.round(mg.center*100)}%`;
-  E('mgstat').textContent='Attempt complete.';
+  Q('dbg').textContent=`Test info: ${(mg.travel/1000).toFixed(2)}s crossing speed | target at ${Math.round(mg.center*100)}%`;
+  Q('stat').textContent='Attempt complete.';
   if(err<=MG.auto){
-    E('mgmark').style.left=mg.center*100+'%';
-    E('mgres').textContent='PERFECT CLEAR — 100%';E('mgdet').textContent='AUTO SUCCESS';
-    sendRoll({kind:'precision',pct:100,grade:'Perfect clear',bonus:4,perfect:true});return;
+    Q('mark').style.left=mg.center*100+'%';
+    Q('res').textContent='PERFECT CLEAR — 100%';Q('det').textContent='AUTO SUCCESS';
+    mgFinish({pct:100,grade:'Perfect clear',bonus:4,perfect:true});return;
   }
   const raw=Math.max(0,100-err/MG.maxErr*100),pct=raw>=99.5?+raw.toFixed(2):Math.round(raw);
   const [grade,bonus]=pct>=97?['PERFECT',4]:pct>=90?['Excellent',3]:pct>=80?['Great',2]:pct>=65?['Good',1]:['Normal',0];
-  E('mgres').textContent=`${grade} — ${pct}%`;E('mgdet').textContent=bonus?`Suggested combat bonus: +${bonus}`:'No bonus.';
-  sendRoll({kind:'precision',pct,grade,bonus,perfect:false});
+  Q('res').textContent=`${grade} — ${pct}%`;Q('det').textContent=bonus?`Suggested combat bonus: +${bonus}`:'No bonus.';
+  mgFinish({pct,grade,bonus,perfect:false});
+}
+/* precision gate: a player must reach a set % on the minigame before an attack lands */
+function openPrecision(label,min,cb){
+  PG.open=true;PG.min=min;PG.label=label;PG.cb=cb;PG.res=null;mg.p='pg';mg.id++;mg.active=false;mg.wait=false;cancelAnimationFrame(mg.raf);
+  E('pgi').textContent=`${label}: reach ${min}% or better to land it.`;
+  E('pgres').textContent='';E('pgdet').textContent='';E('pgdbg').textContent='';E('pgstat').textContent='Ready.';
+  E('pgmark').style.display='none';E('pgtar').style.display='none';
+  const b=E('pgbtn');b.style.display='';b.disabled=false;b.textContent='START';E('pgok').style.display='none';
+  E('pgm').hidden=false;b.focus();
+}
+function pgShow(r){
+  const ok=r.pct>=PG.min;
+  E('pgbtn').style.display='none';E('pgok').style.display='';
+  E('pgdet').textContent=ok?`${r.pct}% beats the ${PG.min}% needed. It lands!`:`${r.pct}% is below the ${PG.min}% needed. It fails.`;
+  E('pgok').focus();
+}
+function pgDone(cancel){
+  const cb=PG.cb,res=PG.res,min=PG.min;
+  PG.open=false;PG.cb=null;E('pgm').hidden=true;mg.id++;mg.active=false;mg.wait=false;cancelAnimationFrame(mg.raf);mg.p='mg';
+  if(!cancel&&res&&cb)cb({...res,min});
 }
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='jc')S.jcode=t.value;else if(t.id==='jn')S.uname=t.value;else if(t.id==='ln')S.lname=t.value;else if(t.id==='ab')S.atk.b=t.value;else if(t.id==='ad')S.atk.d=t.value;else if(t.dataset.rq&&t.tagName!=='SELECT')rqSet(t,false);else if(t.dataset.lf!==undefined&&t.tagName!=='SELECT')S.lf[t.dataset.lf]=t.value;else if(t.id==='cx')S.cxText=t.value;else if(t.id==='mvol'){H.hvol=t.value/100;if(S.role!=='player')AUD.volume=H.hvol}else if(t.id==='pvol'){MV=t.value/100;try{localStorage.setItem('tk-mv',String(MV))}catch(e){}setVol()}});
 document.addEventListener('keydown',e=>{
-  if(e.code!=='Space'||e.repeat||S.tab!=='roll'||!E('mgbar'))return;
+  if(e.code!=='Space'||e.repeat)return;
   if(['INPUT','TEXTAREA','BUTTON'].includes(document.activeElement.tagName))return;
-  e.preventDefault();mgAction();
+  if(PG.open){e.preventDefault();if(!PG.res){mg.p='pg';mgAction()}return}
+  if(S.tab!=='roll'||!E('mgbar'))return;
+  mg.p='mg';e.preventDefault();mgAction();
 });
 
 const MUT=new Set(['dmg','heal','lr','cyc','cond','addf','delf','trk','use','addi','deli','addc','delc']);
@@ -1261,7 +1854,11 @@ document.addEventListener('click',e=>{
   if(MUT.has(a)&&!dm())return;
   let force=false;
   if(a==='tab'){S.tab=b.dataset.t;force=true}
-  else if(a==='mg'){mgAction();return}
+  else if(a==='mg'){mg.p='mg';mgAction();return}
+  else if(a==='pgact'){mg.p='pg';mgAction();return}
+  else if(a==='pgok'){pgDone(false);return}
+  else if(a==='pgx'){pgDone(true);return}
+  else if(a==='scnx'){SC.dis=SC.n;E('scn').hidden=true;return}
   else if(a==='io'){S.io=!S.io;S.tab='party';force=true}
   else if(a==='asp'){S.asp=!S.asp;force=true}
   else if(a==='sel'){S.sel=b.dataset.id;if(S.tab!=='roll'&&S.tab!=='party'&&!dm())S.tab='party';if(S.tab==='combat'||S.tab==='rolls')S.tab='party';force=true}
@@ -1269,14 +1866,14 @@ document.addEventListener('click',e=>{
   else if(a==='dup'&&c&&dm()){const x=norm({...c,class:c.cls,abilities:c.abil,hp:c.hp,maxHp:c.max,inventory:c.inv,conditions:c.cond});x.name=c.name+' (copy)';S.chars.push(x);S.sel=x.id;saveChar(x)}
   else if(a==='del'&&c&&dm()){if(!confirm('Delete '+c.name+'?'))return;delChar(c);S.sel=S.chars[0]?.id||null}
   else if(a==='dmg'&&c){hurt(c,amt())}
-  else if(a==='heal'&&c){c.hp=Math.min(c.max,c.hp+amt())}
-  else if(a==='lr'&&c){c.hp=c.max;c.temp=0;c.features.forEach(f=>{if(f.max)f.uses=f.max})}
-  else if(a==='rab'&&c){check(ABL(k)+' check',mod(sc(c,k)));return}
+  else if(a==='heal'&&c){c.hp=Math.min(emax(c),c.hp+amt())}
+  else if(a==='lr'&&c){c.hp=emax(c);c.temp=0;c.features.forEach(f=>{if(f.max)f.uses=f.max});c.inv.forEach(x=>{delete x.gu})}
+  else if(a==='rab'&&c){check(ABL(k)+' check',mod(ev(c,k)));return}
   else if(a==='rsv'&&c){check(ABL(k)+' save',sBonus(c,k));return}
   else if(a==='rsk'&&c){check(n,skBonus(c,n));return}
   else if(a==='cyc'&&c){c.skills=c.skills||{};c.skills[n]=((c.skills[n]||0)+1)%3}
   else if(a==='cond'&&c){c.cond=c.cond.includes(n)?c.cond.filter(x=>x!==n):[...c.cond,n]}
-  else if(a==='addf'&&c){c.features.push({name:'',desc:'',uses:0,max:0,type:'free',bonus:0,dmg:''})}
+  else if(a==='addf'&&c){c.features.push({name:'',desc:'',uses:0,max:0,type:'free',bonus:0,dmg:'',gate:null})}
   else if(a==='delf'&&c){c.features.splice(i,1)}
   else if(a==='trk'&&c){c.features[i].max=1;c.features[i].uses=1}
   else if(a==='use'&&c){const f=c.features[i];if(f.uses>0)f.uses--}
@@ -1289,7 +1886,7 @@ document.addEventListener('click',e=>{
     const rs=Array.from({length:dn},()=>1+Math.floor(Math.random()*s));
     sendRoll({kind:'dice',label:`${dn}d${s}${m?sg(m):''}`,rolls:rs,mod:m,total:rs.reduce((x,y)=>x+y,0)+m});return;
   }
-  else if(sysAct(a,b)||lobbyAct(a,b)||encAct(a,b)||musicAct(a,b)||fileAct(a,b)||hookAct(a,b)||shopAct(a,b)){}
+  else if(sysAct(a,b)||lobbyAct(a,b)||encAct(a,b)||musicAct(a,b)||fileAct(a,b)||hookAct(a,b)||shopAct(a,b)||sceneAct(a,b)||itemAct(a,b)){}
   else if(a==='clrlog'&&dm()){if(!confirm('Clear the whole roll log?'))return;if(db)S.rolls.forEach(r=>db.collection('rolls').doc(r.id).delete().catch(()=>{}));else{S.rolls=[];persist()}}
   else if(a==='imp'&&dm()){
     try{const d=JSON.parse($('#ta').value);const cnt=addAll(Array.isArray(d)?d:Array.isArray(d.characters)?d.characters:[d]);S.msg=cnt?`Imported ${cnt} character${cnt>1?'s':''}.`:'Nothing to import.'}
@@ -1309,6 +1906,11 @@ document.addEventListener('change',e=>{
   if(t.id==='tg'){S.tgt=t.value;return}
   if(t.dataset.rq){rqSet(t,t.tagName==='SELECT');return}
   if(t.dataset.hk){hkSet(t);return}
+  if(t.dataset.gate){setGate(t);return}
+  if(t.id==='scfile'){addScenes([...t.files]);t.value='';return}
+  if(t.dataset.sc!==undefined){scSet(t);return}
+  if(t.dataset.mf!==undefined){setFade(t);return}
+  if(t.dataset.pi!==undefined){piSet(t);return}
   if(t.dataset.ps!==undefined){psSet(t);return}
   if(t.dataset.lf!==undefined){S.lf[t.dataset.lf]=t.value;if(t.tagName==='SELECT')render(true);return}
   if(t.id==='shfile'){const sh=S.shops.find(x=>x.id===S.shopSel),f=t.files[0];if(sh&&f)enemyImg(f,sh,[256,160,96],saveShop);return}
@@ -1316,13 +1918,13 @@ document.addEventListener('change',e=>{
   if(t.id==='mpvol'){H.vol=t.value/100;pubMusic();return}
   if(t.id==='mseek'){const d=AUD.duration;if(isFinite(d)&&d>0&&H.trackId){AUD.currentTime=t.value/1000*d;pubMusic()}return}
   if(t.id==='efile'){const e=S.enemies.find(x=>x.id===S.esel),f=t.files[0];if(e&&f)enemyImg(f,e,[256,160,96]);return}
-  if(t.dataset.pe){const e=S.enemies.find(x=>x.id===(t.dataset.id||S.esel));if(!e)return;set(e,t.dataset.pe,t.type==='checkbox'?t.checked:t.type==='number'?(+t.value||0):t.value);saveEnemy(e);if(t.dataset.pe==='hp')afterEnemyHp(e);render(true);return}
+  if(t.dataset.pe){const e=S.enemies.find(x=>x.id===(t.dataset.id||S.esel));if(!e)return;set(e,t.dataset.pe,t.type==='checkbox'?t.checked:t.type==='number'?(+t.value||0):t.value);if(/^loot\.items\.\d+\.itemId$/.test(t.dataset.pe)&&t.value){const d=itemDef(t.value),i2=e.loot.items[+t.dataset.pe.split('.')[2]];if(d&&i2){i2.name=d.name;i2.desc=d.desc||''}}saveEnemy(e);if(t.dataset.pe==='hp')afterEnemyHp(e);render(true);return}
   if(t.dataset.pl&&db){db.doc('players/'+t.dataset.pl).update({charId:t.value}).catch(()=>{});return}
   if(t.dataset.sp){set(SYS,t.dataset.sp,t.type==='number'?(+t.value||0):t.value);if(!SYS.step)SYS.step=1;if(!SYS.pbEvery)SYS.pbEvery=1;saveSys();render(true);return}
   if(t.dataset.sv&&c){const k=t.dataset.sv;c.saves=t.checked?[...c.saves,k]:c.saves.filter(x=>x!==k);saveChar(c);render(true);return}
   if(t.dataset.p){
     const tgt=t.dataset.id?S.chars.find(x=>x.id===t.dataset.id):c;if(!tgt)return;
-    set(tgt,t.dataset.p,t.type==='number'?(+t.value||0):t.value);saveChar(tgt);render(true);
+    set(tgt,t.dataset.p,t.type==='number'?(t.value===''&&/\.gate$/.test(t.dataset.p)?null:Math.max(/\.gate$/.test(t.dataset.p)?0:-1e9,+t.value||0)):t.value);saveChar(tgt);render(true);
   }
 });
 /* ===== Display settings: colors, text size, font (saved on this device only) ===== */
@@ -1400,7 +2002,7 @@ function thTarget(key){P.key=key;thFromRgb(thCurrent(key));document.querySelecto
 function thBuild(){
   E('tht').innerHTML=TH_KEYS.map(([k,l])=>`<button type="button" class="thr" data-k="${k}"><span class="sw"></span>${l}</button>`).join('');
   E('thp').innerHTML=['Default',...Object.keys(TH_PRE)].map(n=>`<button type="button" class="thpre" data-n="${n}">${n}</button>`).join('');
-  E('thfs').value=TH.fs;E('thfsv').textContent=TH.fs+'px';E('thff').value=TH.ff;
+  E('thfs').value=TH.fs;E('thfsv').textContent=TH.fs+'px';E('thff').value=TH.ff;E('than').checked=animOn();E('thsc').checked=!TH.noScene;bgSync();bgList();
 }
 function thPick(e){
   const cv=E('thw'),r=cv.getBoundingClientRect(),W=cv.width,x=(e.clientX-r.left)*W/r.width-W/2,y=(e.clientY-r.top)*W/r.height-W/2;
@@ -1433,9 +2035,140 @@ function thInit(){
   E('thh').addEventListener('input',e=>{const c=parseCol(e.target.value);if(c){thFromRgb(c);thCommit()}});
   E('thfs').addEventListener('input',e=>{TH.fs=+e.target.value;E('thfsv').textContent=TH.fs+'px';thApply();thSave()});
   E('thff').addEventListener('change',e=>{TH.ff=e.target.value;thApply();thSave()});
-  E('thr').addEventListener('click',()=>{TH={v:{},fs:17,ff:'default',acxManual:false};thApply();thSave();thBuild();thTarget(P.key)});
+  E('thsc').addEventListener('change',e=>{TH.noScene=!e.target.checked;thSave();SC.key='';if(TH.noScene)sceneHide();else applySceneKey()});
+  E('than').addEventListener('change',e=>{TH.anim=e.target.checked;thSave();if(TH.anim)rollFx({kind:'dice',label:'d20',rolls:[1+Math.floor(Math.random()*20)],mod:0,total:0})});
+  E('thr').addEventListener('click',()=>{TH={v:{},fs:17,ff:'default',acxManual:false};bgs.url=null;thApply();thSave();bgApply();SC.key='';applySceneKey();thBuild();thTarget(P.key)});
+}
+/* ===== Dice rolling animation ===== */
+const fx={last:0,hide:0,n:0};
+const animOn=()=>TH.anim!=null?!!TH.anim:!(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function dieShape(n){
+  if(n<=4)return '<polygon points="50,6 95,90 5,90"/>';
+  if(n===6)return '<rect x="8" y="8" width="84" height="84" rx="14"/>';
+  if(n===8)return '<polygon points="50,3 96,50 50,97 4,50"/>';
+  if(n===10)return '<polygon points="50,3 92,38 50,97 8,38"/>';
+  if(n===12)return '<polygon points="50,4 95,37 78,92 22,92 5,37"/>';
+  if(n===20)return '<polygon points="50,3 92,26 92,74 50,97 8,74 8,26"/>';
+  return '<circle cx="50" cy="50" r="46"/>';
+}
+function rollFx(r){
+  if(!animOn()||(r.kind!=='dice'&&r.kind!=='check'))return 0;
+  let faces,sides;
+  if(r.kind==='check'){sides=20;faces=[r.d]}
+  else{const m=/d\s*(\d+)/i.exec(r.label||'');faces=(r.rolls||[]).slice(0,8);sides=m?Math.max(2,+m[1]):Math.max(2,...(r.rolls||[6]))}
+  if(!faces.length)return 0;
+  const root=E('rfx'),tray=E('rft'),caps=E('rfc');if(!root||!tray||!caps)return 0;
+  const now=Date.now();
+  if(now-fx.last>500||!root.classList.contains('on')){tray.innerHTML='';caps.innerHTML=''}
+  fx.last=now;root.classList.add('on');
+  const digits=String(sides).length,fs=digits>=4?24:digits===3?28:36;
+  let land=0;
+  faces.forEach((val,i)=>{
+    const k=++fx.n,dur=800+i*90;land=Math.max(land,dur+60);
+    tray.insertAdjacentHTML('beforeend',`<div class="die" id="rfd${k}" style="animation-delay:${i*90}ms"><svg viewBox="0 0 100 100" width="84" height="84">${dieShape(sides)}<text id="rft${k}" x="50" y="${fs>30?64:60}" text-anchor="middle" font-size="${fs}">?</text></svg></div>`);
+    let el=0;
+    const step=()=>{
+      const t=E('rft'+k);if(!t)return;
+      if(el>=dur){t.textContent=val;const d=E('rfd'+k);if(d){d.classList.add('land');if(val===sides&&sides>2)d.classList.add('hi');else if(val===1)d.classList.add('lo')}return}
+      t.textContent=1+Math.floor(Math.random()*sides);
+      const wait=45+el*0.14;el+=wait;setTimeout(step,wait);
+    };
+    step();
+  });
+  const k2=++fx.n,more=r.kind==='dice'?(r.rolls||[]).length-faces.length:0;
+  caps.insertAdjacentHTML('beforeend',`<div class="cap" id="rfp${k2}">${rdesc(r)}${more>0?` <span class="muted">(+${more} more)</span>`:''}</div>`);
+  setTimeout(()=>{const c=E('rfp'+k2);if(c)c.classList.add('show')},land);
+  clearTimeout(fx.hide);fx.hide=setTimeout(()=>root.classList.remove('on'),land+1800);
+  return land+150;
+}
+/* ===== Background images and GIFs (kept on this device in IndexedDB) ===== */
+const idb=(()=>{
+  let p=null;
+  const open=()=>p||(p=new Promise((res,rej)=>{if(typeof indexedDB==='undefined')return rej(new Error('no idb'));const r=indexedDB.open('tk-bg',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+  const tx=async(mode,fn)=>{const d=await open();return new Promise((res,rej)=>{const t=d.transaction('f',mode),st=t.objectStore('f'),rq=fn(st);t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error)})};
+  return{all:()=>tx('readonly',s=>s.getAll()),get:id=>tx('readonly',s=>s.get(id)),put:v=>tx('readwrite',s=>s.put(v)),del:id=>tx('readwrite',s=>s.delete(id))};
+})();
+const BGD={blur:6,dim:30,pa:85};
+const bgs={url:null};
+const bgMsg=t=>{const e=E('bgm');if(e)e.textContent=t||''};
+function bgApply(){
+  const r=document.documentElement.style,l=E('bgl');
+  if(!TH.bg||!TH.bg.id||!bgs.url){if(l)l.style.display='none';['--bgblur','--bgdim'].forEach(k=>r.removeProperty(k));if(!SC.bgOn){r.removeProperty('--pa');r.removeProperty('--hb')}return}
+  r.setProperty('--bgblur',TH.bg.blur+'px');r.setProperty('--bgdim',String(TH.bg.dim/100));r.setProperty('--pa',(SC.bgOn?SC.pa:TH.bg.pa)+'%');r.setProperty('--hb','6px');
+  E('bgi').style.backgroundImage=`url("${bgs.url}")`;l.style.display='block';
+}
+const bgImgOk=u=>new Promise(res=>{const i=new Image();i.onload=()=>res(true);i.onerror=()=>res(false);i.src=u});
+async function bgShow(rec){
+  if(!rec){bgs.url=null;return}
+  if(bgs.url&&bgs.url.startsWith('blob:')){try{URL.revokeObjectURL(bgs.url)}catch(e){}}
+  let u=URL.createObjectURL(rec.blob);
+  if(!await bgImgOk(u)){ // some pages do not allow blob: pictures, so fall back to a data address
+    u=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=()=>res(null);fr.readAsDataURL(rec.blob)});
+  }
+  bgs.url=u;
+}
+function bgSync(){
+  const b=TH.bg||BGD;
+  [['bgb','bgbv',b.blur,'px'],['bgd','bgdv',b.dim,'%'],['bgp','bgpv',b.pa,'%']].forEach(([i,v,val,u])=>{const a=E(i),c=E(v);if(a)a.value=val;if(c)c.textContent=val+u});
+}
+async function bgList(){
+  const g=E('bgg');if(!g)return;
+  try{
+    const list=(await idb.all()).sort((a,b)=>(a.t||0)-(b.t||0));
+    g.innerHTML=list.length?list.map(r=>`<div class="bgc"><button type="button" class="bgt ${TH.bg&&TH.bg.id===r.id?'on':''}" data-pick="${esc(r.id)}" title="${esc(r.name)}" aria-label="Use ${esc(r.name)}" style="background-image:url(${r.thumb})"></button><button type="button" class="bgd" data-del="${esc(r.id)}" title="Delete" aria-label="Delete ${esc(r.name)}">×</button></div>`).join(''):'<span class="muted">No pictures yet.</span>';
+  }catch(e){g.innerHTML='';bgMsg('Backgrounds cannot be saved in this browser.')}
+}
+async function bgPick(id){
+  TH.bg={...BGD,...(TH.bg||{}),id};
+  const rec=await idb.get(id);if(!rec){TH.bg=null;thSave();bgApply();bgList();return}
+  await bgShow(rec);thSave();bgApply();bgSync();bgList();
+}
+function bgOff(){TH.bg=null;bgs.url=null;thSave();bgApply();bgSync();bgList()}
+async function bgThumb(file){
+  const u=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('bad'));i.src=u});
+    const cv=document.createElement('canvas'),W=180,H=120;cv.width=W;cv.height=H;
+    const k=Math.max(W/img.width,H/img.height),w=img.width*k,h=img.height*k;
+    cv.getContext('2d').drawImage(img,(W-w)/2,(H-h)/2,w,h);
+    return cv.toDataURL('image/jpeg',0.7);
+  }catch(e){return null}finally{try{URL.revokeObjectURL(u)}catch(e){}}
+}
+async function bgAdd(file){
+  if(!file)return;
+  if(!/^image\//.test(file.type||'')){bgMsg('Choose an image or GIF file.');return}
+  if(file.size>25*1048576){bgMsg('That file is over 25 MB.');return}
+  try{
+    if((await idb.all()).length>=12){bgMsg('You can keep 12 pictures. Delete one first.');return}
+    const thumb=await bgThumb(file);
+    if(!thumb){bgMsg('That picture could not be read.');return}
+    const rec={id:uid(),name:file.name.replace(/\.[^.]+$/,'').slice(0,40)||'Picture',type:file.type,blob:file,thumb,t:Date.now()};
+    await idb.put(rec);bgMsg('');await bgPick(rec.id);
+  }catch(e){bgMsg('Backgrounds cannot be saved in this browser.')}
+}
+async function bgBoot(){
+  try{
+    if(!TH.bg||!TH.bg.id)return;
+    const rec=await idb.get(TH.bg.id);
+    if(!rec){TH.bg=null;thSave();return}
+    await bgShow(rec);bgApply();
+  }catch(e){}
+}
+function bgWire(){
+  const on=(id,f)=>{const e=E(id);if(e&&e.addEventListener)e.addEventListener('input',f)};
+  const slide=(key,vid,u)=>e=>{if(!TH.bg)return;TH.bg[key]=+e.target.value;E(vid).textContent=e.target.value+u;thSave();bgApply()};
+  on('bgb',slide('blur','bgbv','px'));on('bgd',slide('dim','bgdv','%'));on('bgp',slide('pa','bgpv','%'));
+  E('bgf').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';bgAdd(f)});
+  E('bgn').addEventListener('click',bgOff);
+  E('bgg').addEventListener('click',async e=>{
+    const d=e.target.closest('[data-del]'),pk=e.target.closest('[data-pick]');
+    if(d){const id=d.dataset.del;try{await idb.del(id)}catch(x){}if(TH.bg&&TH.bg.id===id)bgOff();else bgList()}
+    else if(pk)bgPick(pk.dataset.pick);
+  });
 }
 try{thInit()}catch(e){}
+try{bgWire()}catch(e){}
+bgBoot();
 
 render(true);
 

@@ -15,7 +15,7 @@ app.whenReady().then(async () => {
   srvRef = srv;
   win = new BrowserWindow({
     width: 1280, height: 860, title: 'Table Keeper', autoHideMenuBar: true,
-    webPreferences: { contextIsolation: true, nodeIntegration: false },
+    webPreferences: { contextIsolation: true, nodeIntegration: false, backgroundThrottling: false }, // keeps music and timers steady when the window is behind other apps
   });
   win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
   // The secret key in this address is what makes this window the host. Players never receive it.

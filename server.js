@@ -4,7 +4,7 @@ const http = require('http'), fs = require('fs'), os = require('os'), path = req
 const { createTunnel } = require('./tunnel');
 const { createHooks } = require('./webhooks');
 
-const HOST_WRITE = new Set(['chars', 'lobbies', 'presets', 'enemies', 'tracks', 'audio', 'shops', 'loot']); // only the host window may write these
+const HOST_WRITE = new Set(['chars', 'lobbies', 'presets', 'enemies', 'tracks', 'audio', 'shops', 'loot', 'scenes', 'items']); // only the host window may write these
 const HOST_READ = new Set(['presets']);                       // only the host window may read these
 
 function startServer({ htmlPath, dataFile, dataDir, port }) {

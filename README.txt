@@ -96,6 +96,66 @@ CHARACTER FILES
   system and match stats by name.
 - In the desktop app, saving opens the normal Windows "Save as" dialog.
 
+SHARED SCENES (push a picture to everyone's screen)
+- The Scenes tab (host) lets you add pictures and GIFs (up to 8 MB each; big
+  pictures are shrunk automatically) and keep them in the game's library.
+- Press "Show to everyone" to put one on every player's screen, and "Hide scene"
+  to take it down. Change it as often as you like.
+- Show as: Full screen (fill the screen or show the whole picture, with an
+  optional caption), or Background behind the game (blur, fade and panel opacity
+  set by you, so the game stays readable on top).
+- Players see a Close button on a full-screen scene. Closing it hides it for
+  them until you push again. Each player can switch scenes off for themselves in
+  Display > "Show the host's scenes".
+- Scene pictures are saved in the "audio" folder next to the EXE.
+
+ITEMS, RARITIES AND EQUIPMENT
+- Items tab (host): make items in the catalog. Each has a name, description,
+  rarity, and a kind: Gear, Consumable, or Other. Rarities (names and colors) are
+  set in the System tab, so they are part of system presets.
+- Requirements: a character must meet every requirement (Level or any stat, at
+  least a number) to equip an item. Requirements are checked against the
+  character's own stats, never against item bonuses.
+- Effects (applied automatically while equipped and requirements are met): bonus to
+  a stat, a skill, armor class, max HP, speed, or initiative, and damage reduction.
+  Every effect can have an "Only when" condition, for example damage reduction 2
+  only when Constitution is 16 or more, so one artifact can unlock more at higher
+  stats.
+- Abilities: a piece of gear can grant abilities (cost, to hit, damage, uses per
+  rest) that appear in the character's ability list while it is equipped, and work
+  with the action limits and precision gate like any other ability.
+- Consumables: set a heal formula (like 2d4+2), optional temporary HP, and an action
+  cost. Using one heals the character sheet (capped at max HP) and uses one up.
+  In combat it needs the player's turn and an action of that type.
+- Giving items: use "Give to character" in the Items tab, or "Give item" on a
+  sheet. Items can also be linked from shop items, enemy drops, and manual loot.
+- Players equip, unequip, and use items from their Items tab. The host window checks
+  the requirements and performs the change. Sheets show the effective stats, armor
+  class, max HP, and damage reduction, with the bonus from items marked.
+- Damage reduction applies to hits from enemy moves. The host's manual Damage buttons
+  are raw changes and ignore it.
+- Saving a character to a file includes the item definitions it carries, so artifacts
+  travel with the character and are re-created in the other game.
+
+BACKGROUND IMAGES AND GIFS
+- Display > Background image lets you add pictures and GIFs (up to 25 MB each,
+  12 kept) and switch between them. They are stored on your device only.
+- Blur softens the picture, Fade mixes it toward your background color, and
+  Panel opacity lets the picture show through cards and the header while keeping
+  text on a readable surface. "No background" turns it off.
+- Everyone sets their own background. It is not shared with other players.
+
+DICE ANIMATION
+- Dice rolls and d20 checks (including attack rolls and saves) tumble across the
+  screen before landing on the result, with a caption underneath. Natural 20s
+  and the highest number on a die glow green, and 1s glow red.
+- Die shapes match the die: triangle d4, square d6, diamond d8, kite d10,
+  pentagon d12, hexagon d20, and a circle for d50, d100, d1000 and custom dice.
+- In the Dice tab the result appears when the dice land. The roll is sent to the
+  host straight away.
+- Turn it off in Display > "Animate dice rolls". It starts off for people whose
+  device asks for reduced motion.
+
 DISPLAY SETTINGS
 - The Display button in the header opens the color editor. Pick what to change
   (background, panels, text, accent, highlights and more), then use the color
@@ -104,6 +164,20 @@ DISPLAY SETTINGS
   and Midnight. You can also change text size and font.
 - It shows a contrast warning if text becomes hard to read.
 - Settings apply to your own screen only and are saved on that device.
+
+PRECISION GATE FOR ATTACKS
+- In the Combat tab, "Precision gate" sets a minimum score (%) on the precision
+  check that players must reach before an attack lands. 0 turns it off.
+- When it is on, a player who presses Attack (or an attack ability) gets the
+  precision check in a pop-up first. Reach the minimum and the attack rolls and
+  resolves as normal. Miss it and the attack fails.
+- "A failed check still uses the action" decides whether a failed attempt costs
+  the action (and an ability use). It is on by default.
+- Any ability can override the game setting: its "Precision gate %" box on the
+  character sheet. Leave it blank to use the game setting, or enter 0 to exempt
+  that ability. Abilities with no damage are never gated.
+- The host window rejects attacks that arrive without a high enough score.
+  Every attempt still shows in the roll log and goes to webhooks.
 
 CUSTOM ACTIONS
 - On the Encounter tab, players can type anything they want to try ("Try something
@@ -116,6 +190,26 @@ CUSTOM ACTIONS
   reach their minimums to succeed. The result goes to the combat log.
 - You decide what a success actually does; use the damage and heal buttons to
   apply it.
+
+MUSIC QUEUE, FADES AND RELIABILITY
+- Queue: use "Add to queue" on any song in the Music tab. Reorder with the arrows,
+  remove, Shuffle, Clear. "Play the queue" starts the first song, and songs play
+  one after another automatically (you can turn that off). "Repeat the queue"
+  puts each finished song back at the end. "Next song" fades out the current one
+  and starts the next.
+- Fades: set Fade in, Fade out and the Gap between songs (seconds). Every song
+  fades in when it starts or resumes and fades out before it ends, for you and for
+  every player. A looping song only fades in. "Fade out and pause" ramps the music
+  down smoothly and then pauses it.
+- Downloads are now much more reliable. Each piece of a song is retried if the
+  connection hiccups, finished pieces are kept if a download is interrupted, and
+  the size is checked at the end. Uploads are read back and checked before the
+  song appears in your library, so a song is never shared half-sent.
+- Players download the next two queued songs in advance. The Music tab shows how
+  many players have each song ready, and who is still waiting. If a player's
+  download keeps failing their music bar shows a Retry button.
+- The desktop window no longer slows its timers when it is behind other apps, so
+  music stays in sync while you use other programs.
 
 ACTIONS PER TURN
 - Every character sheet and enemy has Main actions and Sub actions per turn
