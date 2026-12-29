@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Table Keeper Live – D&D DM and player client</title>
+<meta name="claude:search" content="A live tabletop RPG table manager for a game master and players, with character sheets, dice, combat turn order, enemies, items, music and shops. Characters can use a classic stat sheet or a free-form profile of bordered panels with an emblem, fields, talents, abilities, backstory, background image and theme song. A collapsible sidebar holds the menu, and the layout adapts to phones.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&display=swap">
 <style>
 :root{--bg:#eef2ef;--sf:#fbfcfb;--ink:#1c2a26;--mu:#5d6e68;--ln:#cfd9d4;--ac:#1f6f6b;--acx:#fff;--dg:#b3362f;--ok:#2f7d4a;--br:#a77b1e;--hi:#e3efe9;
@@ -76,6 +77,41 @@ textarea{min-height:120px;font-family:ui-monospace,monospace;font-size:14px}
 .tok{width:56px;height:56px;object-fit:contain;border-radius:8px;background:var(--ln)}
 .big{width:96px;height:96px;object-fit:contain;background:var(--ln);border-radius:10px}
 .ec{display:grid;grid-template-columns:96px 1fr;gap:14px}
+.store{border-radius:12px;overflow:hidden;background:var(--skstage);color:var(--skink);margin-bottom:16px;padding-bottom:14px}
+.sk-stage{position:relative;background-size:cover;background-position:center bottom}
+.sk-stage img{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:100%;max-height:100%;display:none;object-fit:contain}
+.sk-stage.px img{image-rendering:pixelated}
+.sk-stage[data-f="0"] .f0,.sk-stage[data-f="1"] .f1,.sk-stage[data-f="2"] .f2,.sk-stage[data-f="3"] .f3{display:block}
+.sk-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.6;font-size:15px}
+.sk-box{margin:0 14px;border:4px solid var(--skink);background:var(--skbox);color:var(--skink);padding:14px 16px;font-family:var(--skfont);font-size:var(--sksize);line-height:1.35}
+.sk-box button,.sk-box b,.sk-box small,.sk-box span{font-family:inherit}
+.sk-text{min-height:2.8em;white-space:pre-wrap;cursor:pointer}
+.sk-text::before{content:'* ';opacity:.85}
+.sk-note{font-size:.7em;opacity:.8;margin-top:6px}
+.sk-split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.sk-list{display:flex;flex-direction:column;gap:2px;max-height:15em;overflow:auto}
+.sk-opt{background:transparent;color:inherit;border:0;border-radius:0;text-align:left;padding:4px 6px 4px 1.4em;font-size:inherit;position:relative;display:flex;justify-content:space-between;gap:12px;min-height:0;width:100%}
+.sk-opt:hover,.sk-opt:focus-visible,.sk-opt.on{color:#ffe14d;outline:none}
+.sk-opt:hover::before,.sk-opt:focus-visible::before,.sk-opt.on::before{content:'\2665';color:#ff2e3b;position:absolute;left:2px}
+.sk-opt:disabled{opacity:.4}
+.sk-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));border-top:3px solid var(--skink);margin-top:12px;padding-top:8px}
+.sk-menu .sk-opt{justify-content:center;padding-left:6px}
+.sk-menu .sk-opt:hover::before,.sk-menu .sk-opt:focus-visible::before{position:static;margin-right:.4em}
+.sk-info{font-size:.8em}
+.sk-step{display:flex;align-items:center;gap:8px;margin:8px 0}
+.sk-step .sk-opt{width:auto;padding:2px 10px}
+.sk-party{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:12px 14px 0;border:4px solid var(--skink);background:var(--skbox)}
+.sk-pc{display:flex;align-items:center;gap:8px;padding:8px 10px;border-right:2px solid var(--skink);font-family:var(--skfont);font-size:calc(var(--sksize)*.75)}
+.sk-pc:last-child{border-right:0}
+.sk-pc.me{background:rgba(255,225,77,.14)}
+.sk-pc img,.sk-ini{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--skink);flex:none;display:flex;align-items:center;justify-content:center;font-weight:700}
+.sk-pc small{display:block;opacity:.85}
+.kf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.kf>div{border:1px solid var(--ln);border-radius:10px;padding:8px;text-align:center}
+.kf .th{height:110px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:repeating-conic-gradient(#8884 0 25%,#0000 0 50%) 0 0/16px 16px}
+.kf .th img{max-width:100%;max-height:100%}
+.cport{width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--ln)}
+@media(max-width:640px){.sk-split{grid-template-columns:1fr}}
 .bar.en i{background:var(--dg)}
 .tag{font-size:12px;background:var(--dg);color:#fff;border-radius:10px;padding:1px 7px;font-weight:700}
 .ghost{opacity:.5;filter:grayscale(1)}
@@ -153,15 +189,154 @@ main.one{grid-template-columns:1fr;max-width:640px}
 .code{font:700 40px/1.2 ui-monospace,monospace;letter-spacing:6px;margin:10px 0;color:var(--ac)}
 .l2,.l3,.l4{display:grid;gap:6px;margin-bottom:6px;align-items:start}.l2{grid-template-columns:1fr auto}.l3{grid-template-columns:1fr 1fr auto}.l4{grid-template-columns:1fr 2fr 90px auto}
 @media(max-width:760px){.l4{grid-template-columns:1fr 90px auto}.l4 input:nth-child(2){grid-column:1/-1;order:5}}
+
+/* ===== Sidebar navigation ===== */
+:root{--navw:248px}
+body.navc{--navw:64px}
+body{padding-left:var(--navw)}
+#nav{position:fixed;top:0;bottom:0;left:0;width:var(--navw);z-index:12;display:flex;flex-direction:column;background:color-mix(in srgb,var(--sf) calc(var(--pa,100%)*.92 + 8%),transparent);backdrop-filter:blur(var(--hb,0px));border-right:1px solid var(--ln);padding:calc(10px + env(safe-area-inset-top,0px)) 8px calc(10px + env(safe-area-inset-bottom,0px));transition:width .18s ease,transform .2s ease;overflow:hidden}
+#mbar{left:var(--navw)}
+.nvtop{display:flex;align-items:center;gap:6px;padding:2px 4px 10px;min-height:44px}
+.nvtop b{flex:1;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nvi,.nvb{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:1px solid transparent;border-radius:8px;padding:7px 10px;text-align:left;white-space:nowrap;color:var(--ink);min-height:38px}
+.nvi:hover:not(:disabled),.nvb:hover:not(:disabled){background:var(--hi);border-color:transparent}
+.nvi.on{background:var(--ac);color:var(--acx)}
+.nvi svg,.nvb svg,.nvic svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nvl{flex:1;overflow:hidden;text-overflow:ellipsis}
+.nvbg{background:var(--dg);color:#fff;border-radius:10px;font-size:12px;font-weight:700;padding:0 7px;line-height:18px}
+.nvi.on .nvbg{background:var(--acx);color:var(--ac)}
+.nvic{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid transparent;border-radius:8px;flex:none;color:var(--ink)}
+.nvic:hover{background:var(--hi)}
+#nvlist{flex:1;overflow-y:auto;overflow-x:hidden;margin:0 -4px;padding:0 4px;overscroll-behavior:contain}
+.nvg{margin-bottom:6px}
+.nvgh{display:flex;align-items:center;gap:4px;width:100%;background:transparent;border:0;padding:6px 10px 4px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);text-align:left;min-height:30px}
+.nvgh .car{transition:transform .15s;display:inline-block;width:14px}
+.nvg.fold .car{transform:rotate(-90deg)}
+.nvg.fold .nvitems{display:none}
+.nvgh span.nvl{flex:1}
+.nvfoot{border-top:1px solid var(--ln);padding-top:8px;margin-top:6px;display:flex;flex-direction:column;gap:2px}
+.nvconn{font-size:13px;color:var(--mu);padding:2px 10px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nved{display:flex;align-items:center;gap:2px;padding:2px 2px 2px 6px;border-radius:8px;border:1px dashed var(--ln);margin-bottom:4px;background:var(--sf)}
+.nved .nvl{padding:4px}
+.nved.hid .nvl{opacity:.45;text-decoration:line-through}
+.nved .nvic{width:30px;height:30px}
+.nved[draggable=true]{cursor:grab}
+.nved.dragging{opacity:.4}
+.nvdrop{box-shadow:0 -3px 0 var(--ac)}
+.nvgh.nvdrop{box-shadow:inset 0 -3px 0 var(--ac)}
+.nvghe{display:flex;align-items:center;gap:2px;padding:6px 2px 4px}
+.nvghe input{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:3px 6px;min-height:0}
+.nvhint{font-size:13px;color:var(--mu);margin:0 6px 8px}
+body.navc #nav .nvl,body.navc #nav .nvconn,body.navc #nav .nvtop b,body.navc .nvgh,body.navc .nvhint{display:none}
+body.navc .nvi,body.navc .nvb{justify-content:center;padding:7px 0;position:relative}
+body.navc .nvbg{position:absolute;top:2px;right:6px;font-size:10px;padding:0 5px;line-height:15px}
+body.navc .nvg{border-top:1px solid var(--ln);padding-top:6px}
+body.navc .nvg:first-child{border-top:0;padding-top:0}
+body.navc .nvg.fold .nvitems{display:block}
+body.navc .nvtop{flex-direction:column}
+#hdmenu{display:none}
+header h1{font-size:20px}
+#hdtitle{font-weight:700;font-size:20px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#navbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:11;display:none}
+.sidet{display:none}
+#view{min-width:0}
+@media(max-width:760px){
+  body,body.navc{--navw:0px}
+  body{padding-left:0}
+  #nav{width:min(300px,86vw);transform:translateX(-102%);visibility:hidden;background:var(--sf)}
+  body.navo #nav{transform:none;visibility:visible;box-shadow:0 0 30px rgba(0,0,0,.3)}
+  body.navo #navbg{display:block}
+  body.navc #nav .nvl,body.navc #nav .nvconn,body.navc #nav .nvtop b,body.navc .nvgh,body.navc .nvhint{display:revert}
+  body.navc .nvi,body.navc .nvb{justify-content:flex-start;padding:7px 10px}
+  body.navc .nvg.fold .nvitems{display:none}
+  body.navc .nvtop{flex-direction:row}
+  #navcol{display:none}
+  #hdmenu{display:inline-flex}
+  header{padding:8px 10px;gap:8px;flex-wrap:nowrap}
+  #lob{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45vw}
+  main{padding:10px;gap:10px}
+  .card{padding:12px;margin-bottom:10px}
+  .code{font-size:32px;letter-spacing:4px}
+  .sidet{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;margin-bottom:8px;font-weight:700}
+  #side:not(.open) .sidec{display:none}
+  .dice button{min-width:64px;font-size:18px;padding:8px 10px}
+  #mbar{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));gap:6px}
+  #mbar input[type=range]{width:110px}
+  #mbn{min-width:100%}
+  .sk-box{margin:0 8px;padding:10px 12px;font-size:min(var(--sksize),20px)}
+  .sk-party{margin:10px 8px 0;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+  .sk-pc{border-bottom:2px solid var(--skink)}
+  .sk-stage{max-height:42vh}
+  .thbox{padding:12px}
+}
+@media(pointer:coarse){
+  :where(button){min-height:40px}
+  :where(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px;min-height:40px}
+  .dot,.bgd,.sk-opt,.nvic{min-height:0}
+  input[type=checkbox]{width:20px;height:20px}
+  input[type=range]{height:32px}
+}
+@media(prefers-reduced-motion:reduce){#nav,.nvgh .car{transition:none}}
+
+/* ===== Profile sheet ===== */
+.pvt{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.pf{position:relative;border-radius:10px;overflow:hidden;padding:14px;background:var(--pfstage) center/cover no-repeat;color:var(--pfink);font-family:var(--pfbody)}
+.pf-cols{display:grid;grid-template-columns:var(--pfgrid);gap:14px;align-items:start}
+.pf-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pf-full{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.pfp{background:color-mix(in srgb,var(--pfpanel) var(--pfop),transparent);border:var(--pfbw) solid var(--pfborder);border-radius:var(--pfr);padding:16px 18px;min-width:0;overflow-wrap:anywhere;box-shadow:0 0 0 2px color-mix(in srgb,var(--pfpanel) var(--pfop),transparent)}
+.pfp h3{font-family:var(--pfhead);font-weight:400;font-size:calc(var(--pfsize)*1.45);text-align:center;margin:0 0 8px;color:var(--pfink)}
+.pfp .pfh{font-family:var(--pfhead);font-size:calc(var(--pfsize)*1.4);margin:8px 0 2px}
+.pfp.script{font-family:var(--pfhead);font-size:calc(var(--pfsize)*1.4)}
+.pfp{font-size:var(--pfsize);line-height:1.45}
+.pff{margin:2px 0}
+.pfe{margin:6px 0}
+.pfe b{font-weight:700}
+.pfn{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:.92em;opacity:.95;white-space:pre-wrap;margin:4px 0}
+.pftx{white-space:pre-wrap;margin:4px 0}
+.pfl{margin:4px 0;padding-left:1.6em}
+.pfl li{font-weight:700;min-height:1.4em}
+.pfl li span{font-weight:400}
+.pfem{display:flex;align-items:center;justify-content:center;min-height:200px}
+.pfem img{max-width:100%;max-height:340px;object-fit:contain}
+.pfabl{margin:6px 0}
+.pfabl small{opacity:.8}
+.pfst{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;margin-top:8px}
+.pfst button{background:transparent;color:inherit;border:1px solid var(--pfborder);border-radius:6px;padding:4px;font-family:inherit;text-align:center;min-height:0}
+.pfst button b{display:block;font-size:1.25em}
+.pfhp{height:12px;border:1px solid var(--pfborder);border-radius:6px;overflow:hidden;margin:4px 0 2px}
+.pfhp i{display:block;height:100%;background:var(--ok)}
+.pfth{text-align:center;margin-top:16px;font-size:calc(var(--pfsize)*1.1);text-shadow:0 1px 3px #000}
+.pfth a{color:inherit;background:rgba(255,255,255,.12);border-radius:12px;padding:3px 10px;text-decoration:none}
+.pfth a:hover{background:rgba(255,255,255,.22)}
+.pfed{border:2px dashed var(--ac);border-radius:10px;padding:10px;background:var(--sf);color:var(--ink);font-family:var(--ff,inherit);font-size:15px;line-height:1.3}
+.pfed h3{font-family:inherit;font-size:16px;text-align:left;color:var(--ink)}
+.pfed .row{gap:6px}
+.pfed label{font-size:13px}
+.pfed input,.pfed select,.pfed textarea{font-size:14px;padding:5px 7px}
+.pfbk{border:1px solid var(--ln);border-radius:8px;padding:6px;margin:6px 0;display:grid;gap:4px}
+.pfbk .bh{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.pfbk .bh span{flex:1}
+.pfbk .bh button{padding:2px 8px;min-height:0;font-size:13px}
+@media(max-width:760px){.pf-cols{grid-template-columns:1fr}.pf{padding:8px}.pfp{padding:12px}}
 </style>
 </head>
 <body>
+<nav id="nav" aria-label="Main">
+  <div class="nvtop"><b>Table Keeper</b><button class="nvic" id="navedb" data-a="navedit" title="Sort and rename the menu" aria-label="Sort and rename the menu"></button><button class="nvic" id="navcol" data-a="navcol" title="Collapse sidebar" aria-label="Collapse sidebar"></button><button class="nvic" id="navx" data-a="navclose" aria-label="Close menu" style="display:none"></button></div>
+  <div id="nvlist"></div>
+  <div class="nvfoot">
+    <div class="nvconn"><span id="conn"></span></div>
+    <button class="nvb" data-a="asp" id="aspb"></button>
+    <button class="nvb" data-a="io" id="iob"></button>
+    <button class="nvb" id="thb" type="button"></button>
+    <button class="nvb" data-a="leave" id="lvb" style="display:none"></button>
+  </div>
+</nav>
+<div id="navbg" data-a="navclose"></div>
 <header>
-  <h1>Table Keeper Live</h1>
-  <span class="muted" id="conn" style="margin:0"></span><b id="lob"></b>
-  <div class="tabs" id="tabs"></div>
-  <button id="thb" type="button">Display</button><button data-a="io" id="iob">Import / export</button><button data-a="leave" id="lvb" style="display:none">Leave game</button>
-  <button data-a="asp" id="aspb"></button>
+  <button class="nvic" id="hdmenu" data-a="navopen" aria-label="Open menu"></button>
+  <span id="hdtitle"></span><b id="lob" class="muted" style="margin:0"></b>
 </header>
 <main><aside id="side"></aside><section id="view"></section></main>
 <div id="mbar"><span id="mbn"></span><button id="mbe" class="p" data-a="penable" style="display:none">Tap to enable music</button><button id="mbr" data-a="pretry" style="display:none">Retry</button><label>Music volume<input type="range" id="pvol" min="0" max="100" step="1" aria-label="Music volume"></label><button id="mbm" data-a="pmute">Mute</button></div>
@@ -223,7 +398,9 @@ main.one{grid-template-columns:1fr;max-width:640px}
   const qs=new URLSearchParams(location.search);let key='';
   try{if(qs.get('hostkey')){sessionStorage.setItem('tkhk',qs.get('hostkey'));history.replaceState(null,'',location.pathname)}key=sessionStorage.getItem('tkhk')||''}catch(e){key=qs.get('hostkey')||''}
   const cid=Math.random().toString(36).slice(2)+Date.now().toString(36),subs={};let n=0,seq=0,polling=false;
-  const api=(op,b)=>fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({cid,k:key,op,...b})}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'request failed');return j});
+  const api=(op,b)=>fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({cid,k:key,op,...b}),signal:(typeof AbortSignal!=='undefined'&&AbortSignal.timeout)?AbortSignal.timeout(15000):undefined}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'request failed');return j});
+  /* writes go out one at a time, in order: parallel requests can arrive out of order and let an older save overwrite a newer one */
+  let wq=Promise.resolve();const wapi=(op,b)=>{const r=wq.then(()=>api(op,b));wq=r.catch(()=>{});return r};
   const dsnap=m=>({exists:!!m.exists,id:m.id,data:()=>m.data});
   const deliver=m=>{const s=subs[m.sub];if(s)s.next(m.docs?{docs:m.docs.map(d=>({id:d.id,data:()=>d.data}))}:dsnap(m))};
   async function poll(){
@@ -237,9 +414,9 @@ main.one{grid-template-columns:1fr;max-width:640px}
     }
   }
   function sub(b,next,err){const id=++n;subs[id]={next,b};api('sub',{sub:id,...b}).catch(e=>{err&&err(e)});poll();return()=>{delete subs[id];api('unsub',{sub:id}).catch(()=>{})}}
-  const docRef=(coll,id)=>({id,get:()=>api('get',{coll,id}).then(dsnap),set:d=>api('set',{coll,id,data:d}),update:d=>api('update',{coll,id,data:d}),delete:()=>api('delete',{coll,id}),onSnapshot:(nx,er)=>sub({coll,id},nx,er)});
+  const docRef=(coll,id)=>({id,get:()=>api('get',{coll,id}).then(dsnap),set:d=>wapi('set',{coll,id,data:d}),update:d=>wapi('update',{coll,id,data:d}),delete:()=>wapi('delete',{coll,id}),onSnapshot:(nx,er)=>sub({coll,id},nx,er)});
   const query=(coll,where)=>({where:(f,op,v)=>query(coll,[...where,[f,op,v]]),orderBy:()=>query(coll,where),limit:()=>query(coll,where),onSnapshot:(nx,er)=>sub({coll,where},nx,er)});
-  const db={doc:p=>{const a=p.split('/');return docRef(a[0],a[1])},collection:c=>({...query(c,[]),doc:i=>docRef(c,i),add:d=>api('add',{coll:c,data:d}).then(r=>({id:r.id}))})};
+  const db={doc:p=>{const a=p.split('/');return docRef(a[0],a[1])},collection:c=>({...query(c,[]),doc:i=>docRef(c,i),add:d=>wapi('add',{coll:c,data:d}).then(r=>({id:r.id}))})};
   let myid='';try{myid=localStorage.getItem('tk3uid')||''}catch(e){}
   if(!myid){myid=Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);try{localStorage.setItem('tk3uid',myid)}catch(e){}}
   window.claude={use:async k=>k==='user'?{canEdit:async()=>!!key,me:async()=>({id:myid,name:'',canEdit:!!key})}:k==='db'?db:null};
@@ -269,7 +446,8 @@ function normSys(o){
     skills:(o.skills||[]).map(x=>({name:x.name||'',ab:x.ab||''})),
     conditions:(o.conditions||[]).map(x=>({name:x.name||'',desc:x.desc||'',rollMod:+x.rollMod||0})),
     currencies:(o.currencies&&o.currencies.length?o.currencies:d.currencies).map((c,i)=>({id:String(c.id||'c'+i),name:c.name||'Coin',abbr:c.abbr||c.name||''})),
-    rarities:(o.rarities&&o.rarities.length?o.rarities:d.rarities).map((r,i)=>({id:String(r.id||'r'+i),name:r.name||'Rarity',color:/^#[0-9a-f]{6}$/i.test(r.color||'')?r.color:'#9aa5a0'}))};
+    rarities:(o.rarities&&o.rarities.length?o.rarities:d.rarities).map((r,i)=>({id:String(r.id||'r'+i),name:r.name||'Rarity',color:/^#[0-9a-f]{6}$/i.test(r.color||'')?r.color:'#9aa5a0'})),
+    ...(o.profTpl&&Array.isArray(o.profTpl.panels)?{profTpl:o.profTpl}:{})};
 }
 function loadSys(){try{const r=localStorage.getItem('tk2sys');if(r)return normSys(JSON.parse(r))}catch(e){}return clone(DEF)}
 let SYS=loadSys();
@@ -349,14 +527,146 @@ function party(){
   const taken=new Set(S.players.map(p=>p.charId).filter(Boolean)),free=S.chars.filter(c=>!taken.has(c.id));
   return `<h2>Choose your character</h2><p class="muted" style="margin:0 0 8px">Claim an open character, or wait for the host to assign you one.</p>`+(free.length?free.map(c=>pcard(c,'claim')).join(''):'<p class="muted">No open characters yet.</p>');
 }
+/* ===== Profile sheet: a second, free-form look for a character (panels of fields, talents, abilities, backstory) ===== */
+const PFB={field:'Field (label: value)',heading:'Subheading',entry:'Ability entry (tag, name, text)',note:'Small italic lines',list:'Numbered list',text:'Paragraph',abilities:'Live: abilities from the sheet',stats:'Live: HP and stats (click to roll)',emblem:'Emblem image'};
+const pfid=()=>Math.random().toString(36).slice(2,9);
+function pfDefault(){
+  const P=(title,col,blocks,o={})=>({id:pfid(),title,col,blocks,...o});
+  return {view:'profile',head:'dance',body:'rcond',size:16,panel:'#000000',border:'#ffffff',ink:'#ffffff',stage:'#3b5560',bw:7,r:2,op:100,cols:3,theme:{title:'',url:''},
+   panels:[
+    P('',1,[{t:'emblem'}]),
+    P('',1,[{t:'field',k:'Character Name',v:'{name}'},{t:'field',k:'Age',v:''},{t:'field',k:'Affiliation',v:''},{t:'field',k:'Tier',v:''},{t:'field',k:'Soul Points',v:''}],{script:true}),
+    P('Vanities',1,[{t:'field',k:'Eye Color',v:''},{t:'field',k:'Hair Color',v:''},{t:'field',k:'Haircut',v:''},{t:'field',k:'Height',v:''},{t:'field',k:'Skin Tone',v:''}],{script:true}),
+    P('Talents',2,[{t:'heading',text:'Race'},{t:'entry',tag:'',name:'',text:''},{t:'heading',text:'Earned'},{t:'list',items:'\n\n\n'}]),
+    P('Shikai',3,[{t:'field',k:'Name',v:''},{t:'field',k:'Callout',v:''},{t:'field',k:'Weapon Type',v:''},{t:'entry',tag:'Passive',name:'',text:''},{t:'entry',tag:'Active',name:'',text:''}]),
+    P('Backstory','full',[{t:'text',text:''}])
+   ]};
+}
+const pfClone=o=>JSON.parse(JSON.stringify(o));
+function pfOf(c){if(!c.prof){c.prof=SYS.profTpl?{...pfClone(SYS.profTpl),view:SYS.profTpl.view||'profile'}:pfDefault();c.prof.panels.forEach(p=>p.id=p.id||pfid())}const P=c.prof;P.panels=P.panels||[];P.theme=P.theme||{title:'',url:''};return P}
+function pfTok(c,str){
+  return esc(String(str==null?'':str)).replace(/\{([^{}]{1,40})\}/g,(m,k)=>{
+    const K=k.trim().toLowerCase();
+    const base={name:c.name,level:c.level,race:c.race,class:c.cls,hp:c.hp,max:emax(c),maxhp:emax(c),ac:eac(c),speed:c.speed,temp:c.temp};
+    if(K in base)return esc(String(base[K]??''));
+    const a=SYS.abilities.find(x=>x.key.toLowerCase()===K||x.label.toLowerCase()===K);if(a)return String(ev(c,a.key));
+    const cu=SYS.currencies.find(x=>x.id.toLowerCase()===K||x.name.toLowerCase()===K||(x.abbr||'').toLowerCase()===K);if(cu)return String(bal(c,cu.id));
+    return m;});
+}
+const PFI={},PFL=new Set();
+function pfGet(c,slot){
+  const v=((c.prof||{}).imgv||{})[slot];if(!v)return'';const key=c.id+'_'+slot+'_'+v;if(PFI[key])return PFI[key];
+  if(db&&!PFL.has(key)){PFL.add(key);const load=n=>db.doc('audio/pf_'+c.id+'_'+slot).get().then(g=>{const d=g.exists&&g.data();if(d&&d.data){PFI[key]=d.data;render(S.tab!=='roll')}else if(n)setTimeout(()=>load(n-1),2500)}).catch(()=>{if(n)setTimeout(()=>load(n-1),2500);else PFL.delete(key)});load(3)}
+  return'';
+}
+function pfImg(file,c,slot){
+  const big=slot==='bg',sizes=big?[1600,1280,960,720]:[640,512,384,256],LIM=300000,r=new FileReader();
+  const done=u=>{if(!u||u.length>=LIM){toast('That image is too large. Try a smaller file.');return}const v=Date.now();PFI[c.id+'_'+slot+'_'+v]=u;
+    const stamp=()=>{const P=pfOf(c);P.imgv=P.imgv||{};P.imgv[slot]=v;saveChar(c);render(true)};
+    if(db)db.doc('audio/pf_'+c.id+'_'+slot).set({lobby:S.code,data:u}).then(stamp).catch(()=>toast('Could not save that image. Try again.'));else stamp()};
+  r.onload=()=>{
+    if(/gif/i.test(file.type)&&String(r.result).length<LIM)return done(r.result);
+    const im=new Image();im.onerror=()=>toast('Could not read that image.');
+    im.onload=()=>{let u='';for(const m of sizes){const k=Math.min(1,m/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.width*k));cv.height=Math.max(1,Math.round(im.height*k));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);u=cv.toDataURL('image/webp',big?0.8:0.92);if(!/^data:image\/webp/.test(u))u=cv.toDataURL(big?'image/jpeg':'image/png',0.85);if(u.length<LIM)break}done(u)};
+    im.src=r.result};
+  r.readAsDataURL(file);
+}
+function pfBlock(c,b){
+  const T=x=>pfTok(c,x);
+  if(b.t==='field')return `<div class="pff">${T(b.k)}${b.k?':':''}${T(b.v)}</div>`;
+  if(b.t==='heading')return `<div class="pfh">${T(b.text)}</div>`;
+  if(b.t==='entry'){const head=[b.tag,b.name?`\u201c${b.name}\u201d`:''].filter(Boolean);return `<div class="pfe">${head.length?`<b>${T(b.tag)}${b.tag&&b.name?' - ':''}${b.name?`\u201c${T(b.name)}\u201d`:''}</b> `:''}${T(b.text)}</div>`}
+  if(b.t==='note')return `<div class="pfn">${T(b.text)}</div>`;
+  if(b.t==='text')return `<div class="pftx">${T(b.text)}</div>`;
+  if(b.t==='list'){const it=String(b.items||'').split('\n');return `<ol class="pfl">${it.map(x=>`<li><span>${T(x)}</span></li>`).join('')}</ol>`}
+  if(b.t==='emblem'){const u=pfGet(c,'emblem')||c.img;return `<div class="pfem">${u?`<img src="${esc(u)}" alt="${esc(c.name)} emblem">`:(dm()?'<span style="opacity:.6">Upload an emblem in Edit profile</span>':'')}</div>`}
+  if(b.t==='abilities'){const F=feats(c);return F.length?F.map(f=>`<div class="pfabl"><b>${esc(COST[f.type]||'Free')} - \u201c${esc(f.name)}\u201d</b>${f.dmg?` <small>(${esc(f.dmg)})</small>`:''}${f.max?` <small>${+f.uses||0}/${+f.max} uses</small>`:''}${f.desc?`<div>${esc(f.desc)}</div>`:''}</div>`).join(''):'<div style="opacity:.6">No abilities on the sheet yet.</div>'}
+  if(b.t==='stats'){const mx=emax(c),pc=mx?Math.max(0,Math.min(100,c.hp/mx*100)):0;
+    return `<div>HP ${c.hp}/${mx}${c.temp?` (+${c.temp})`:''} · AC ${eac(c)}</div><div class="pfhp"><i style="width:${pc}%"></i></div><div class="pfst">${SYS.abilities.map(a=>`<button data-a="rab" data-k="${a.key}" title="Roll ${esc(a.label)} check"><small>${esc(a.label)}</small><b>${ev(c,a.key)}</b>${sg(mod(ev(c,a.key)))}</button>`).join('')}</div>`}
+  return '';
+}
+const COST={main:'Main',sub:'Sub',free:'Free'};
+function pfPanel(c,p){return `<section class="pfp ${p.script?'script':''}">${p.title?`<h3>${pfTok(c,p.title)}</h3>`:''}${(p.blocks||[]).map(b=>pfBlock(c,b)).join('')}</section>`}
+function pfEditPanel(c,p,i,n){
+  const P=pfOf(c),cols=+P.cols||3;
+  const bl=(p.blocks||[]).map((b,j)=>{const pf=f=>`data-pf="panels.${i}.blocks.${j}.${f}"`;
+    let f='';
+    if(b.t==='field')f=`<div class="row"><label>Label<input ${pf('k')} value="${esc(b.k||'')}"></label><label>Value<input ${pf('v')} value="${esc(b.v||'')}"></label></div>`;
+    else if(b.t==='heading')f=`<input ${pf('text')} value="${esc(b.text||'')}" aria-label="Subheading">`;
+    else if(b.t==='entry')f=`<div class="row"><label class="s">Tag<input ${pf('tag')} value="${esc(b.tag||'')}" placeholder="Passive"></label><label>Name<input ${pf('name')} value="${esc(b.name||'')}"></label></div><textarea ${pf('text')} rows="3" aria-label="Entry text">${esc(b.text||'')}</textarea>`;
+    else if(b.t==='list')f=`<textarea ${pf('items')} rows="4" aria-label="One item per line">${esc(b.items||'')}</textarea><small class="muted">One per line. Empty lines show as blank numbers.</small>`;
+    else if(b.t==='note'||b.t==='text')f=`<textarea ${pf('text')} rows="${b.t==='text'?5:3}" aria-label="Text">${esc(b.text||'')}</textarea>`;
+    else f=`<small class="muted">${b.t==='emblem'?'Shows the emblem image (set below), or the portrait.':'Filled in from the character sheet automatically.'}</small>`;
+    return `<div class="pfbk"><div class="bh"><span>${esc(PFB[b.t]||b.t)}</span><button data-a="pfbup" data-i="${i}" data-j="${j}" ${j?'':'disabled'} aria-label="Move up">\u2191</button><button data-a="pfbdn" data-i="${i}" data-j="${j}" ${j<p.blocks.length-1?'':'disabled'} aria-label="Move down">\u2193</button><button class="d" data-a="pfbdel" data-i="${i}" data-j="${j}" aria-label="Remove">\u2715</button></div>${f}</div>`}).join('');
+  return `<section class="pfed"><div class="row"><label>Panel title<input data-pf="panels.${i}.title" value="${esc(p.title||'')}" placeholder="No title"></label><label class="s">Place<select data-pf="panels.${i}.col">${Array.from({length:cols},(_,k)=>`<option value="${k+1}" ${+p.col===k+1?'selected':''}>Column ${k+1}</option>`).join('')}<option value="full" ${p.col==='full'?'selected':''}>Full width, bottom</option></select></label></div>
+  <div class="row" style="margin:4px 0"><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-pf="panels.${i}.script" ${p.script?'checked':''} style="width:auto"> Whole panel in heading font</label>
+  <span style="flex:1"></span><button data-a="pfpup" data-i="${i}" ${i?'':'disabled'}>\u2191</button><button data-a="pfpdn" data-i="${i}" ${i<n-1?'':'disabled'}>\u2193</button><button class="d" data-a="pfpdel" data-i="${i}">Remove panel</button></div>
+  ${bl}<div class="row" style="margin-top:6px"><select id="pfbt${i}" aria-label="Block type">${Object.entries(PFB).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select><button data-a="pfbadd" data-i="${i}">Add</button></div></section>`;
+}
+function profView(c,edit){
+  const P=pfOf(c),cols=+P.cols||3,hf=skFont(P.head),bf=skFont(P.body),bg=pfGet(c,'bg');
+  const vars=`--pfhead:${(hf||'inherit').replace(/"/g,"'")};--pfbody:${(bf||'inherit').replace(/"/g,"'")};--pfsize:${+P.size||16}px;--pfpanel:${skCol(P.panel,'#000000')};--pfborder:${skCol(P.border,'#ffffff')};--pfink:${skCol(P.ink,'#ffffff')};--pfstage:${bg?`url('${bg}')`:skCol(P.stage,'#3b5560')};--pfbw:${+P.bw||0}px;--pfr:${+P.r||0}px;--pfop:${P.op==null?100:+P.op}%;--pfgrid:${cols===3?'1fr 1.15fr 1.25fr':`repeat(${cols},minmax(0,1fr))`}`;
+  const n=P.panels.length,pan=(p,i)=>edit?pfEditPanel(c,p,i,n):pfPanel(c,p);
+  const idx=P.panels.map((p,i)=>[p,i]);
+  let h=`<div class="pf" style="${vars}"><div class="pf-cols">`;
+  for(let k=1;k<=cols;k++)h+=`<div class="pf-col">${idx.filter(([p])=>p.col!=='full'&&(Math.min(cols,+p.col||1))===k).map(([p,i])=>pan(p,i)).join('')}</div>`;
+  h+=`</div>`;const full=idx.filter(([p])=>p.col==='full');if(full.length)h+=`<div class="pf-full">${full.map(([p,i])=>pan(p,i)).join('')}</div>`;
+  const th=P.theme||{};
+  if(th.title||th.track){const tr=th.track&&S.tracks.find(x=>x.id===th.track);
+    h+=`<div class="pfth">Theme: ${th.url&&/^https?:\/\//i.test(th.url)?`<a href="${esc(th.url)}" target="_blank" rel="noopener">\u25b6 ${esc(th.title||th.url)}</a>`:esc(th.title||'')}${tr&&dm()?` <button data-a="pfplay" data-id="${esc(tr.id)}" style="margin-left:6px">Play for the table</button>`:''}</div>`}
+  return h+`</div>`;
+}
+function profStyle(c){
+  const P=pfOf(c),fo=v=>Object.entries(SKF).map(([id,d])=>`<option value="${id}" ${id===v?'selected':''}>${esc(d.l)}</option>`).join('');
+  const im=slot=>{const u=pfGet(c,slot);return `<label class="pc" style="font-size:15px">${u?'Change':'Upload'}<input type="file" data-pfimg="${slot}" accept="image/png,image/webp,image/gif,image/jpeg" hidden></label>${u?`<button data-a="pfimgx" data-v="${slot}">Remove</button>`:''}`};
+  return `<div class="card"><h2>Profile look</h2>
+  <div class="row"><label>Heading font<select data-pf="head">${fo(P.head)}</select></label><label>Body font<select data-pf="body">${fo(P.body)}</select></label><label class="s">Text size<input type="number" min="10" max="28" data-pf="size" value="${+P.size||16}"></label><label class="s">Columns<input type="number" min="1" max="4" data-pf="cols" value="${+P.cols||3}"></label></div>
+  <div class="row"><label class="s">Panels<input type="color" data-pf="panel" value="${skCol(P.panel,'#000000')}"></label><label class="s">Borders<input type="color" data-pf="border" value="${skCol(P.border,'#ffffff')}"></label><label class="s">Text<input type="color" data-pf="ink" value="${skCol(P.ink,'#ffffff')}"></label><label class="s">Behind panels<input type="color" data-pf="stage" value="${skCol(P.stage,'#3b5560')}"></label>
+  <label class="s">Border width<input type="number" min="0" max="16" data-pf="bw" value="${+P.bw||0}"></label><label class="s">Corners<input type="number" min="0" max="30" data-pf="r" value="${+P.r||0}"></label><label class="s">Panel opacity %<input type="number" min="0" max="100" data-pf="op" value="${P.op==null?100:+P.op}"></label></div>
+  <div class="row" style="align-items:center"><b>Emblem</b>${im('emblem')}<span style="width:16px"></span><b>Background</b>${im('bg')}</div>
+  <div class="row"><label>Theme song title<input data-pf="theme.title" value="${esc(P.theme.title||'')}" placeholder="Song name"></label><label>Link<input data-pf="theme.url" value="${esc(P.theme.url||'')}" placeholder="https://…"></label><label>Or a track from Music<select data-pf="theme.track"><option value="">None</option>${S.tracks.map(t=>`<option value="${esc(t.id)}" ${t.id===P.theme.track?'selected':''}>${esc(t.name)}</option>`).join('')}</select></label></div>
+  <div class="row"><label>Opens on<select data-pf="view"><option value="profile" ${P.view!=='classic'?'selected':''}>Profile</option><option value="classic" ${P.view==='classic'?'selected':''}>Classic sheet</option></select></label></div>
+  <p class="muted" style="margin:6px 0">Values can pull from the sheet: write {name}, {level}, {race}, {class}, {hp}, {max}, {ac}, a stat such as {${esc(SYS.abilities[0].key)}}, or a currency such as {${esc(SYS.currencies[0].name)}}. They update by themselves.</p>
+  <div class="cb"><button data-a="pfpadd">Add panel</button><button data-a="pftpl">Use this layout for new characters</button>${SYS.profTpl?'<button data-a="pfapply">Apply saved layout here</button>':''}<button data-a="pfreset">Start over from example</button></div>
+  <p class="muted" style="margin:6px 0 0">The saved layout goes with your system preset. Text, images and values are not copied, only panels and look.</p></div>`;
+}
+function profWrap(c){
+  const k=c.id,dv=c.prof?(c.prof.view==='classic'?'classic':'profile'):(SYS.profTpl&&SYS.profTpl.view!=='classic'?'profile':'classic'),v=(S.pv||{})[k]||dv,edit=dm()&&!!S.pfEdit&&v==='profile';
+  let h=`<div class="pvt"><div class="chips"><button class="${v==='profile'?'on':''}" data-a="pfview" data-v="profile">Profile</button><button class="${v==='classic'?'on':''}" data-a="pfview" data-v="classic">Classic sheet</button></div>${dm()&&v==='profile'?`<span style="flex:1"></span><button class="${edit?'p':''}" data-a="pfedit">${edit?'Done editing':'Edit profile'}</button>`:''}</div>`;
+  if(v==='classic')return h+sheet(c);
+  if(!c.prof){pfOf(c);if(dm())saveChar(c)}
+  return h+(edit?profStyle(c):'')+profView(c,edit);
+}
+function pfTplOf(P){const t=pfClone(P);delete t.imgv;t.theme={title:'',url:''};t.panels.forEach(p=>{p.id=pfid();p.blocks.forEach(b=>{if(b.t==='field')b.v=/\{/.test(b.v||'')?b.v:'';if('text' in b&&b.t!=='heading')b.text='';if(b.t==='entry')b.name='';if(b.t==='list')b.items=(b.items||'').split('\n').map(()=>'').join('\n')})});return t}
+addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(!/^pf/.test(a))return;
+  const c=cur();if(!c)return;e.stopPropagation();e.preventDefault();
+  if(a==='pfview'){S.pv=S.pv||{};S.pv[c.id]=b.dataset.v;if(b.dataset.v==='classic')S.pfEdit=false;render(true);return}
+  if(!dm())return;
+  const P=pfOf(c),i=+b.dataset.i,j=+b.dataset.j,pn=P.panels[i];
+  const mv=(arr,x,d)=>{const y=x+d;if(y<0||y>=arr.length)return;[arr[x],arr[y]]=[arr[y],arr[x]]};
+  if(a==='pfedit'){S.pfEdit=!S.pfEdit;render(true);return}
+  if(a==='pfplay'){hostPlay(b.dataset.id);toast('Playing the theme for the table.');return}
+  if(a==='pfpadd')P.panels.push({id:pfid(),title:'New panel',col:1,blocks:[{t:'text',text:''}]});
+  else if(a==='pfpdel'){if(!confirm('Remove this panel?'))return;P.panels.splice(i,1)}
+  else if(a==='pfpup'||a==='pfpdn')mv(P.panels,i,a==='pfpup'?-1:1);
+  else if(a==='pfbadd'&&pn){const t=(E('pfbt'+i)||{}).value||'text';pn.blocks.push(t==='field'?{t,k:'',v:''}:t==='entry'?{t,tag:'',name:'',text:''}:t==='list'?{t,items:'\n\n'}:{t,text:''})}
+  else if(a==='pfbdel'&&pn)pn.blocks.splice(j,1);
+  else if((a==='pfbup'||a==='pfbdn')&&pn)mv(pn.blocks,j,a==='pfbup'?-1:1);
+  else if(a==='pfimgx'){const s=b.dataset.v;if(P.imgv)delete P.imgv[s];if(db)db.doc('audio/pf_'+c.id+'_'+s).delete().catch(()=>{})}
+  else if(a==='pftpl'){SYS.profTpl=pfTplOf(P);saveSys();toast('New characters will start with this layout.');render(true);return}
+  else if(a==='pfapply'&&SYS.profTpl){if(!confirm('Replace this profile\u2019s panels with the saved layout? Text in removed panels is lost.'))return;const keep={imgv:P.imgv,theme:P.theme};c.prof={...pfClone(SYS.profTpl),...keep}}
+  else if(a==='pfreset'){if(!confirm('Start this profile over from the example layout? Its text is lost.'))return;const keep={imgv:P.imgv};c.prof={...pfDefault(),...keep}}
+  saveChar(c);render(true);
+},true);
 function sheet(c){
   if(!c.actions)c.actions={main:1,sub:1};
   if(!c.wallet)c.wallet={};
   const pb=prof(c.level);
-  let h=`<div class="card"><div class="row"><label>Name<input data-p="name" value="${esc(c.name)}"></label><label>Race<input data-p="race" value="${esc(c.race)}"></label><label>Class<input data-p="cls" value="${esc(c.cls)}"></label>
+  let h=`<div class="card"><div class="row">${dm()?`<label class="s" title="Portrait, shown in storefront shops">${c.img?`<img class="cport" src="${esc(c.img)}" alt="">`:'<span class="cport" style="display:flex;align-items:center;justify-content:center">+</span>'}<input type="file" id="cport" accept="image/*" hidden><small class="muted">${c.img?'Change':'Portrait'}</small></label>${c.img?'<button data-a="cportx" style="align-self:center">Remove portrait</button>':''}`:(c.img?`<img class="cport" src="${esc(c.img)}" alt="">`:'')}<label>Name<input data-p="name" value="${esc(c.name)}"></label><label>Race<input data-p="race" value="${esc(c.race)}"></label><label>Class<input data-p="cls" value="${esc(c.cls)}"></label>
   <label class="s">Level<input type="number" data-p="level" value="${c.level}"></label><label class="s">AC<input type="number" data-p="ac" value="${c.ac}"></label><label class="s">Speed<input type="number" data-p="speed" value="${c.speed}"></label><label class="s">Main actions<input type="number" data-p="actions.main" value="${c.actions.main}" min="0"></label><label class="s">Sub actions<input type="number" data-p="actions.sub" value="${c.actions.sub}" min="0"></label></div>
   <p class="muted">Proficiency bonus ${sg(pb)} · Armor class ${eac(c)} · Max HP ${emax(c)}${drOf(c)?` · Damage reduction ${drOf(c)}`:''} · Initiative ${sg(mod(ev(c,SYS.initAb))+calc(c).init)}${SKA('Perception')?` · Passive Perception ${10+skBonus(c,'Perception')}`:''}</p></div>
-  <div class="card"><h2>Hit points</h2><div class="hp"><label>Current<input type="number" data-p="hp" value="${c.hp}"></label><label>Max<input type="number" data-p="max" value="${c.max}"></label><label>Temp<input type="number" data-p="temp" value="${c.temp}"></label><label>Amount<input type="number" id="amt" value="1" min="0"></label>
+  <div class="card"><h2>Hit points</h2><div class="hp"><label>Current<input type="number" data-p="hp" value="${c.hp}"></label><label>Max<input type="number" data-p="max" value="${c.max}"></label><label>Temp<input type="number" data-p="temp" value="${c.temp}"></label><label>Amount<input type="number" id="amt" value="${S.amt||1}" min="0"></label>
   <button class="d" data-a="dmg">Damage</button><button data-a="heal">Heal</button><button data-a="lr">Long rest</button></div></div>
   <div class="card"><h2>Ability scores</h2><div class="abs">`+ABK().map(k=>`<div class="ab"><b>${esc(ABL(k))}</b><input type="number" data-p="abil.${k}" value="${sc(c,k)}" aria-label="${esc(ABL(k))} score"><button class="m" data-a="rab" data-k="${k}" title="Roll check">${sg(mod(ev(c,k)))}</button>${calc(c).stat[k]?`<small class="muted">${sg(calc(c).stat[k])} from items = ${ev(c,k)}</small>`:''}<div class="sv"><input type="checkbox" data-sv="${k}" ${c.saves.includes(k)?'checked':''} aria-label="${esc(ABL(k))} save proficiency"><button data-a="rsv" data-k="${k}">Save ${sg(sBonus(c,k))}</button></div></div>`).join('')+`</div></div>
   <div class="card"><h2>Skills</h2><p class="muted" style="margin:0 0 8px">Click a bonus to roll it. Rolls go to the DM log.</p><div class="sk">`+SYS.skills.map(x=>x.name).map(n=>{const v=(c.skills||{})[n]||0;return`<div><button class="dot ${v?'on':''}" data-a="cyc" data-n="${esc(n)}">${['','●','◆'][v]||''}</button><span class="n">${esc(n)} <small>${esc(ABL(SKA(n)))}</small></span><button data-a="rsk" data-n="${esc(n)}">${sg(skBonus(c,n))}</button></div>`}).join('')+`</div></div>
@@ -389,24 +699,184 @@ function io(){
   <div class="row" style="margin-top:8px"><button class="p" data-a="imp">Import from text</button><button data-a="exp">Show all characters</button><button data-a="copy">Copy text</button><button class="d" data-a="clear">Delete all characters</button></div></div>`;
 }
 const TABS=()=>dm()?[...(S.code?[['lobby','Lobby']]:[]),['party','Party'],['combat','Combat'+pendBadge()],['enemies','Enemies'],['shops','Shops'],['items','Items'],['loot','Loot'+lootBadge()],['rolls','Roll log'],['sys','System'],['hooks','Webhooks'],['music','Music'],['scenes','Scenes'],['roll','Dice']]:[['party','Sheet'],['enc','Encounter'],['shop','Shop'],['items','Items'],['loot','Loot'+lootBadge()],['roll','Dice']];
+/* ===== Sidebar navigation: sortable, foldable groups (layout saved on this device) ===== */
+const SVG=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const ICO={
+ lobby:SVG('<path d="M3 21h18M6 21V4h9v17M15 6h3v15"/><circle cx="12" cy="13" r=".8"/>'),
+ party:SVG('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.8.2 5 2.1 5 5.4"/>'),
+ sheet:SVG('<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7M9 8h3"/>'),
+ combat:SVG('<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M9.5 6.5 14 2h3v3l-4.5 4.5M5 14l-1 1M7 17l-3 3"/>'),
+ enemies:SVG('<path d="M12 3a8 8 0 0 0-5 14.3V20h10v-2.7A8 8 0 0 0 12 3z"/><circle cx="9" cy="11" r="1.6"/><circle cx="15" cy="11" r="1.6"/><path d="M10 20v-2M14 20v-2"/>'),
+ rolls:SVG('<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r=".8"/><circle cx="4" cy="12" r=".8"/><circle cx="4" cy="18" r=".8"/>'),
+ roll:SVG('<path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/>'),
+ shops:SVG('<path d="M3 9 5 4h14l2 5M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8M10 21v-5h4v5"/>'),
+ items:SVG('<path d="M6 8h12l1 13H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),
+ loot:SVG('<rect x="3" y="9" width="18" height="11" rx="1.5"/><path d="M3 13h18M5 9a7 5 0 0 1 14 0M11 12h2v3h-2z"/>'),
+ music:SVG('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'),
+ scenes:SVG('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>'),
+ sys:SVG('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'),
+ hooks:SVG('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+ eye:SVG('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+ eyeoff:SVG('<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.6 9.6 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>'),
+ io:SVG('<path d="M7 3v14M3 13l4 4 4-4M17 21V7M13 11l4-4 4 4"/>'),
+ disp:SVG('<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.6-9-7.6z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>'),
+ leave:SVG('<path d="M15 4h4v16h-4M10 17l5-5-5-5M15 12H3"/>'),
+ panel:SVG('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>'),
+ menu:SVG('<path d="M4 6h16M4 12h16M4 18h16"/>'),
+ x:SVG('<path d="M6 6l12 12M18 6 6 18"/>'),
+ sort:SVG('<path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/>'),
+ check:SVG('<path d="m5 12 5 5 9-10"/>'),
+ up:SVG('<path d="m6 15 6-6 6 6"/>'),
+ down:SVG('<path d="m6 9 6 6 6-6"/>'),
+ grip:SVG('<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>')
+};
+ICO.enc=ICO.combat;ICO.shop=ICO.shops;
+const NAVDEF={
+ host:[['Play',['lobby','party','combat','enemies','roll','rolls']],['Treasure',['shops','items','loot']],['Atmosphere',['music','scenes']],['Settings',['sys','hooks']]],
+ player:[['Play',['party','enc','roll']],['Treasure',['shop','items','loot']]]
+};
+const navRole=()=>dm()?'host':'player';
+let NAV={};try{NAV=JSON.parse(localStorage.getItem('tknav')||'{}')||{}}catch(e){NAV={}}
+const navSave=()=>{try{localStorage.setItem('tknav',JSON.stringify(NAV))}catch(e){}};
+function navCfg(){
+  const r=navRole();
+  if(!NAV[r]||!Array.isArray(NAV[r].groups))NAV[r]={groups:NAVDEF[r].map(([n,it],i)=>({id:'g'+i,name:n,fold:false,items:[...it]})),hidden:[]};
+  const c=NAV[r],placed=new Set(c.groups.flatMap(g=>g.items));
+  NAVDEF[r].forEach(([n,it],i)=>it.forEach(t=>{if(!placed.has(t)){const g=c.groups.find(x=>x.id==='g'+i)||c.groups[0];if(g){g.items.push(t);placed.add(t)}}}));
+  c.hidden=c.hidden||[];return c;
+}
+const isMob=()=>innerWidth<=760;
+function navLabel(t){const m=/^(.*?)\s*\((\d+)\)$/.exec(t[1]);return m?{l:m[1],n:+m[2]}:{l:t[1],n:0}}
+function renderNav(){
+  const L=E('nvlist');if(!L)return;
+  document.body.classList.toggle('navc',!!NAV.collapsed&&!isMob());
+  const home=!S.code&&!S.solo,tabs=home?[]:TABS(),T=Object.fromEntries(tabs.map(t=>[t[0],t])),c=navCfg(),ed=!!S.navEdit&&!home,mob=isMob();
+  E('navcol').innerHTML=ICO.panel;E('navcol').title=NAV.collapsed?'Expand sidebar':'Collapse sidebar';E('navcol').setAttribute('aria-label',E('navcol').title);
+  E('navedb').innerHTML=ed?ICO.check:ICO.sort;E('navedb').title=ed?'Done sorting':'Sort and rename the menu';E('navedb').style.display=home||(NAV.collapsed&&!mob)?'none':'';
+  E('navx').innerHTML=ICO.x;E('navx').style.display=mob?'':'none';
+  E('hdmenu').innerHTML=ICO.menu;
+  const item=t=>{const x=T[t];if(!x)return'';const {l,n}=navLabel(x),ic=ICO[t==='party'&&!dm()?'sheet':t]||ICO.sheet;
+    return `<button class="nvi ${S.tab===t?'on':''}" data-a="tab" data-t="${t}" title="${esc(l)}${n?` (${n})`:''}" ${S.tab===t?'aria-current="page"':''}>${ic}<span class="nvl">${esc(l)}</span>${n?`<span class="nvbg">${n}</span>`:''}</button>`};
+  let h='';
+  if(ed){
+    h+=`<p class="nvhint">Drag items or use the arrows. Items moved past the top or bottom of a group go to the next group. Hidden items stay out of the menu until you show them again.</p>`;
+    c.groups.forEach((g,gi)=>{
+      const its=g.items.filter(t=>T[t]);
+      h+=`<div class="nvg" data-g="${gi}"><div class="nvghe nvgh" data-g="${gi}"><input value="${esc(g.name)}" data-navg="${gi}" aria-label="Group name" maxlength="24"><button class="nvic" data-a="navgup" data-g="${gi}" ${gi?'':'disabled'} aria-label="Move group up">${ICO.up}</button><button class="nvic" data-a="navgdn" data-g="${gi}" ${gi<c.groups.length-1?'':'disabled'} aria-label="Move group down">${ICO.down}</button></div>
+      <div class="nvitems">${its.map(t=>{const {l}=navLabel(T[t]),hid=c.hidden.includes(t);return`<div class="nved ${hid?'hid':''}" draggable="true" data-t="${t}" data-g="${gi}"><span class="nvic" aria-hidden="true" style="cursor:grab">${ICO.grip}</span><span class="nvl">${esc(l)}</span><button class="nvic" data-a="navup" data-t="${t}" aria-label="Move ${esc(l)} up">${ICO.up}</button><button class="nvic" data-a="navdn" data-t="${t}" aria-label="Move ${esc(l)} down">${ICO.down}</button><button class="nvic" data-a="navhide" data-t="${t}" aria-label="${hid?'Show':'Hide'} ${esc(l)}" title="${hid?'Show in menu':'Hide from menu'}">${hid?ICO.eyeoff:ICO.eye}</button></div>`}).join('')||'<p class="nvhint" style="margin:4px 6px">Empty group. Drag items here.</p>'}</div></div>`});
+    h+=`<div class="cb" style="margin:8px 4px"><button data-a="navgadd">Add group</button><button data-a="navreset">Reset menu</button></div>`;
+  }else{
+    c.groups.forEach((g,gi)=>{
+      const its=g.items.filter(t=>T[t]&&(!c.hidden.includes(t)||S.tab===t));if(!its.length)return;
+      const badge=its.reduce((a,t)=>a+navLabel(T[t]).n,0);
+      h+=`<div class="nvg ${g.fold?'fold':''}"><button class="nvgh" data-a="navfold" data-g="${gi}" aria-expanded="${!g.fold}"><span class="car">${'\u25be'}</span><span class="nvl">${esc(g.name)}</span>${g.fold&&badge?`<span class="nvbg">${badge}</span>`:''}</button><div class="nvitems">${its.map(item).join('')}</div></div>`});
+  }
+  L.innerHTML=h;
+  E('iob').innerHTML=ICO.io+'<span class="nvl">Import / export</span>';E('iob').title='Import / export';
+  E('thb').innerHTML=ICO.disp+'<span class="nvl">Display</span>';E('thb').title='Display';
+  E('lvb').innerHTML=ICO.leave+'<span class="nvl">Leave game</span>';E('lvb').title='Leave game';
+  const cur_t=tabs.find(t=>t[0]===S.tab);
+  E('hdtitle').textContent=home?'Table Keeper Live':cur_t?navLabel(cur_t).l:'';
+}
+function navOpen(){document.body.classList.add('navo');const f=document.querySelector('#nav .nvi.on')||E('navx');if(f)setTimeout(()=>f.focus(),50)}
+function navClose(){if(document.body.classList.contains('navo')){document.body.classList.remove('navo')}}
+function navMove(t,d){
+  const c=navCfg(),gi=c.groups.findIndex(g=>g.items.includes(t));if(gi<0)return;
+  const g=c.groups[gi],i=g.items.indexOf(t),vis=g.items;
+  if(d<0&&i>0){vis.splice(i,1);vis.splice(i-1,0,t)}
+  else if(d>0&&i<vis.length-1){vis.splice(i,1);vis.splice(i+1,0,t)}
+  else if(d<0&&gi>0){vis.splice(i,1);c.groups[gi-1].items.push(t)}
+  else if(d>0&&gi<c.groups.length-1){vis.splice(i,1);c.groups[gi+1].items.unshift(t)}
+}
+let sideMan=null;
+function sideOpen(){if(!isMob())return true;if(sideMan!==null)return sideMan;return !cur()&&(S.role==='player'||(dm()&&S.tab==='party'))}
+function sideToggle(){
+  const me=cur(),n=S.chars.length;
+  const lab=S.role==='player'?(me?`${esc(me.name)} · ${me.hp}/${emax(me)} HP`:'Choose your character'):(me?`${esc(me.name)} · ${me.hp}/${emax(me)} HP`:`Characters (${n})`);
+  return `<button class="sidet" data-a="sidet" aria-expanded="${sideOpen()}"><span>${lab}</span><span aria-hidden="true">${sideOpen()?'\u25b4':'\u25be'}</span></button>`;
+}
+addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='sel'||a==='claim'||a==='new'){if(isMob())sideMan=false;return}
+  if(a==='sidet'){e.stopPropagation();sideMan=!sideOpen();const sd=E('side');sd.classList.toggle('open',sideMan);b.setAttribute('aria-expanded',sideMan);b.lastElementChild.textContent=sideMan?'\u25b4':'\u25be';return}
+  if(!/^nav/.test(a)){if(b.closest('#nav'))navClose();return}
+  e.stopPropagation();e.preventDefault();
+  const c=navCfg(),gi=+b.dataset.g,t=b.dataset.t;
+  if(a==='navopen'){navOpen();return}
+  if(a==='navclose'){navClose();E('hdmenu').focus();return}
+  if(a==='navcol'){NAV.collapsed=!NAV.collapsed;if(NAV.collapsed)S.navEdit=false}
+  else if(a==='navedit'){S.navEdit=!S.navEdit}
+  else if(a==='navfold'){c.groups[gi].fold=!c.groups[gi].fold}
+  else if(a==='navup'||a==='navdn')navMove(t,a==='navup'?-1:1);
+  else if(a==='navhide'){c.hidden=c.hidden.includes(t)?c.hidden.filter(x=>x!==t):[...c.hidden,t]}
+  else if(a==='navgup'&&gi>0){const g=c.groups.splice(gi,1)[0];c.groups.splice(gi-1,0,g)}
+  else if(a==='navgdn'&&gi<c.groups.length-1){const g=c.groups.splice(gi,1)[0];c.groups.splice(gi+1,0,g)}
+  else if(a==='navgadd'){c.groups.push({id:'u'+Date.now().toString(36),name:'New group',fold:false,items:[]})}
+  else if(a==='navreset'){if(!confirm('Put the menu back to its original order?'))return;delete NAV[navRole()]}
+  navSave();renderNav();
+  if(a==='navup'||a==='navdn'){const x=document.querySelector(`[data-a="${a}"][data-t="${t}"]`);if(x&&!x.disabled)x.focus()}
+},true);
+addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.navg!==undefined){const g=navCfg().groups[+t.dataset.navg];if(g){g.name=t.value.slice(0,24);navSave()}}},true);
+addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.navg!==undefined){e.stopPropagation();const c=navCfg(),g=c.groups[+t.dataset.navg];if(g&&!g.name.trim()){g.name='Group'};navSave()}},true);
+addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#thb'))navClose()},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('navo')){navClose();E('hdmenu').focus()}});
+{let dragT=null;
+ const L=()=>E('nvlist');
+ addEventListener('dragstart',e=>{const x=e.target.closest&&e.target.closest('.nved');if(!x||!L().contains(x))return;dragT=x.dataset.t;x.classList.add('dragging');try{e.dataTransfer.setData('text/plain',dragT);e.dataTransfer.effectAllowed='move'}catch(_){}});
+ addEventListener('dragend',()=>{dragT=null;document.querySelectorAll('.dragging,.nvdrop').forEach(x=>x.classList.remove('dragging','nvdrop'))});
+ const tgt=e=>e.target.closest&&(e.target.closest('.nved')||e.target.closest('.nvg'));
+ addEventListener('dragover',e=>{if(!dragT)return;const x=tgt(e);if(!x||!L().contains(x))return;e.preventDefault();document.querySelectorAll('.nvdrop').forEach(y=>y.classList.remove('nvdrop'));(x.classList.contains('nved')?x:x.querySelector('.nvgh')||x).classList.add('nvdrop')});
+ addEventListener('drop',e=>{if(!dragT)return;const x=tgt(e);if(!x||!L().contains(x))return;e.preventDefault();
+   const c=navCfg();c.groups.forEach(g=>{g.items=g.items.filter(t=>t!==dragT)});
+   if(x.classList.contains('nved')){const g=c.groups[+x.dataset.g],i=g.items.indexOf(x.dataset.t);g.items.splice(i<0?g.items.length:i,0,dragT)}
+   else c.groups[+x.dataset.g].items.push(dragT);
+   dragT=null;navSave();renderNav()});
+}
+let navW=innerWidth;addEventListener('resize',()=>{const m=innerWidth<=760;if(m!==(navW<=760)){navClose();navW=innerWidth;render(true)}else navW=innerWidth});
+/* Don't redraw while a mouse button or finger is down: a field's change event fires on mousedown elsewhere, and redrawing then would swallow the click that caused it. */
+let PTR=false,PEND=null,PTRT=0;
+const ptrRel=()=>{clearTimeout(PTRT);PTR=false;if(PEND!==null){const f=PEND;PEND=null;render(f)}};
+addEventListener('pointerdown',e=>{if(e.isPrimary===false)return;PTR=true;clearTimeout(PTRT);PTRT=setTimeout(ptrRel,1500)},true);
+const ptrUp=()=>{if(!PTR)return;setTimeout(ptrRel,0)};
+addEventListener('pointerup',ptrUp,true);addEventListener('pointercancel',ptrUp,true);addEventListener('dragend',ptrUp,true);addEventListener('blur',()=>{if(PTR)setTimeout(ptrRel,0)},true);addEventListener('click',()=>{clearTimeout(PTRT);PTR=false;if(PEND!==null)setTimeout(ptrRel,0)},true);
+/* Keep the field someone is typing in (focus, cursor and unsaved text) across a redraw caused by a live update. */
+function focusKeep(root){
+  const a=document.activeElement;if(!a||!root.contains(a)||!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||/^(file|checkbox|radio|color|range)$/.test(a.type))return null;
+  const at=[...a.attributes].filter(x=>x.name==='id'||x.name.startsWith('data-'));if(!at.length)return null;
+  const sel=a.tagName.toLowerCase()+at.map(x=>`[${x.name}="${CSS.escape(x.value)}"]`).join('');
+  const dirty=a.tagName!=='SELECT'&&a.value!==a.defaultValue;
+  let ss=null,se=null;try{ss=a.selectionStart;se=a.selectionEnd}catch(e){}
+  return {sel,val:a.value,dirty,ss,se,st:a.scrollTop,y:scrollY};
+}
+function focusRestore(root,k){
+  if(!k)return;const e=root.querySelector(k.sel);if(!e||e.disabled)return;
+  if(k.dirty)e.value=k.val;
+  try{e.focus({preventScroll:true})}catch(x){e.focus()}
+  try{if(k.ss!=null)e.setSelectionRange(k.ss,k.se)}catch(x){}
+  e.scrollTop=k.st;if(Math.abs(scrollY-k.y)>2)scrollTo(scrollX,k.y);
+}
+/* A field's change event fires before focus moves on (Tab, or a click elsewhere). Redrawing inside it would drop focus, so wait until focus has settled. */
+let CHG=false;
+addEventListener('change',()=>{if(CHG)return;CHG=true;setTimeout(()=>{CHG=false;if(PEND!==null&&!PTR){const f=PEND;PEND=null;render(f)}},0)},true);
 function render(force){
+  if(PTR||CHG){PEND=!!(PEND||force);return}
   const home=!S.code&&!S.solo;
   $('main').className=home?'one':'';
   $('#lob').textContent=S.code?`${S.lobby?S.lobby.name:''} · ${S.code}`:'';$('#lvb').style.display=S.code?'':'none';
   if(home){
     mg.id++;mg.active=false;mg.wait=false;cancelAnimationFrame(mg.raf);
-    $('#tabs').innerHTML='';$('#iob').style.display='none';$('#aspb').style.display='none';$('#conn').textContent=live?'Live':'';
+    $('#iob').style.display='none';$('#aspb').style.display='none';$('#conn').textContent=live?'Live':'';renderNav();
     $('#side').innerHTML='';$('#side').style.display='none';$('#view').innerHTML=homeUI();return;
   }
   $('#side').style.display='';
   if(!TABS().some(t=>t[0]===S.tab))S.tab='party';
-  $('#tabs').innerHTML=TABS().map(t=>`<button data-a="tab" data-t="${t[0]}" class="${S.tab===t[0]?'on':''}">${t[1]}</button>`).join('');
+  renderNav();
   $('#iob').style.display=dm()?'':'none';
-  const ab=$('#aspb');ab.style.display=S.role==='host'?'':'none';ab.textContent=S.asp?'Back to DM view':'Preview as player';
+  const ab=$('#aspb');ab.style.display=S.role==='host'?'':'none';ab.innerHTML=ICO.eye+`<span class="nvl">${S.asp?'Back to DM view':'Preview as player'}</span>`;ab.title=S.asp?'Back to DM view':'Preview as player';
   $('#conn').textContent=live?'Live':'Offline, this browser only';
-  $('#side').innerHTML=party();
+  $('#side').innerHTML=sideToggle()+`<div class="sidec">${party()}</div>`;$('#side').classList.toggle('open',sideOpen());
   if(S.tab==='roll'&&E('mgbar')&&!force){persist();return}
-  const c=cur(),v=$('#view');
+  const c=cur(),v=$('#view'),fk=focusKeep(v);
   if(!PG.open){mg.id++;mg.active=false;mg.wait=false;cancelAnimationFrame(mg.raf)}
   if(S.tab==='roll')v.innerHTML=rollTab();
   else if(S.tab==='combat'&&dm())v.innerHTML=combat();
@@ -425,13 +895,14 @@ function render(force){
   else if(S.tab==='sys'&&dm())v.innerHTML=sysEd();
   else if(S.tab==='lobby'&&dm())v.innerHTML=lobbyUI();
   else{
-    v.innerHTML=(S.io&&dm()?io():'')+(c?sheet(c):`<div class="card"><h2>Welcome to the table</h2><p style="margin:0">${dm()?'Select a character or add one to see the full sheet. Changes you make appear on the players’ screens right away.':'Choose or wait for a character to see your sheet. The host’s changes appear here live.'}</p></div>`);
+    v.innerHTML=(S.io&&dm()?io():'')+(c?profWrap(c):`<div class="card"><h2>Welcome to the table</h2><p style="margin:0">${dm()?'Select a character or add one to see the full sheet. Changes you make appear on the players’ screens right away.':'Choose or wait for a character to see your sheet. The host’s changes appear here live.'}</p></div>`);
     if(!dm()){
       v.querySelectorAll('input,textarea,select').forEach(x=>x.disabled=true);
       v.querySelectorAll('[data-a=cyc],[data-a=cond]').forEach(x=>x.disabled=true);
       v.querySelectorAll('[data-a=addf],[data-a=delf],[data-a=trk],[data-a=use],[data-a=addi],[data-a=deli],[data-a=addc],[data-a=delc],[data-a=dmg],[data-a=heal],[data-a=lr],#amt').forEach(x=>{(x.closest('label')||x).style.display='none'});
     }
   }
+  focusRestore(v,fk);
   persist();
 }
 const actCond=c=>{const a=SYS.conditions.filter(x=>c.cond.includes(x.name)&&(x.desc||x.rollMod));return a.length?`<div style="margin-top:10px">${a.map(x=>`<div><b>${esc(x.name)}</b>${x.rollMod?` (${sg(x.rollMod)} to rolls)`:''}${x.desc?`: ${esc(x.desc)}`:''}</div>`).join('')}</div>`:''};
@@ -478,7 +949,7 @@ function homeUI(){
   if(S.loading)return `<div class="card"><h2>Connecting…</h2><p class="muted" style="margin:0">Setting up the table.</p></div>`;
   const mine=S.myLobbies.map(l=>`<div class="cb" style="margin-bottom:6px"><b style="flex:1">${esc(l.name)} <small class="muted">${esc(l.code)}</small></b><button data-a="openl" data-id="${esc(l.code)}">Open</button></div>`).join('');
   const hostCard=isDM?`<div class="card"><h2>Host a game</h2><p class="muted" style="margin:0 0 8px">Create a game and share its code with your players.</p><div class="row"><label>Game name<input id="ln" maxlength="40" value="${esc(S.lname)}" placeholder="Curse of the Hollow King"></label><button class="p" data-a="host">Create game</button></div>${mine?`<h2 style="margin-top:14px;font-size:16px">Your games</h2>${mine}`:''}</div>`:'';
-  return hostCard+`<div class="card"><h2>Join a game</h2><p class="muted" style="margin:0 0 8px">Enter the code your host gave you.</p><div class="row"><label>Game code<input id="jc" maxlength="8" autocomplete="off" value="${esc(S.jcode)}" style="text-transform:uppercase;letter-spacing:3px"></label><label>Your name<input id="jn" maxlength="30" value="${esc(S.uname)}"></label><button class="p" data-a="join">Join</button></div></div><p class="muted" id="hmsg">${S.hmsg}</p>`;
+  return hostCard+`<div class="card"><h2>Join a game</h2><p class="muted" style="margin:0 0 8px">Enter the code your host gave you.</p><div class="row"><label>Game code<input id="jc" maxlength="16" autocomplete="off" value="${esc(S.jcode)}" style="text-transform:uppercase;letter-spacing:3px"></label><label>Your name<input id="jn" maxlength="30" value="${esc(S.uname)}"></label><button class="p" data-a="join">Join</button></div></div><p class="muted" id="hmsg">${S.hmsg}</p>`;
 }
 function onlineCard(){
   if(!window.TKtun)return '';
@@ -505,7 +976,7 @@ function startHome(){
 }
 function leave(msg){
   if(!S.code)return;
-  unsub();sceneHide();if(PG.open)pgDone(true);AUD.pause();mus.track=null;mus.seen=false;mus.load=0;S.musKey='';H.trackId='';H.playing=false;S.tracks=[];renderBar();S.code=null;S.role=null;S.lobby=null;S.chars=[];S.rolls=[];S.enemies=[];S.acts=[];S.shops=[];S.loot=[];S.scenes=[];S.items=[];S.players=[];S.me=null;S.sel=null;S.asp=false;S.joined=false;S.tab='party';S.hmsg=msg?`<span class="bad">${esc(msg)}</span>`:'';
+  unsub();sceneHide();if(PG.open)pgDone(true);AUD.pause();mus.track=null;mus.seen=false;mus.load=0;S.musKey='';H.trackId='';H.playing=false;S.tracks=[];renderBar();S.code=null;S.role=null;S.lobby=null;S.chars=[];S.rolls=[];S.enemies=[];S.acts=[];S.shops=[];SK.shop='';S.loot=[];S.scenes=[];S.items=[];S.players=[];S.me=null;S.sel=null;S.asp=false;S.joined=false;S.tab='party';S.hmsg=msg?`<span class="bad">${esc(msg)}</span>`:'';
   try{localStorage.removeItem('tk3s')}catch(e){}
   startHome();render(true);
 }
@@ -554,15 +1025,18 @@ async function joinLobby(){
   S.jcode=code;S.uname=name;
   if(code.length<4)return hmsg('<span class="bad">Enter the game code.</span>');
   if(!name)return hmsg('<span class="bad">Enter a name so the host knows who you are.</span>');
+  hmsg('<span class="muted">Joining…</span>');
+  let step='lookup';
   try{
-    const g=await db.doc('lobbies/'+code).get();
-    if(!g.exists)return hmsg('<span class="bad">No game found with that code.</span>');
-    const pid=code+'_'+S.uid,ps=await db.doc('players/'+pid).get();
+    const g=await Promise.race([db.doc('lobbies/'+code).get(),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),12000))]);
+    if(!g.exists)return hmsg('<span class="bad">No game found with that code. Check it with your host (letters and numbers only).</span>');
+    step='save';
+    const pid=code+'_'+String(S.uid).replace(/[^A-Za-z0-9_-]/g,'').slice(0,60),ps=await db.doc('players/'+pid).get();
     if(g.data().open===false&&!ps.exists)return hmsg('<span class="bad">This game is closed to new players.</span>');
     const prev=ps.exists?ps.data():{};
     await db.doc('players/'+pid).set({lobby:code,uid:S.uid,name,joined:prev.joined||Date.now(),charId:prev.charId||''});
     enter(code,'player');
-  }catch(e){hmsg('<span class="bad">Could not join. Check the code and try again.</span>')}
+  }catch(e){hmsg('<span class="bad">'+(step==='save'?'The game was found but you could not be added to it ':'Could not reach the game ')+'('+esc(String((e&&(e.code||e.message))||'error').slice(0,60))+'). Try again in a moment.</span>')}
 }
 function lobbyAct(a,b){
   if(a==='host'&&isDM&&db)hostLobby();
@@ -579,7 +1053,7 @@ function lobbyAct(a,b){
   else if(a==='dellobby'&&dm()&&db){
     if(!confirm('Delete this game, its characters, and its roll log for everyone?'))return true;
     const code=S.code;
-    Promise.all([...S.chars.map(c=>db.collection('chars').doc(c.id).delete()),...S.players.map(p=>db.collection('players').doc(p.id).delete()),...S.rolls.map(r=>db.collection('rolls').doc(r.id).delete()),...S.enemies.map(x=>db.collection('enemies').doc(x.id).delete()),...S.acts.map(x=>db.collection('actions').doc(x.id).delete()),...S.shops.map(x=>db.collection('shops').doc(x.id).delete()),...S.items.map(x=>db.collection('items').doc(x.id).delete()),...S.loot.map(x=>db.collection('loot').doc(x.id).delete()),...S.scenes.flatMap(t=>[db.collection('scenes').doc(t.id).delete(),...Array.from({length:t.chunks||0},(_,i)=>db.collection('audio').doc(t.id+'_'+i).delete())]),...S.tracks.flatMap(t=>[db.collection('tracks').doc(t.id).delete(),...Array.from({length:t.chunks||0},(_,i)=>db.collection('audio').doc(t.id+'_'+i).delete())])]).catch(()=>{}).then(()=>db.doc('lobbies/'+code).delete()).catch(()=>{});
+    Promise.all([...S.chars.map(c=>db.collection('chars').doc(c.id).delete()),...S.players.map(p=>db.collection('players').doc(p.id).delete()),...S.rolls.map(r=>db.collection('rolls').doc(r.id).delete()),...S.enemies.map(x=>db.collection('enemies').doc(x.id).delete()),...S.acts.map(x=>db.collection('actions').doc(x.id).delete()),...S.shops.map(x=>db.collection('shops').doc(x.id).delete()),...S.shops.flatMap(x=>Object.keys(x.kfv||{}).map(i=>db.doc('audio/kf_'+x.id+'_'+i).delete())),...S.items.map(x=>db.collection('items').doc(x.id).delete()),...S.loot.map(x=>db.collection('loot').doc(x.id).delete()),...S.scenes.flatMap(t=>[db.collection('scenes').doc(t.id).delete(),...Array.from({length:t.chunks||0},(_,i)=>db.collection('audio').doc(t.id+'_'+i).delete())]),...S.tracks.flatMap(t=>[db.collection('tracks').doc(t.id).delete(),...Array.from({length:t.chunks||0},(_,i)=>db.collection('audio').doc(t.id+'_'+i).delete())])]).catch(()=>{}).then(()=>db.doc('lobbies/'+code).delete()).catch(()=>{});
   }
   else return false;
   return true;
@@ -698,7 +1172,7 @@ const handled=new Set();
 function procActs(){
   if(S.role!=='host'||!db)return;
   for(const a of S.acts){
-    if(['custom','vote','buy','equip','useitem'].includes(a.kind)||a.done||handled.has(a.id))continue;handled.add(a.id);
+    if(['custom','vote','buy','sell','equip','useitem'].includes(a.kind)||a.done||handled.has(a.id))continue;handled.add(a.id);
     const cm=combatState(),en=S.enemies.find(x=>x.id===a.enemyId),ch=S.chars.find(x=>x.id===a.charId),nm=a.charName||'';
     const mine=!!(cm&&cm.on&&ch&&cm.turnId===a.charId),f=a.kind==='attack'&&ch&&a.ab>=0?(feats(ch)[a.ab]||null):null,ty=f?(f.type||'free'):'main';
     let msg,ok=false;
@@ -758,7 +1232,7 @@ function encAct(a,b){
   else if(a==='evis'&&en){en.visible=!en.visible;saveEnemy(en)}
   else if(a==='qde'&&en){en.hp=Math.max(0,en.hp-amt());saveEnemy(en);afterEnemyHp(en)}
   else if(a==='qhe'&&en){en.hp=Math.min(en.max,en.hp+amt());saveEnemy(en);afterEnemyHp(en)}
-  else if(a==='qd'&&ch){hurt(ch,amt());saveChar(ch)}
+  else if(a==='qd'&&ch){hurtDR(ch,amt());saveChar(ch)}
   else if(a==='qh'&&ch){ch.hp=Math.min(emax(ch),ch.hp+amt());saveChar(ch)}
   else if(a==='emove'&&en)useMove(en,i);
   else if(a==='rinit'){
@@ -873,7 +1347,7 @@ function setVol(){
 function renderBar(){
   const b=E('mbar');if(!b)return;
   const show=S.role==='player'&&!!S.code&&!!mus.track;
-  b.style.display=show?'flex':'none';document.body.style.paddingBottom=show?'76px':'';
+  b.style.display=show?'flex':'none';document.body.style.paddingBottom=show?(innerWidth<=760?'112px':'76px'):'';
   if(!show)return;
   E('mbn').textContent='♪ '+(mus.name||'Music')+(mus.load?` – loading ${mus.load}%`:'')+(mus.err?` – ${mus.err}`:(mus.playing||mus.load?'':' – paused'));
   E('mbe').style.display=mus.blocked?'':'none';
@@ -1297,8 +1771,11 @@ const newShop=()=>({id:uid(),lobby:S.code||'',name:'New shop',desc:'',img:'',ope
 const newItem=()=>({id:uid(),name:'New item',itemId:'',desc:'',price:10,cur:SYS.currencies[0].id,stock:null,max:null});
 function psSet(t){
   const s=S.shops.find(x=>x.id===S.shopSel);if(!s)return;
-  const path=t.dataset.ps;let v=t.value;
-  if(/\.(stock|max)$/.test(path))v=v===''?null:Math.max(0,Math.floor(+v||0));
+  skOf(s);
+  const path=t.dataset.ps;let v=t.type==='checkbox'?t.checked:t.value;
+  const NR={'sk.size':[12,40],'sk.speed':[0,200],'sk.pitch':[80,1500],'sk.stageH':[120,520],'sk.sellPct':[0,100],'sk.sellAny':[0,1e7]};
+  if(NR[path])v=Math.max(NR[path][0],Math.min(NR[path][1],Math.round(+v||0)));
+  else if(/\.(stock|max)$/.test(path))v=v===''?null:Math.max(0,Math.floor(+v||0));
   else if(/\.price$/.test(path))v=Math.max(0,Math.floor(+v||0));
   set(s,path,v);
   const m=/^items\.(\d+)\.stock$/.exec(path);if(m){const it=s.items[+m[1]];if(it&&it.max==null&&v!=null)it.max=v}
@@ -1313,6 +1790,7 @@ function shopsUI(){
   h+=`<div class="card"><h2>${esc(s.name)}</h2><div class="row"><label>Shop name<input data-ps="name" value="${esc(s.name)}"></label><button data-a="shopen" class="${s.open?'on':''}">${s.open?'Open to players (click to close)':'Closed (click to open)'}</button></div>
   <label style="margin-top:10px">Greeting or description<input data-ps="desc" value="${esc(s.desc)}" placeholder="Welcome, traveler. Mind the cursed ones."></label>
   <div class="cb" style="margin-top:12px">${s.img?`<img class="big" src="${esc(s.img)}" alt="">`:'<div class="big"></div>'}<div><label>Shopkeeper image (PNG, JPG, or WebP)<input type="file" id="shfile" accept="image/*" style="font-size:15px"></label>${s.img?'<button class="d" data-a="shimgx" style="margin-top:6px">Remove image</button>':''}</div></div></div>
+  ${storeCfg(s)}
   <div class="card"><h2>Items</h2><p class="muted" style="margin:0 0 8px">Leave In stock empty for unlimited. Restock to is the amount Restock everything resets to.</p>
   <div class="ir muted" style="margin-bottom:4px"><span>Name</span><span>Price</span><span>Currency</span><span>In stock</span><span>Restock to</span><span></span></div>
   ${s.items.map((it,i)=>`<div class="ir"><input data-ps="items.${i}.name" value="${esc(it.name)}" aria-label="Item name"><input type="number" min="0" data-ps="items.${i}.price" value="${+it.price||0}" aria-label="Price"><select data-ps="items.${i}.cur" aria-label="Currency">${copt(it.cur)}</select><input type="number" min="0" data-ps="items.${i}.stock" value="${it.stock==null?'':it.stock}" placeholder="∞" aria-label="In stock"><input type="number" min="0" data-ps="items.${i}.max" value="${it.max==null?'':it.max}" placeholder="∞" aria-label="Restock to"><button class="d" data-a="shidel" data-i="${i}">Remove</button><select class="mvd" data-ps="items.${i}.itemId" aria-label="Linked catalog item">${itemOpts(it.itemId)}</select><input class="mvd" data-ps="items.${i}.desc" value="${esc(it.desc||'')}" placeholder="Description" aria-label="Description"></div>`).join('')}
@@ -1324,6 +1802,7 @@ function shopP(){
   const me=cur(),open=S.shops.filter(s=>s.open);
   if(!open.length)return `<div class="card"><p class="muted" style="margin:0">There are no shops open right now.</p></div>`;
   const s=open.find(x=>x.id===S.shopPick)||open[0];S.shopPick=s.id;
+  if(s.style==='store')return (open.length>1?`<div class="chips" style="margin-bottom:12px">${open.map(x=>`<button class="${x.id===s.id?'on':''}" data-a="shpick" data-id="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>`:'')+storeView(s,false);
   const last=S.acts.filter(a=>a.kind==='buy'&&me&&a.charId===me.id&&a.done).sort((x,y)=>y.t-x.t)[0],note=last&&last.t>=(S.lastBuy||0)?last.msg:S.bmsg;
   let h=`<div class="card"><b>Your money:</b> ${me?SYS.currencies.map(c=>`${bal(me,c.id)} ${esc(c.name)}`).join(' · '):'pick a character on the Sheet tab to buy things.'}</div>`;
   if(open.length>1)h+=`<div class="chips" style="margin-bottom:12px">${open.map(x=>`<button class="${x.id===s.id?'on':''}" data-a="shpick" data-id="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>`;
@@ -1345,23 +1824,189 @@ function pBuy(itemId){
 function procShop(){
   if(S.role!=='host'||!db)return;
   for(const a of S.acts){
+    if(a.kind==='sell'&&!a.done&&!handled.has(a.id)){handled.add(a.id);procSell(a);continue}
     if(a.kind!=='buy'||a.done||handled.has(a.id))continue;handled.add(a.id);
+    let res='na';
     const sh=S.shops.find(x=>x.id===a.shopId),it=sh&&sh.items.find(x=>x.id===a.itemId),ch=S.chars.find(x=>x.id===a.charId),q=Math.max(1,Math.min(99,Math.floor(+a.qty||1)));let msg;
     if(!sh||!sh.open||!it||!ch)msg='That item is not available.';
-    else if(it.stock!=null&&it.stock<q)msg=it.stock>0?`Only ${it.stock} left.`:'Sold out.';
+    else if(it.stock!=null&&it.stock<q){msg=it.stock>0?`Only ${it.stock} left.`:'Sold out.';res='soldout'}
     else{
       const cost=Math.max(0,Math.floor(+it.price||0))*q,have=bal(ch,it.cur);
-      if(have<cost)msg=`Not enough ${cur_(it.cur).name}: you need ${cost} and have ${have}.`;
+      if(have<cost){msg=`Not enough ${cur_(it.cur).name}: you need ${cost} and have ${have}.`;res='poor'}
       else{
         ch.wallet=ch.wallet||{};ch.wallet[it.cur]=have-cost;addItem(ch,{name:it.name,qty:q,desc:it.desc,itemId:it.itemId||undefined});
         if(it.stock!=null)it.stock-=q;
         saveChar(ch);saveShop(sh);msg=`Bought ${q>1?q+'× ':''}${it.name} for ${cost} ${cur_(it.cur).abbr}.`;
-        toast(`${ch.name} bought ${q>1?q+'× ':''}${it.name}.`);
+        toast(`${ch.name} bought ${q>1?q+'× ':''}${it.name}.`);res='ok';
       }
     }
-    db.collection('actions').doc(a.id).update({done:true,msg}).catch(()=>{});
+    db.collection('actions').doc(a.id).update({done:true,msg,res}).catch(()=>{});
     setTimeout(()=>db.collection('actions').doc(a.id).delete().catch(()=>{}),20000);
   }
+}
+/* ===== Storefront shops (shopkeeper, dialogue, Buy/Sell/Leave, party bar) ===== */
+const SKF={'':{l:'App font',f:''},dance:{l:'Dancing Script (script)',f:'"Dancing Script",cursive',g:'Dancing+Script:wght@400;700'},vibes:{l:'Great Vibes (fancy script)',f:'"Great Vibes",cursive',g:'Great+Vibes'},satisfy:{l:'Satisfy (brush script)',f:'Satisfy,cursive',g:'Satisfy'},rcond:{l:'Roboto Condensed (clean)',f:'"Roboto Condensed","Arial Narrow",sans-serif',g:'Roboto+Condensed:wght@400;700'},oswald:{l:'Oswald (bold condensed)',f:'Oswald,sans-serif',g:'Oswald:wght@400;600'},corm:{l:'Cormorant (elegant serif)',f:'"Cormorant Garamond",serif',g:'Cormorant+Garamond:ital,wght@0,400;0,700;1,400'},pxs:{l:'Pixelify Sans (pixel)',f:'"Pixelify Sans",monospace',g:'Pixelify+Sans:wght@400;700'},ps2p:{l:'Press Start 2P (8-bit)',f:'"Press Start 2P",monospace',g:'Press+Start+2P'},vt:{l:'VT323 (terminal)',f:'VT323,monospace',g:'VT323'},silk:{l:'Silkscreen (pixel caps)',f:'Silkscreen,monospace',g:'Silkscreen'},dot:{l:'DotGothic16 (dot matrix)',f:'DotGothic16,monospace',g:'DotGothic16'},typ:{l:'Special Elite (typewriter)',f:'"Special Elite",monospace',g:'Special+Elite'},cinzel:{l:'Cinzel (fantasy)',f:'Cinzel,serif',g:'Cinzel:wght@400;700'},med:{l:'MedievalSharp (fantasy)',f:'MedievalSharp,serif',g:'MedievalSharp'},uncial:{l:'Uncial Antiqua (old script)',f:'"Uncial Antiqua",serif',g:'Uncial+Antiqua'},hand:{l:'Patrick Hand (handwritten)',f:'"Patrick Hand",cursive',g:'Patrick+Hand'},comic:{l:'Comic Neue (comic)',f:'"Comic Neue","Comic Sans MS",cursive',g:'Comic+Neue:wght@400;700'},mono:{l:'Monospace (system)',f:'ui-monospace,Consolas,Menlo,monospace'},serif:{l:'Serif (system)',f:'Georgia,"Times New Roman",serif'}};
+const skLoaded=new Set();
+function skFont(k){const d=SKF[k]||SKF[''];if(d.g&&!skLoaded.has(k)){skLoaded.add(k);try{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+d.g+'&display=swap';document.head.appendChild(l)}catch(e){}}return d.f}
+const SKL={greet:'Hello, traveler! Take a look around.\nWelcome! Mind the cursed ones.',buy:'Take your time.',thanks:'Thanks for your purchase!\nPleasure doing business.',poor:"You don't have enough money for that.",soldout:"Sorry, I'm all out of that.",sell:'What are you selling?',sold:"I'll take it. Here you go.",refuse:"I can't buy that from you.",leave:'Come again!\nSafe travels.'};
+const SKLN=[['greet','Greeting'],['buy','Browsing items'],['thanks','After a purchase'],['poor','Not enough money'],['soldout','Sold out'],['sell','Selling menu'],['sold','After buying from a player'],['refuse','Refuses to buy'],['leave','Leaving']];
+const skDef=()=>({font:'pxs',size:22,speed:40,blip:true,pitch:520,pixel:false,box:'#000000',ink:'#ffffff',stage:'#000000',stageH:280,sellOn:true,sellPct:50,sellAny:0,sellAnyCur:'',lines:{...SKL}});
+function skOf(s){s.sk=Object.assign(skDef(),s.sk||{});s.sk.lines=Object.assign({...SKL},s.sk.lines||{});return s.sk}
+const skCol=(v,d)=>/^#[0-9a-f]{6}$/i.test(String(v||''))?v:d;
+const pickLine=t=>{const a=String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);return a.length?a[Math.floor(Math.random()*a.length)]:''};
+const KFN=['Idle','Talking','Happy','Annoyed','Backdrop'];
+const KFC={},KFL=new Set();
+function kfGet(s,i){
+  const v=(s.kfv||{})[i];if(!v)return'';const key=s.id+'_'+i+'_'+v;if(KFC[key])return KFC[key];
+  if(db&&!KFL.has(key)){KFL.add(key);const load=n=>db.doc('audio/kf_'+s.id+'_'+i).get().then(g=>{const d=g.exists&&g.data();if(d&&d.data){KFC[key]=d.data;render(S.tab!=='roll')}else if(n)setTimeout(()=>load(n-1),2500)}).catch(()=>{if(n)setTimeout(()=>load(n-1),2500);else KFL.delete(key)});load(3)}
+  return'';
+}
+function kfSrc(s,i){if(i===4)return kfGet(s,4);const idle=kfGet(s,0)||s.img||'';return i?(kfGet(s,i)||idle):idle}
+function kfImg(file,sh,i){
+  const big=i===4,sizes=big?[1280,960,720,480]:[640,512,384,256,192],LIM=230000,r=new FileReader();
+  const done=u=>{if(!u||u.length>=LIM){toast('That image is too large. Try a smaller file.');return}const v=Date.now();KFC[sh.id+'_'+i+'_'+v]=u;const stamp=()=>{sh.kfv=sh.kfv||{};sh.kfv[i]=v;saveShop(sh);render(true)};if(db)db.doc('audio/kf_'+sh.id+'_'+i).set({lobby:S.code,data:u}).then(stamp).catch(()=>toast('Could not save that image. Try again.'));else stamp()};
+  r.onload=()=>{
+    if(/gif/i.test(file.type)&&String(r.result).length<LIM)return done(r.result);
+    const im=new Image();im.onerror=()=>toast('Could not read that image.');
+    im.onload=()=>{let u='';for(const m of sizes){const k=Math.min(1,m/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.width*k));cv.height=Math.max(1,Math.round(im.height*k));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);u=cv.toDataURL('image/webp',big?0.82:0.92);if(!/^data:image\/webp/.test(u))u=cv.toDataURL(big?'image/jpeg':'image/png',0.85);if(u.length<LIM)break}done(u)};
+    im.src=r.result};
+  r.readAsDataURL(file);
+}
+const SK={shop:'',mode:'menu',sel:null,qty:1,line:'',note:'',mood:'idle',pos:0,flap:0,timer:null,pend:0};
+let skAC=null;
+const skShop=()=>S.shops.find(x=>x.id===SK.shop);
+function skBlip(){const s=skShop();if(!s||!skOf(s).blip)return;try{skAC=skAC||new(window.AudioContext||window.webkitAudioContext)();const t=skAC.currentTime,o=skAC.createOscillator(),g=skAC.createGain();o.type='square';o.frequency.value=(+s.sk.pitch||520)*(0.94+Math.random()*0.12);g.gain.setValueAtTime(0.035,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.055);o.connect(g);g.connect(skAC.destination);o.start(t);o.stop(t+0.06)}catch(e){}}
+function skFrame(){const typing=SK.pos<SK.line.length;if(SK.mood==='happy')return 2;if(SK.mood==='annoyed')return 3;return typing&&Math.floor(SK.flap/2)%2===0?1:0}
+function skPaint(){const t=E('sktext'),g=E('skstage');if(t)t.textContent=SK.line.slice(0,SK.pos);if(g)g.dataset.f=skFrame()}
+function skTick(){
+  if(SK.pos>=SK.line.length||!E('sktext')){clearInterval(SK.timer);SK.timer=null;SK.pos=SK.line.length;skPaint();return}
+  SK.pos++;const ch=SK.line[SK.pos-1];if(ch&&ch.trim()){SK.flap++;if(SK.flap%2===1)skBlip()}
+  skPaint();
+}
+function skSay(text,mood){
+  clearInterval(SK.timer);SK.timer=null;SK.line=String(text||'');SK.mood=mood||'idle';SK.pos=0;SK.flap=0;
+  const s=skShop(),sp=s?+skOf(s).speed:40;
+  if(!sp||sp>=200||!SK.line){SK.pos=SK.line.length;skPaint();return}
+  SK.timer=setInterval(skTick,Math.max(5,Math.round(1000/sp)));skPaint();
+}
+const skKey=e=>e.iid||('n:'+e.name);
+function sellOffer(s,e){
+  const k=skOf(s);if(!k.sellOn||!e)return null;
+  const m=(e.itemId&&s.items.find(x=>x.itemId&&x.itemId===e.itemId))||s.items.find(x=>String(x.name).trim().toLowerCase()===String(e.name).trim().toLowerCase());
+  if(m){const p=Math.floor((+m.price||0)*(+k.sellPct||0)/100);return p>0?{price:p,cur:m.cur,si:m}:null}
+  if(+k.sellAny>0)return{price:Math.floor(+k.sellAny),cur:SYS.currencies.some(c=>c.id===k.sellAnyCur)?k.sellAnyCur:SYS.currencies[0].id};
+  return null;
+}
+function procSell(a){
+  const sh=S.shops.find(x=>x.id===a.shopId),ch=S.chars.find(x=>x.id===a.charId),inv=(ch&&ch.inv)||[],ix=inv.findIndex(x=>skKey(x)===a.key),e=inv[ix];let msg,res='na';
+  if(!sh||!sh.open||!ch)msg='That shop is closed.';
+  else if(!e)msg="You don't have that anymore.";
+  else if(e.equipped){msg=`Unequip ${e.name} before selling it.`;res='refuse'}
+  else{
+    const off=sellOffer(sh,e);
+    if(!off){msg=`${sh.name} won't buy ${e.name}.`;res='refuse'}
+    else{
+      const q=Math.max(1,Math.min(+e.qty||1,Math.floor(+a.qty||1),99)),got=off.price*q;
+      e.qty=(+e.qty||1)-q;if(e.qty<=0)inv.splice(ix,1);
+      ch.wallet=ch.wallet||{};ch.wallet[off.cur]=bal(ch,off.cur)+got;
+      if(off.si&&off.si.stock!=null){off.si.stock+=q;saveShop(sh)}
+      saveChar(ch);msg=`Sold ${q>1?q+'× ':''}${e.name} for ${got} ${cur_(off.cur).abbr}.`;res='ok';
+      toast(`${ch.name} sold ${q>1?q+'× ':''}${e.name}.`);
+    }
+  }
+  db.collection('actions').doc(a.id).update({done:true,msg,res}).catch(()=>{});
+  setTimeout(()=>db.collection('actions').doc(a.id).delete().catch(()=>{}),20000);
+}
+const skMoney=c=>{const a=SYS.currencies.map(x=>({x,n:bal(c,x.id)})),nz=a.filter(o=>o.n>0);return(nz.length?nz:a.slice(0,1)).map(o=>`${o.n} ${esc(o.x.abbr||o.x.name)}`).join(' · ')};
+const skIni=n=>esc(String(n||'?').split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase());
+function storeView(s,preview){
+  const k=skOf(s),me=cur(),font=skFont(k.font),L=k.lines;
+  if(SK.shop!==s.id){SK.shop=s.id;SK.mode='menu';SK.sel=null;SK.qty=1;SK.note=preview?'Preview: nothing you do here changes anyone\u2019s money or items.':'';SK.pend=0;skSay(pickLine(L.greet)||s.desc||'','idle')}
+  if(SK.pend&&Date.now()-SK.pend>20000){SK.pend=0;SK.note='No answer from the host. Try again in a moment.'}
+  if(SK.pend&&!preview){
+    const a=S.acts.find(x=>x.t===SK.pend&&me&&x.charId===me.id&&x.done&&(x.kind==='buy'||x.kind==='sell'));
+    if(a){SK.pend=0;SK.note=a.msg||'';const R={ok:[a.kind==='buy'?'thanks':'sold','happy'],poor:['poor','annoyed'],soldout:['soldout','annoyed'],refuse:['refuse','annoyed']}[a.res]||[null,'annoyed'];
+      if(a.res==='ok'){SK.sel=null;SK.qty=1}
+      skSay(R[0]?pickLine(L[R[0]]):(a.msg||''),R[1])}
+  }
+  const vars=`--skbox:${skCol(k.box,'#000000')};--skink:${skCol(k.ink,'#ffffff')};--skstage:${skCol(k.stage,'#000000')};--sksize:${k.size}px;${font?`--skfont:${font.replace(/"/g,"'")};`:'--skfont:inherit;'}`;
+  const bg=kfSrc(s,4),fr=[0,1,2,3].map(i=>kfSrc(s,i));
+  let h=`<div class="store" style="${vars}"><div class="sk-stage ${k.pixel?'px':''}" id="skstage" data-f="${skFrame()}" style="height:${k.stageH}px;${bg?`background-image:url('${esc(bg)}')`:''}">${fr[0]?fr.map((u,i)=>`<img class="f${i}" src="${esc(u)}" alt="${i?'':esc(s.name)}">`).join(''):(bg?'':`<div class="sk-empty">${preview?'Add a shopkeeper image above':''}</div>`)}</div><div class="sk-box">`;
+  const text=`<div class="sk-text" id="sktext" data-a="skskip" aria-live="polite">${esc(SK.line.slice(0,SK.pos))}</div>`;
+  const back=`<div class="sk-menu"><button class="sk-opt" data-a="skm" data-m="menu">Back</button></div>`;
+  if(SK.mode==='buy'){
+    const it=s.items.find(x=>x.id===SK.sel);
+    const list=s.items.length?s.items.map(x=>{const out=x.stock!=null&&x.stock<=0;return`<button class="sk-opt ${x.id===SK.sel?'on':''}" data-a="skpick" data-id="${esc(x.id)}" ${out?'disabled':''}><span>${esc(x.name)}</span><span>${out?'SOLD OUT':`${+x.price||0} ${esc(cur_(x.cur).abbr)}`}</span></button>`}).join(''):'<span>Nothing for sale.</span>';
+    let info=text;
+    if(it){const max=Math.max(1,Math.min(99,it.stock==null?99:it.stock)),cost=(+it.price||0)*SK.qty,have=me?bal(me,it.cur):0;
+      info=`<div class="sk-info"><b>${esc(it.name)}</b>${it.desc?`<div>${esc(it.desc)}</div>`:''}<div>${it.stock!=null?`${it.stock} left · `:''}You have ${have} ${esc(cur_(it.cur).abbr)}</div>
+      <div class="sk-step"><button class="sk-opt" data-a="skq" data-d="-1" aria-label="Fewer" ${SK.qty<=1?'disabled':''}>\u2212</button><b>${SK.qty}</b><button class="sk-opt" data-a="skq" data-d="1" data-max="${max}" aria-label="More" ${SK.qty>=max?'disabled':''}>+</button><span>= ${cost} ${esc(cur_(it.cur).abbr)}</span></div>
+      <button class="sk-opt" data-a="skbuy" ${!me&&!preview?'disabled':''}>${me||preview?'Buy':'Pick a character first'}</button></div>`+text}
+    h+=`<div class="sk-split"><div class="sk-list">${list}</div><div>${info}</div></div>`+back;
+  }else if(SK.mode==='sell'){
+    const inv=(me&&me.inv)||[];
+    const list=!me?'<span>Pick a character first.</span>':inv.length?inv.map(e=>{const o=sellOffer(s,e);return`<button class="sk-opt ${skKey(e)===SK.sel?'on':''}" data-a="skpick" data-id="${esc(skKey(e))}" ${!o||e.equipped?'disabled':''}><span>${esc(e.name)}${(+e.qty||1)>1?` \u00d7${+e.qty}`:''}</span><span>${e.equipped?'EQUIPPED':o?`${o.price} ${esc(cur_(o.cur).abbr)}`:'\u2014'}</span></button>`}).join(''):'<span>Your bag is empty.</span>';
+    const e=inv.find(x=>skKey(x)===SK.sel),o=e&&sellOffer(s,e);let info=text;
+    if(e&&o){const max=Math.max(1,Math.min(99,+e.qty||1));
+      info=`<div class="sk-info"><b>${esc(e.name)}</b>${e.desc?`<div>${esc(e.desc)}</div>`:''}<div class="sk-step"><button class="sk-opt" data-a="skq" data-d="-1" aria-label="Fewer" ${SK.qty<=1?'disabled':''}>\u2212</button><b>${SK.qty}</b><button class="sk-opt" data-a="skq" data-d="1" data-max="${max}" aria-label="More" ${SK.qty>=max?'disabled':''}>+</button><span>= ${o.price*SK.qty} ${esc(cur_(o.cur).abbr)}</span></div><button class="sk-opt" data-a="sksell">Sell</button></div>`+text}
+    h+=`<div class="sk-split"><div class="sk-list">${list}</div><div>${info}</div></div>`+back;
+  }else if(SK.mode==='left'){
+    h+=text+`<div class="sk-menu"><button class="sk-opt" data-a="skm" data-m="enter">Walk back in</button></div>`;
+  }else{
+    h+=text+`<div class="sk-menu"><button class="sk-opt" data-a="skm" data-m="buy">Buy</button>${k.sellOn?'<button class="sk-opt" data-a="skm" data-m="sell">Sell</button>':''}<button class="sk-opt" data-a="skm" data-m="left">Leave</button></div>`;
+  }
+  if(SK.note)h+=`<div class="sk-note">${esc(SK.note)}</div>`;
+  h+=`</div>`;
+  if(S.chars.length)h+=`<div class="sk-party" aria-label="Party money">${S.chars.map(c=>`<div class="sk-pc ${me&&c.id===me.id?'me':''}">${c.img?`<img src="${esc(c.img)}" alt="">`:`<span class="sk-ini">${skIni(c.name)}</span>`}<span><b>${esc(c.name)}</b><small>${skMoney(c)}</small></span></div>`).join('')}</div>`;
+  return h+`</div>`;
+}
+function skAct(a,b){
+  if(!/^sk/.test(a)||a==='skprev')return false;
+  const s=skShop();if(!s)return true;const k=skOf(s),L=k.lines,me=cur(),preview=dm()&&!S.asp;
+  if(a==='skskip'){if(SK.pos<SK.line.length){clearInterval(SK.timer);SK.timer=null;SK.pos=SK.line.length}return true}
+  if(a==='skm'){const m=b.dataset.m;SK.sel=null;SK.qty=1;SK.note=preview?SK.note:'';
+    if(m==='buy'){SK.mode='buy';skSay(pickLine(L.buy),'idle')}
+    else if(m==='sell'){SK.mode='sell';skSay(pickLine(L.sell),'idle')}
+    else if(m==='left'){SK.mode='left';skSay(pickLine(L.leave),'happy')}
+    else if(m==='enter'){SK.mode='menu';skSay(pickLine(L.greet),'idle')}
+    else{SK.mode='menu';skSay(pickLine(L.greet),'idle')}
+    return true}
+  if(a==='skpick'){SK.sel=b.dataset.id;SK.qty=1;return true}
+  if(a==='skq'){const d=+b.dataset.d,mx=+b.dataset.max||99;SK.qty=Math.max(1,Math.min(mx,SK.qty+d));return true}
+  if(a==='skbuy'||a==='sksell'){
+    const buy=a==='skbuy';
+    if(preview){SK.note='Preview: nothing was '+(buy?'bought':'sold')+'.';skSay(pickLine(buy?L.thanks:L.sold),'happy');return true}
+    if(!db||!me||SK.pend)return true;
+    SK.pend=Date.now();SK.note=buy?'Ringing it up\u2026':'Counting it out\u2026';
+    const base={lobby:S.code,t:SK.pend,charId:me.id,charName:me.name,shopId:s.id,qty:SK.qty,done:false};
+    db.collection('actions').add(buy?{...base,kind:'buy',itemId:SK.sel}:{...base,kind:'sell',key:SK.sel}).catch(()=>{SK.pend=0;SK.note='Could not reach the host. Try again.';render(true)});
+    return true}
+  return true;
+}
+function storeCfg(s){
+  const st=s.style==='store';
+  let h=`<div class="card"><h2>Shop style</h2><div class="row"><label>Style<select data-ps="style"><option value="list" ${st?'':'selected'}>Simple list</option><option value="store" ${st?'selected':''}>Storefront (talking shopkeeper)</option></select></label></div>
+  <p class="muted" style="margin:6px 0 0">Storefront shows a shopkeeper above a dialogue box with Buy, Sell and Leave, plus the party\u2019s money along the bottom, like a classic RPG shop. Keep Simple list for campaigns where that doesn\u2019t fit.</p>`;
+  if(!st)return h+`</div>`;
+  const k=skOf(s);
+  const fopt=Object.entries(SKF).map(([id,d])=>`<option value="${id}" ${id===k.font?'selected':''}>${esc(d.l)}</option>`).join('');
+  const copt=SYS.currencies.map(c=>`<option value="${esc(c.id)}" ${c.id===k.sellAnyCur?'selected':''}>${esc(c.name)}</option>`).join('');
+  h+=`<h2 style="margin-top:16px;font-size:17px">Shopkeeper images</h2><p class="muted" style="margin:0 0 8px">Use PNG, WebP or GIF with a transparent background. Only Idle is needed; any missing one uses Idle. Talking swaps with Idle while text types, Happy shows after a sale, Annoyed when someone can\u2019t pay or the shop refuses. Backdrop sits behind the shopkeeper.</p>
+  <div class="kf">${KFN.map((n,i)=>{const own=kfGet(s,i),u=own||(i===0?s.img:'');return`<div><div class="th">${u?`<img src="${esc(u)}" alt="${esc(n)}">`:'<span class="muted">none</span>'}</div><b style="display:block;margin:6px 0">${n}</b><label class="pc" style="justify-content:center;font-size:15px">Upload<input type="file" data-kf="${i}" accept="image/png,image/webp,image/gif,image/jpeg" hidden></label>${(s.kfv||{})[i]?`<button class="d" data-a="kfx" data-i="${i}" style="margin-top:6px;width:100%">Remove</button>`:''}</div>`}).join('')}</div>
+  <label style="margin-top:10px;flex-direction:row;align-items:center;gap:8px"><input type="checkbox" data-ps="sk.pixel" ${k.pixel?'checked':''} style="width:auto"> Pixel art (keep edges sharp when scaled up)</label>
+  <h2 style="margin-top:16px;font-size:17px">Dialogue box</h2>
+  <div class="row"><label>Font<select data-ps="sk.font">${fopt}</select></label><label class="s">Text size<input type="number" min="12" max="40" data-ps="sk.size" value="${k.size}"></label><label>Text speed<select data-ps="sk.speed">${[[20,'Slow'],[40,'Normal'],[80,'Fast'],[0,'Instant']].map(([v,l])=>`<option value="${v}" ${+k.speed===v?'selected':''}>${l}</option>`).join('')}</select></label><label class="s">Stage height<input type="number" min="120" max="520" step="10" data-ps="sk.stageH" value="${k.stageH}"></label></div>
+  <p style="margin:8px 0;font-family:${(skFont(k.font)||'inherit').replace(/"/g,"'")};font-size:${k.size}px">* The quick brown fox buys 3 potions.</p>
+  <div class="row"><label class="s">Box<input type="color" data-ps="sk.box" value="${skCol(k.box,'#000000')}"></label><label class="s">Text and border<input type="color" data-ps="sk.ink" value="${skCol(k.ink,'#ffffff')}"></label><label class="s">Behind shopkeeper<input type="color" data-ps="sk.stage" value="${skCol(k.stage,'#000000')}"></label>
+  <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" data-ps="sk.blip" ${k.blip?'checked':''} style="width:auto"> Voice blips while talking</label><label class="s">Blip pitch<input type="number" min="80" max="1500" step="20" data-ps="sk.pitch" value="${k.pitch}"></label></div>
+  <h2 style="margin-top:16px;font-size:17px">What the shopkeeper says</h2><p class="muted" style="margin:0 0 8px">Write one line per row. A random row is picked each time.</p>
+  <div class="gd">${SKLN.map(([key,lab])=>`<label>${lab}<textarea data-ps="sk.lines.${key}" rows="2">${esc(k.lines[key]||'')}</textarea></label>`).join('')}</div>
+  <h2 style="margin-top:16px;font-size:17px">Selling</h2>
+  <div class="row"><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" data-ps="sk.sellOn" ${k.sellOn?'checked':''} style="width:auto"> Players can sell here</label><label class="s">Buys its own items back at %<input type="number" min="0" max="100" data-ps="sk.sellPct" value="${k.sellPct}"></label><label class="s">Pays for anything else<input type="number" min="0" data-ps="sk.sellAny" value="${k.sellAny}"></label><label>in<select data-ps="sk.sellAnyCur">${copt}</select></label></div>
+  <p class="muted" style="margin:6px 0 0">Items in this shop\u2019s list sell for that share of their price, and go back into stock if stock is tracked. Set Pays for anything else to 0 to refuse other items. Equipped items can\u2019t be sold.</p>
+  <div class="cb" style="margin-top:12px"><button class="p" data-a="skprev">${S.skPrev?'Hide preview':'Preview storefront'}</button></div></div>`;
+  if(S.skPrev)h+=storeView(s,true);
+  return h;
 }
 function dropsCard(e){
   const L=e.loot;SYS.currencies.forEach(c=>{if(!L.cur[c.id])L.cur[c.id]={min:0,max:0}});
@@ -1442,15 +2087,19 @@ function lootUI(host){
 function shopAct(a,b){
   const id=b.dataset.id,i=+b.dataset.i;
   if(a==='shpick'){S.shopPick=id;return true}
+  if(skAct(a,b))return true;
   if(a==='pbuy'){pBuy(id);return true}
   if(a==='pvote'){pVote(id,b.dataset.c);return true}
   if(!dm())return false;
   const sh=S.shops.find(x=>x.id===S.shopSel),l=S.loot.find(x=>x.id===id),en=S.enemies.find(x=>x.id===S.esel);
   if(a==='shnew'){const x=newShop();S.shops.push(x);S.shopSel=x.id;saveShop(x)}
   else if(a==='shsel')S.shopSel=id;
-  else if(a==='shdel'&&sh){if(!confirm('Delete '+sh.name+'?'))return true;S.shops=S.shops.filter(x=>x!==sh);if(db)db.collection('shops').doc(sh.id).delete().catch(()=>{});S.shopSel=S.shops[0]?S.shops[0].id:null;persist()}
+  else if(a==='shdel'&&sh){if(!confirm('Delete '+sh.name+'?'))return true;S.shops=S.shops.filter(x=>x!==sh);if(db){db.collection('shops').doc(sh.id).delete().catch(()=>{});Object.keys(sh.kfv||{}).forEach(i=>db.doc('audio/kf_'+sh.id+'_'+i).delete().catch(()=>{}))}S.shopSel=S.shops[0]?S.shops[0].id:null;persist()}
   else if(a==='shopen'&&sh){sh.open=!sh.open;saveShop(sh)}
   else if(a==='shimgx'&&sh){sh.img='';saveShop(sh)}
+  else if(a==='kfx'&&sh){if(sh.kfv)delete sh.kfv[i];saveShop(sh);if(db)db.doc('audio/kf_'+sh.id+'_'+i).delete().catch(()=>{})}
+  else if(a==='skprev'&&sh){S.skPrev=!S.skPrev;SK.shop=''}
+  else if(a==='cportx'){const ch=cur();if(ch){ch.img='';saveChar(ch)}}
   else if(a==='shiadd'&&sh){sh.items.push(newItem());saveShop(sh)}
   else if(a==='shidel'&&sh){sh.items.splice(i,1);saveShop(sh)}
   else if(a==='shrestock'&&sh){sh.items.forEach(it=>{if(it.max!=null)it.stock=it.max});saveShop(sh)}
@@ -1722,7 +2371,7 @@ function itemsUI(){
   <label style="margin-top:10px">Description<input data-pi="desc" value="${esc(it.desc||'')}" placeholder="Forged in the heart of a dying star."></label></div>`;
   if(it.kind==='gear'){
     h+=`<div class="card"><h2>Requirements</h2><p class="muted" style="margin:0 0 8px">A character must meet all of these to equip it. Checked against their own stats, not item bonuses.</p>${(it.reqs||[]).map((r,i)=>`<div class="cb" style="margin:6px 0"><select data-pi="reqs.${i}.k" aria-label="Stat">${reqOpts(r.k)}</select><label class="ck">at least <input type="number" data-pi="reqs.${i}.min" value="${+r.min||0}" style="width:80px"></label><button class="d" data-a="irdel" data-i="${i}">Remove</button></div>`).join('')}<button data-a="irad">Add requirement</button></div>
-    <div class="card"><h2>Effects</h2><p class="muted" style="margin:0 0 8px">Applied automatically while it is equipped and its requirements are met. "Only when" adds an extra condition, such as damage reduction that needs Constitution 16.</p>${(it.effects||[]).map(effRow).join('')}<button data-a="ieadd">Add effect</button></div>
+    <div class="card"><h2>Effects</h2><p class="muted" style="margin:0 0 8px">Applied automatically while it is equipped and its requirements are met. "Only when" adds an extra condition, such as damage reduction that needs Constitution 16. Like requirements, it checks the character’s own stats, not bonuses from other items.</p>${(it.effects||[]).map(effRow).join('')}<button data-a="ieadd">Add effect</button></div>
     <div class="card"><h2>Abilities it grants</h2><p class="muted" style="margin:0 0 8px">These appear on the character's list of abilities while the item is equipped.</p>${(it.abils||[]).map(abRow).join('')}<button data-a="iaadd">Add ability</button></div>`;
   }
   if(it.kind==='consumable'){
@@ -1764,6 +2413,7 @@ function itemAct(a,b){
   return true;
 }
 function hurt(c,n){const t=Math.min(c.temp,n);c.temp-=t;c.hp=Math.max(0,c.hp-(n-t))}
+function hurtDR(c,n){const dr=Math.min(drOf(c),n);hurt(c,n-dr);if(dr)toast(`${c.name}: ${dr} of ${n} damage blocked by damage reduction.`);return dr}
 function addAll(arr){let n=0;for(const o of arr){if(o&&typeof o==='object'){const x=norm(o);S.chars.push(x);saveChar(x);n++}}if(n&&!S.sel)S.sel=S.chars[0].id;return n}
 
 /* ===== Accuracy minigame (ported from the uploaded Precision Check V5.01) ===== */
@@ -1850,10 +2500,10 @@ const MUT=new Set(['dmg','heal','lr','cyc','cond','addf','delf','trk','use','add
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,c=cur(),k=b.dataset.k,n=b.dataset.n,i=+b.dataset.i;
-  const amt=()=>Math.max(0,+(($('#amt')||{}).value)||0);
+  const amt=()=>{const v=Math.max(0,+(($('#amt')||{}).value)||0);S.amt=v||1;return v};
   if(MUT.has(a)&&!dm())return;
   let force=false;
-  if(a==='tab'){S.tab=b.dataset.t;force=true}
+  if(a==='tab'){S.tab=b.dataset.t;navClose();if(S.tab==='shop'||S.tab==='shops')SK.shop='';force=true}
   else if(a==='mg'){mg.p='mg';mgAction();return}
   else if(a==='pgact'){mg.p='pg';mgAction();return}
   else if(a==='pgok'){pgDone(false);return}
@@ -1865,7 +2515,7 @@ document.addEventListener('click',e=>{
   else if(a==='new'){const x=norm({name:'New hero'});S.chars.push(x);S.sel=x.id;S.tab='party';saveChar(x);force=true}
   else if(a==='dup'&&c&&dm()){const x=norm({...c,class:c.cls,abilities:c.abil,hp:c.hp,maxHp:c.max,inventory:c.inv,conditions:c.cond});x.name=c.name+' (copy)';S.chars.push(x);S.sel=x.id;saveChar(x)}
   else if(a==='del'&&c&&dm()){if(!confirm('Delete '+c.name+'?'))return;delChar(c);S.sel=S.chars[0]?.id||null}
-  else if(a==='dmg'&&c){hurt(c,amt())}
+  else if(a==='dmg'&&c){hurtDR(c,amt())}
   else if(a==='heal'&&c){c.hp=Math.min(emax(c),c.hp+amt())}
   else if(a==='lr'&&c){c.hp=emax(c);c.temp=0;c.features.forEach(f=>{if(f.max)f.uses=f.max});c.inv.forEach(x=>{delete x.gu})}
   else if(a==='rab'&&c){check(ABL(k)+' check',mod(ev(c,k)));return}
@@ -1913,6 +2563,8 @@ document.addEventListener('change',e=>{
   if(t.dataset.pi!==undefined){piSet(t);return}
   if(t.dataset.ps!==undefined){psSet(t);return}
   if(t.dataset.lf!==undefined){S.lf[t.dataset.lf]=t.value;if(t.tagName==='SELECT')render(true);return}
+  if(t.id==='cport'){const f=t.files[0];if(c&&f)enemyImg(f,c,[160,128,96,64],saveChar);t.value='';return}
+  if(t.dataset.kf!==undefined){const sh=S.shops.find(x=>x.id===S.shopSel),f=t.files[0];if(sh&&f)kfImg(f,sh,+t.dataset.kf);t.value='';return}
   if(t.id==='shfile'){const sh=S.shops.find(x=>x.id===S.shopSel),f=t.files[0];if(sh&&f)enemyImg(f,sh,[256,160,96],saveShop);return}
   if(t.id==='mfile'){addTracks([...t.files]);t.value='';return}
   if(t.id==='mpvol'){H.vol=t.value/100;pubMusic();return}
@@ -1922,6 +2574,12 @@ document.addEventListener('change',e=>{
   if(t.dataset.pl&&db){db.doc('players/'+t.dataset.pl).update({charId:t.value}).catch(()=>{});return}
   if(t.dataset.sp){set(SYS,t.dataset.sp,t.type==='number'?(+t.value||0):t.value);if(!SYS.step)SYS.step=1;if(!SYS.pbEvery)SYS.pbEvery=1;saveSys();render(true);return}
   if(t.dataset.sv&&c){const k=t.dataset.sv;c.saves=t.checked?[...c.saves,k]:c.saves.filter(x=>x!==k);saveChar(c);render(true);return}
+  if(t.dataset.pfimg!==undefined){const f=t.files[0];if(c&&f)pfImg(f,c,t.dataset.pfimg);t.value='';return}
+  if(t.dataset.pf!==undefined&&c&&dm()){const P=pfOf(c),path=t.dataset.pf;let v=t.type==='checkbox'?t.checked:t.type==='number'||t.type==='range'?(+t.value||0):t.value;
+    if(path==='size')v=Math.max(10,Math.min(28,v));if(path==='bw')v=Math.max(0,Math.min(16,v));if(path==='r')v=Math.max(0,Math.min(30,v));if(path==='op')v=Math.max(0,Math.min(100,v));
+    if(path==='cols'){v=Math.max(1,Math.min(4,v));P.panels.forEach(x=>{if(x.col!=='full'&&+x.col>v)x.col=v})}
+    if(/\.col$/.test(path)&&v!=='full')v=+v||1;
+    set(P,path,v);saveChar(c);render(true);return}
   if(t.dataset.p){
     const tgt=t.dataset.id?S.chars.find(x=>x.id===t.dataset.id):c;if(!tgt)return;
     set(tgt,t.dataset.p,t.type==='number'?(t.value===''&&/\.gate$/.test(t.dataset.p)?null:Math.max(/\.gate$/.test(t.dataset.p)?0:-1e9,+t.value||0)):t.value);saveChar(tgt);render(true);
@@ -2186,7 +2844,7 @@ render(true);
       const g=await db.doc('lobbies/'+SES.code).get();
       if(g.exists){
         if(SES.role==='host'&&isDM&&g.data().hostId===S.uid){enter(SES.code,'host');S.loading=false;return}
-        if(SES.role==='player'&&(await db.doc('players/'+SES.code+'_'+S.uid).get()).exists){enter(SES.code,'player');S.loading=false;return}
+        if(SES.role==='player'&&(await db.doc('players/'+SES.code+'_'+String(S.uid).replace(/[^A-Za-z0-9_-]/g,'').slice(0,60)).get()).exists){enter(SES.code,'player');S.loading=false;return}
       }
     }
   }catch(e){}
